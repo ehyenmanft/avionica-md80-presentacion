@@ -90,7 +90,7 @@
       "speakerNotes": "Recalcar al técnico la diferencia entre el Forward Right Radio Rack (donde viven casi todos los amplificadores de audio y VHF) y el Aft Cargo Tunnel para el CVR.",
       "bullets": [
         "Cabina de vuelo (Aft Pedestal y Overhead): paneles VHF-1/2/3, ACP, SELCAL, PA/Call y panel monitor CVR.",
-        "Forward Right Radio Rack (E&E): transceptores VHF-1/2/3, decodificador SELCAL, amplificadores PA, Flight/Service Interphone y PAESU."
+        "Sección trasera y superficies: CVR junto al DFDR en túnel derecho de carga trasera (STA 1240); antena HF en tail cone; static dischargers en bordes de fuga."
       ],
       "image": {
         "src": "/assets/extracted/recurrente/recurrente_img_073.png",
@@ -107,8 +107,8 @@
       "objective": "Objetivo 1: Describir componentes y ubicación",
       "speakerNotes": "Recalcar al técnico la diferencia entre el Forward Right Radio Rack (donde viven casi todos los amplificadores de audio y VHF) y el Aft Cargo Tunnel para el CVR.",
       "bullets": [
-        "Aft Right Radio Rack (E&E): unidad ACARS Management (23-24) y relés de aislamiento/keying HF.",
-        "Sección trasera y superficies: CVR junto al DFDR en túnel derecho de carga trasera (STA 1240); antena HF en tail cone; static dischargers en bordes de fuga."
+        "Forward Right Radio Rack (E&E): transceptores VHF-1/2/3, decodificador SELCAL, amplificadores PA, Flight/Service Interphone y PAESU.",
+        "Aft Right Radio Rack (E&E): unidad ACARS Management (23-24) y relés de aislamiento/keying HF."
       ],
       "image": {
         "src": "/assets/extracted/recurrente/recurrente_img_075.png",
@@ -238,7 +238,7 @@
       "bullets": [
         "Releva a la tripulación de escuchar continuamente frecuencias de compañía; opera de forma continua al energizar los radios.",
         "La estación terrestre emite un código de 4 frecuencias de audio en 2 pulsos de 1 s (separados 0.2 s) sobre VHF-1/2/3 o HF-1/2.",
-        "SELCAL Decoder Unit (N1335, Forward Right Radio Rack): 4 ruedas selectoras de código (letras A–S, excluyendo I y O)."
+        "Reset del sistema: manual presionando la luz del panel (PRESS TO RESET/TEST) o automático al pulsar PTT en el ACP (respuesta al llamado)."
       ],
       "image": {
         "src": "/assets/extracted/recurrente/recurrente_img_087.png",
@@ -255,8 +255,8 @@
       "objective": "Objetivo 1: Decodificador, panel e interconexión SELCAL",
       "speakerNotes": "Explicar por qué las letras I y O están excluidas de las ruedas selectoras (evitar confusión visual con 1 y 0) y cómo el PTT re-arma el decodificador.",
       "bullets": [
-        "Al coincidir el código: enciende luz indicadora del canal en SELCAL Control Panel (Aft Pedestal) y dispara tono CHIME en el CAWU (31-51).",
-        "Reset del sistema: manual presionando la luz del panel (PRESS TO RESET/TEST) o automático al pulsar PTT en el ACP (respuesta al llamado)."
+        "SELCAL Decoder Unit (N1335, Forward Right Radio Rack): 4 ruedas selectoras de código (letras A–S, excluyendo I y O).",
+        "Al coincidir el código: enciende luz indicadora del canal en SELCAL Control Panel (Aft Pedestal) y dispara tono CHIME en el CAWU (31-51)."
       ],
       "image": {
         "src": "/assets/extracted/recurrente/recurrente_img_088.png",
@@ -514,7 +514,7 @@
       "speakerNotes": "Recorrer con el puntero en el esquemático del CVR (img 115) el camino exacto desde el botón ERASE en P40-228 pasando por S10-195 y R2-8 hasta el Bulk Erase Relay.",
       "bullets": [
         "Pares trenzados blindados (Shielded Twisted Pair): las señales MIC/AUDIO viajan balanceadas con malla de blindaje aterrizada según WDM para rechazar EMI de 400 Hz; cargas típicas de 150 Ω, 560 Ω y 600 Ω.",
-        "Lógica de PTT Keying: la línea PTT cierra a tierra (ground-seeking) a través del ACP/Jack Box para energizar los PTT Relays internos, conmutar el T/R Switch hacia transmisión y mutear el sidetone/altavoz."
+        "Interlock de borrado CVR (WDM 23-71-01): la señal ERASE (1.6 s) solo energiza el Bulk Erase Relay (115 VAC) cuando están cerrados en serie Parking Brake Switch-2 (S10-195 SET) y Ground Sensing Relay (R2-8 GROUND)."
       ],
       "signals": [
         {
@@ -523,9 +523,9 @@
           "path": "Jack Panel / ACP → Transceptor VHF/HF (carga 560 Ω / 600 Ω)"
         },
         {
-          "name": "PTT KEYING",
-          "type": "Discreta a tierra (GND)",
-          "path": "Hand Mic / Yoke → ACP → PTT Relays → T/R Switch"
+          "name": "CVR ERASE INTERLOCK",
+          "type": "Serie Tierra + Freno",
+          "path": "P40-228 ERASE → S10-195 (SET) → R2-8 (GND) → Bulk Erase Relay"
         }
       ],
       "image": {
@@ -543,14 +543,14 @@
       "objective": "Objetivo 4: Interpretar manuales esquemáticos y de cableado (SSM/WDM)",
       "speakerNotes": "Recorrer con el puntero en el esquemático del CVR (img 115) el camino exacto desde el botón ERASE en P40-228 pasando por S10-195 y R2-8 hasta el Bulk Erase Relay.",
       "bullets": [
-        "Alimentación por buses en SSM: 28 VDC EMER (VHF-1, PA Amp), 28 VDC R-RADIO (VHF-2, SELCAL-2, Service Intph), 28 VDC L-RADIO (VHF-3, SELCAL-1) y 115 VAC 0A-R (CVR B10-50).",
-        "Interlock de borrado CVR (WDM 23-71-01): la señal ERASE (1.6 s) solo energiza el Bulk Erase Relay (115 VAC) cuando están cerrados en serie Parking Brake Switch-2 (S10-195 SET) y Ground Sensing Relay (R2-8 GROUND)."
+        "Lógica de PTT Keying: la línea PTT cierra a tierra (ground-seeking) a través del ACP/Jack Box para energizar los PTT Relays internos, conmutar el T/R Switch hacia transmisión y mutear el sidetone/altavoz.",
+        "Alimentación por buses en SSM: 28 VDC EMER (VHF-1, PA Amp), 28 VDC R-RADIO (VHF-2, SELCAL-2, Service Intph), 28 VDC L-RADIO (VHF-3, SELCAL-1) y 115 VAC 0A-R (CVR B10-50)."
       ],
       "signals": [
         {
-          "name": "CVR ERASE INTERLOCK",
-          "type": "Serie Tierra + Freno",
-          "path": "P40-228 ERASE → S10-195 (SET) → R2-8 (GND) → Bulk Erase Relay"
+          "name": "PTT KEYING",
+          "type": "Discreta a tierra (GND)",
+          "path": "Hand Mic / Yoke → ACP → PTT Relays → T/R Switch"
         }
       ],
       "image": {

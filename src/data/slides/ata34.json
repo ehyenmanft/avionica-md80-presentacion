@@ -151,12 +151,12 @@
           "detail": "Decodifican altitud corregida del CADC con bandera OFF ante falla, bug de referencia y perilla Baro. Standby Altimeter y Standby ASI (0–450 kt) operan neumáticamente con Aux Pitot / Alt Static."
         },
         {
-          "label": "Mach / Airspeed Indicator",
-          "detail": "Muestra Mach (3 dígitos), CAS (0–450 kt), Vmo (257.5–450 kt) y bug de comando desde DFGC. Señal inválida fija Mach en .000 + flag OFF; pérdida >2 s fija .054 + flag; discreto Overspeed va a CAWS."
-        },
-        {
           "label": "Vertical Speed / TCAS Indicator",
           "detail": "Señal analógica proporcional ±10 VDC (~500 mV por 1,000 fpm) desde CADC; bandera VSI aparece por pérdida de validez, sobre-rango (>±10 VDC) o falla de seguimiento."
+        },
+        {
+          "label": "Referencia a Transponders y DFGS",
+          "detail": "ATC Transponder 1 y 2 reciben altitud fija en 29.92\" directo de CADC-1 y CADC-2 (independiente del DFGS). Altitude Alert/Capture usa CADC corregido por el Baro Set del Standby Altimeter."
         }
       ],
       "image": {
@@ -175,16 +175,16 @@
       "notes": "En falla del sistema asesor Vmo del CADC, la aguja Vmo se posiciona automáticamente en 257.5 kt.",
       "bullets": [
         {
+          "label": "Mach / Airspeed Indicator",
+          "detail": "Muestra Mach (3 dígitos), CAS (0–450 kt), Vmo (257.5–450 kt) y bug de comando desde DFGC. Señal inválida fija Mach en .000 + flag OFF; pérdida >2 s fija .054 + flag; discreto Overspeed va a CAWS."
+        },
+        {
           "label": "Lógica de aproximación (DFGC)",
           "detail": "Armado al preseleccionar altitud en el FGP: al aproximarse a 750 ft del nivel seleccionado enciende luz ámbar fija y se apaga al cruzar 250 ft."
         },
         {
           "label": "Alerta de desviación (±250 ft)",
           "detail": "Si la aeronave se desvía más de ±250 ft de la altitud seleccionada, destellan las luces ámbar y la CAWS emite tono + voz 'ALTITUDE' (cancela al regresar, pulsar perilla o reseleccionar)."
-        },
-        {
-          "label": "Referencia a Transponders y DFGS",
-          "detail": "ATC Transponder 1 y 2 reciben altitud fija en 29.92\" directo de CADC-1 y CADC-2 (independiente del DFGS). Altitude Alert/Capture usa CADC corregido por el Baro Set del Standby Altimeter."
         }
       ],
       "callout": {
@@ -627,12 +627,12 @@
       "notes": "Verificar vigencia del ciclo de base de datos de navegación en INIT REF / IDENT antes de despacho IFR/RNAV.",
       "bullets": [
         {
-          "label": "MCDU (Multipurpose Control Display Unit)",
-          "detail": "Interfaz de cabina (7.5\"×5.75\", CRT 14×24 caracteres) con 6 LSK por lado, scratchpad inferior, teclas de modo (INIT REF, RTE, LEGS, CLB/CRZ/DES, PROG) y tecla EXEC luminosa."
-        },
-        {
           "label": "AFMC / GFMS y Base de Datos (Data Loader)",
           "detail": "Computador de gestión de vuelo en rack trasero izquierdo; almacena rutas y procedimientos cargados vía Data Loader (ciclos AIRAC), permitiendo verificación y lectura desde la MCDU."
+        },
+        {
+          "label": "Fusión de sensores (CADC, IRS, VOR/ILS, DME)",
+          "detail": "Integra altitud/Mach/TAS del CADC, posición/actitud/viento del IRS, reloj digital del Capitán y sintonía automática vía Tuning Converters hacia DME-1/2 y VOR/ILS para radio-actualización."
         }
       ],
       "image": {
@@ -651,8 +651,8 @@
       "notes": "Verificar vigencia del ciclo de base de datos de navegación en INIT REF / IDENT antes de despacho IFR/RNAV.",
       "bullets": [
         {
-          "label": "Fusión de sensores (CADC, IRS, VOR/ILS, DME)",
-          "detail": "Integra altitud/Mach/TAS del CADC, posición/actitud/viento del IRS, reloj digital del Capitán y sintonía automática vía Tuning Converters hacia DME-1/2 y VOR/ILS para radio-actualización."
+          "label": "MCDU (Multipurpose Control Display Unit)",
+          "detail": "Interfaz de cabina (7.5\"×5.75\", CRT 14×24 caracteres) con 6 LSK por lado, scratchpad inferior, teclas de modo (INIT REF, RTE, LEGS, CLB/CRZ/DES, PROG) y tecla EXEC luminosa."
         },
         {
           "label": "Salidas hacia DFGS y EFIS (MAP / PLAN)",
@@ -803,14 +803,14 @@
       "notes": "Utilizar siempre el recuadro de referencias cruzadas WIRING DIAGRAMS (ej. 33-13-01, 34-12-12, 34-16-12, 30-31-01) al rastrear señales entre capítulos.",
       "cards": [
         {
-          "tag": "CADC J1A/J1B (DB-1A..1D / DB-2A..2D, pines 57/58) → WSC, EFIS SG, DFGC, EGPWS",
-          "title": "Buses Digitales ARINC 429 (TX+ / TX- y Blindaje EWIS)",
-          "body": "Transmisión diferencial balanceada en par trenzado apantallado (A/B o HI/LO). El blindaje (shield) se aterriza en un solo extremo según práctica EWIS para evitar lazos de masa; verificar impedancia y continuidad de pines antes de sustituir LRUs."
-        },
-        {
           "tag": "11-bit Coarse/Fine Resolver (WDM 34-23) · VG/Compass CX-CT-TX (X, Y, Z + Ref 26 VAC 400 Hz)",
           "title": "Líneas Sincro / Resolver (Actitud, Rumbo y Altímetro)",
           "body": "Los altímetros decodifican datos digitales vía oscilador 350 Hz y resolvers coarse/fine; VG y Compass usan ternas estator (X, Y, Z) y rotores 26 VAC. Un hilo abierto en terna genera error angular de 180° o bandera OFF/MONITOR."
+        },
+        {
+          "tag": "Selector P40-237 (28 VDC-EMER, B10-321) → Relés motorizados S1/S2 en U10-207 (34-12-04)",
+          "title": "Conmutación Air Data Switching (WDM 34-12-04)",
+          "body": "En NORM, S1/S2 enrutan ALT, IAS, MACH y VS desde CADC-1 (U10-202) al Capitán y CADC-2 (U10-203) al F/O; en BOTH ON 1/2 energizan el motor de conmutación, transfieren todas las líneas (incl. Baro Set) y cierran tierra a la luz ámbar CADC (B10-320)."
         }
       ],
       "image": {
@@ -834,9 +834,9 @@
           "body": "Shunts S4-7/8/9 y transformadores de corriente (T1-57..65) alimentan el amperímetro I2-52 vía selector S1-13; relés sensores de corriente (R2-177..182) encienden la luz PITOT/STALL HEATER OFF ante circuito abierto."
         },
         {
-          "tag": "Selector P40-237 (28 VDC-EMER, B10-321) → Relés motorizados S1/S2 en U10-207 (34-12-04)",
-          "title": "Conmutación Air Data Switching (WDM 34-12-04)",
-          "body": "En NORM, S1/S2 enrutan ALT, IAS, MACH y VS desde CADC-1 (U10-202) al Capitán y CADC-2 (U10-203) al F/O; en BOTH ON 1/2 energizan el motor de conmutación, transfieren todas las líneas (incl. Baro Set) y cierran tierra a la luz ámbar CADC (B10-320)."
+          "tag": "CADC J1A/J1B (DB-1A..1D / DB-2A..2D, pines 57/58) → WSC, EFIS SG, DFGC, EGPWS",
+          "title": "Buses Digitales ARINC 429 (TX+ / TX- y Blindaje EWIS)",
+          "body": "Transmisión diferencial balanceada en par trenzado apantallado (A/B o HI/LO). El blindaje (shield) se aterriza en un solo extremo según práctica EWIS para evitar lazos de masa; verificar impedancia y continuidad de pines antes de sustituir LRUs."
         }
       ],
       "callout": {

@@ -199,21 +199,21 @@
       "speakerNotes": "Ubicar físicamente cada sensor y actuador: Dual 3-Axis Accelerometer en STA 235 (techo bodega del.), Dual Lateral Accelerometer en STA 807 (bodega media), los 7 sensores sincro de superficies y los servodrives duales con tacogenerador y sincro CX.",
       "cards": [
         {
+          "title": "Servodrives Duales (AP)",
+          "tag": "E&E / DEL. / TRASERA",
+          "items": [
+            "Aileron (techo E&E), Elevator (bodega del.) y Rudder (bodega trasera).",
+            "Cada unidad integra 2 motores DC de torque, 2 tacogeneradores (rate) y 2 sincros CX (follow-up).",
+            "Embrague electromagnético de enganche + slip clutch mecánico."
+          ]
+        },
+        {
           "title": "Dual 3-Axis Accelerometer",
           "tag": "STA 235 · BODEGA DEL.",
           "items": [
             "Montado sobre paneles de techo en bodega de carga delantera.",
             "Integra 6 acelerómetros (2 normales Z, 2 longitudinales X, 2 laterales Y).",
             "Provee amortiguación de corto plazo a Autopilot y Autothrottle."
-          ]
-        },
-        {
-          "title": "Dual Lateral Accelerometer",
-          "tag": "STA 807 · BODEGA MEDIA",
-          "items": [
-            "Ubicado sobre línea central en techo de bodega media (sobre CG).",
-            "Contiene 2 acelerómetros laterales lineales independientes (A y B).",
-            "Deriva tasas laterales junto al 3-Axis para Yaw Damper y AP."
           ]
         }
       ],
@@ -240,12 +240,12 @@
           ]
         },
         {
-          "title": "Servodrives Duales (AP)",
-          "tag": "E&E / DEL. / TRASERA",
+          "title": "Dual Lateral Accelerometer",
+          "tag": "STA 807 · BODEGA MEDIA",
           "items": [
-            "Aileron (techo E&E), Elevator (bodega del.) y Rudder (bodega trasera).",
-            "Cada unidad integra 2 motores DC de torque, 2 tacogeneradores (rate) y 2 sincros CX (follow-up).",
-            "Embrague electromagnético de enganche + slip clutch mecánico."
+            "Ubicado sobre línea central en techo de bodega media (sobre CG).",
+            "Contiene 2 acelerómetros laterales lineales independientes (A y B).",
+            "Deriva tasas laterales junto al 3-Axis para Yaw Damper y AP."
           ]
         }
       ],
@@ -428,8 +428,8 @@
         }
       ],
       "image": {
-        "src": "/assets/extracted/recurrente/recurrente_img_271.png",
-        "caption": "SSM Autopilot Engage Interlock: cadena serie de interruptores/relés, lógica A/B y embragues de servos"
+        "src": "/assets/extracted/recurrente/recurrente_img_277.png",
+        "caption": "SSM Status Test Panel: buses seriales DFGC-1/2 DATA BUS, líneas de validez y lógica de selección"
       }
     },
     {
@@ -462,8 +462,8 @@
         "text": "Para aislar una apertura en el lazo de interlock sin desmontar paneles, medir continuidad y 28VDC desde los pines J2A-94 / J3A-94 y retorno J2A-100 / J3A-36 en el rack del DFGC. En los esquemáticos SSM del DFGS, los pines marcados con asterisco (*) indican señal cableada de forma idéntica hacia la segunda computadora DFGC-2 (U10-213)."
       },
       "image": {
-        "src": "/assets/extracted/recurrente/recurrente_img_277.png",
-        "caption": "SSM Status Test Panel: buses seriales DFGC-1/2 DATA BUS, líneas de validez y lógica de selección"
+        "src": "/assets/extracted/recurrente/recurrente_img_271.png",
+        "caption": "SSM Autopilot Engage Interlock: cadena serie de interruptores/relés, lógica A/B y embragues de servos"
       }
     }
   ]
