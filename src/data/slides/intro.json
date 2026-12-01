@@ -106,7 +106,7 @@
       "id": "intro-03-objetivos-estructura",
       "layout": "grid-cards",
       "badge": "OBJETIVOS Y PROGRAMA",
-      "title": "Objetivos Específicos y Estructura de 40 Horas",
+      "title": "Objetivo General, Objetivos Específicos y Estructura (40 h)",
       "subtitle": "Competencias técnicas orientadas a la autonomía del técnico en rampa, taller y análisis documental",
       "cards": [
         {
@@ -155,12 +155,16 @@
           "tag": "CRONOGRAMA",
           "items": [
             "Módulo 3 · ATA 34 Navegación (10 h) y Módulo 4 · ATA 22 DFGS (9 h)",
-            "Módulo 5 · Cierre: Síntesis, Evaluación y Clausura: 1 h",
-            "Carga total certificada: 3 + 9 + 8 + 10 + 9 + 1 = 40 horas"
+            "Módulo 5 · Cierre: Síntesis, Evaluación y Clausura: 1 h (Total: 40 h)",
+            "Evaluación continua basada en lectura real de esquemáticos MD-80, BITE y caza fallas"
           ]
         }
       ],
-      "footerNote": "Evaluación continua basada en lectura real de esquemáticos MD-80, secuencias BITE y casos de aislamiento de fallas."
+      "callout": {
+        "type": "info",
+        "title": "Objetivo General del Curso",
+        "text": "Al finalizar el entrenamiento, los participantes estarán en capacidad de comprender la operación y funcionamiento del sistema de aviónica del MD-80 Series de acuerdo al manual de mantenimiento establecido por el fabricante."
+      }
     },
     {
       "id": "intro-04-buenas-practicas",

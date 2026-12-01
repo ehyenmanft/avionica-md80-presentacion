@@ -101,7 +101,62 @@ function buildHStabMesh(side, material) {
   return mesh;
 }
 
-function createComponentGeometry(comp, material) {
+function createDetailMaterials() {
+  return {
+    chromeMat: new THREE.MeshStandardMaterial({
+      color: '#E2E8F0',
+      metalness: 0.85,
+      roughness: 0.2,
+    }),
+    darkMetalMat: new THREE.MeshStandardMaterial({
+      color: '#334155',
+      metalness: 0.65,
+      roughness: 0.35,
+    }),
+    bezelMat: new THREE.MeshStandardMaterial({
+      color: '#0F172A',
+      metalness: 0.4,
+      roughness: 0.55,
+    }),
+    screenPfdMat: new THREE.MeshStandardMaterial({
+      color: '#0284C7',
+      emissive: '#0369A1',
+      emissiveIntensity: 0.65,
+      roughness: 0.2,
+    }),
+    screenNdMat: new THREE.MeshStandardMaterial({
+      color: '#10B981',
+      emissive: '#047857',
+      emissiveIntensity: 0.55,
+      roughness: 0.2,
+    }),
+    copperMat: new THREE.MeshStandardMaterial({
+      color: '#D97706',
+      metalness: 0.8,
+      roughness: 0.28,
+    }),
+    ceramicMat: new THREE.MeshStandardMaterial({
+      color: '#F1F5F9',
+      metalness: 0.1,
+      roughness: 0.25,
+    }),
+    whiteStripeMat: new THREE.MeshStandardMaterial({
+      color: '#FFFFFF',
+      emissive: '#FFFFFF',
+      emissiveIntensity: 0.12,
+      roughness: 0.4,
+    }),
+    orangeBoxMat: new THREE.MeshStandardMaterial({
+      color: '#F97316',
+      emissive: '#EA580C',
+      emissiveIntensity: 0.28,
+      metalness: 0.25,
+      roughness: 0.35,
+    }),
+  };
+}
+
+function createComponentGeometry(comp, material, dm) {
   const group = new THREE.Group();
   const addPart = (geom, pos = [0, 0, 0], rot = [0, 0, 0], mat = material) => {
     const m = new THREE.Mesh(geom, mat);
@@ -114,98 +169,224 @@ function createComponentGeometry(comp, material) {
 
   switch (comp.shapeType) {
     case 'radar': {
-      addPart(new THREE.CylinderGeometry(0.68, 0.68, 0.18, 24), [0, 0, 0], [0, 0, Math.PI / 2]);
-      addPart(new THREE.BoxGeometry(0.42, 0.45, 0.45), [-0.35, -0.05, 0]);
+      // Parabolic Lathe dish + gimbal yoke + feed horn + R/T transceiver
+      const dishPts = [];
+      for (let i = 0; i <= 10; i++) {
+        const r = (i / 10) * 0.66;
+        const y = 0.24 * r * r;
+        dishPts.push(new THREE.Vector2(r, y));
+      }
+      addPart(new THREE.LatheGeometry(dishPts, 28), [-0.08, 0, 0], [0, 0, -Math.PI / 2], dm.chromeMat);
+      addPart(new THREE.CylinderGeometry(0.7, 0.7, 0.06, 28), [0.06, 0, 0], [0, 0, Math.PI / 2]);
+      // Waveguide feed horn struts & emitter
+      addPart(new THREE.CylinderGeometry(0.05, 0.08, 0.48, 12), [0.24, 0, 0], [0, 0, Math.PI / 2], dm.copperMat);
+      // Gimbal bracket + rear R/T box
+      addPart(new THREE.BoxGeometry(0.14, 0.65, 0.9), [-0.26, 0, 0], [0, 0, 0], dm.darkMetalMat);
+      addPart(new THREE.BoxGeometry(0.55, 0.46, 0.52), [-0.58, -0.06, 0]);
       break;
     }
     case 'pitot': {
+      // L-shaped Pitot probes + AoA vanes + flush static plates (L/R) + swept RAT probe
       [-1, 1].forEach((side) => {
-        addPart(new THREE.CylinderGeometry(0.05, 0.07, 0.72, 12), [0.2, 0, side * 0.92], [0, 0, Math.PI / 2]);
-        addPart(new THREE.BoxGeometry(0.26, 0.2, 0.08), [-0.3, 0.12, side * 1.05]);
+        // Pitot strut + forward horizontal tube
+        addPart(new THREE.BoxGeometry(0.14, 0.06, 0.28), [0.05, 0.06, side * 1.1], [0, 0, 0], dm.chromeMat);
+        addPart(new THREE.CylinderGeometry(0.035, 0.05, 0.62, 12), [0.35, 0.06, side * 1.24], [0, 0, Math.PI / 2]);
+        addPart(new THREE.CylinderGeometry(0.025, 0.035, 0.16, 12), [0.72, 0.06, side * 1.24], [0, 0, Math.PI / 2], dm.chromeMat);
+        // AoA Stall Vane
+        addPart(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 14), [-0.45, -0.05, side * 1.12], [Math.PI / 2, 0, 0], dm.darkMetalMat);
+        addPart(new THREE.BoxGeometry(0.24, 0.08, 0.16), [-0.48, -0.05, side * 1.22], [0, 0, 0.08]);
+        // Flush static port plate with 4 port dots
+        addPart(new THREE.BoxGeometry(0.42, 0.22, 0.04), [-0.95, 0.15, side * 1.18], [0, 0, 0], dm.chromeMat);
       });
-      addPart(new THREE.CylinderGeometry(0.04, 0.05, 0.4, 10), [0.1, -0.55, 0.35], [0, 0, Math.PI / 4]);
+      // Swept RAT probe under right forward nose
+      addPart(new THREE.CylinderGeometry(0.035, 0.05, 0.45, 12), [-0.2, -0.58, 0.42], [0, 0, Math.PI / 3.5]);
       break;
     }
     case 'cockpit-panel': {
-      addPart(new THREE.BoxGeometry(0.32, 0.52, 1.8), [0, 0, 0]);
-      addPart(new THREE.BoxGeometry(0.36, 0.3, 0.36), [0.05, 0.05, -0.52]);
-      addPart(new THREE.BoxGeometry(0.36, 0.3, 0.36), [0.05, 0.05, 0.52]);
+      // Main instrument panel backing + 4 glowing EFIS displays + center gauges + standby ADI
+      addPart(new THREE.BoxGeometry(0.26, 0.56, 1.92), [-0.06, 0, 0], [0, 0, -0.14], dm.bezelMat);
+      [-1, 1].forEach((side) => {
+        // Outer PFD + Inner ND frames & displays
+        addPart(new THREE.BoxGeometry(0.08, 0.26, 0.26), [0.06, 0.12, side * 0.66], [0, 0, -0.14], dm.darkMetalMat);
+        addPart(new THREE.BoxGeometry(0.03, 0.2, 0.2), [0.1, 0.12, side * 0.66], [0, 0, -0.14], dm.screenPfdMat);
+        addPart(new THREE.BoxGeometry(0.08, 0.26, 0.26), [0.06, -0.15, side * 0.66], [0, 0, -0.14], dm.darkMetalMat);
+        addPart(new THREE.BoxGeometry(0.03, 0.2, 0.2), [0.1, -0.15, side * 0.66], [0, 0, -0.14], dm.screenNdMat);
+        // Altimeter & Airspeed gauges
+        addPart(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 16), [0.07, 0.08, side * 0.42], [0, 0, Math.PI / 2], material);
+      });
+      // Center Engine gauges + Standby ADI
+      addPart(new THREE.BoxGeometry(0.1, 0.44, 0.52), [0.05, -0.02, 0], [0, 0, -0.14], material);
+      addPart(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 16), [0.09, 0.14, -0.12], [0, 0, Math.PI / 2], dm.chromeMat);
+      addPart(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 16), [0.09, 0.14, 0.12], [0, 0, Math.PI / 2], dm.chromeMat);
       break;
     }
     case 'pedestal': {
-      addPart(new THREE.BoxGeometry(0.95, 0.38, 0.52), [0, -0.15, 0]);
-      addPart(new THREE.BoxGeometry(0.28, 0.24, 1.45), [0.55, 0.45, 0]);
+      // Glareshield FGCP with rotary selector knobs
+      addPart(new THREE.BoxGeometry(0.28, 0.18, 1.56), [0.56, 0.48, 0], [0, 0, -0.1], material);
+      [-0.5, -0.18, 0.18, 0.5].forEach((zOff) => {
+        addPart(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 12), [0.42, 0.48, zOff], [0, 0, Math.PI / 2], dm.chromeMat);
+      });
+      // Center Pedestal housing + twin MCDUs + throttle quadrant + ACP panels
+      addPart(new THREE.BoxGeometry(1.15, 0.36, 0.54), [0, -0.18, 0], [0, 0, 0.1], dm.bezelMat);
+      [-0.14, 0.14].forEach((zOff) => {
+        addPart(new THREE.BoxGeometry(0.28, 0.05, 0.2), [0.36, 0.05, zOff], [0, 0, 0.1], dm.screenNdMat);
+        // Autothrottle thrust levers
+        addPart(new THREE.BoxGeometry(0.05, 0.28, 0.04), [0.08, 0.12, zOff * 0.55], [0, 0, -0.25], dm.chromeMat);
+        addPart(new THREE.CylinderGeometry(0.035, 0.035, 0.1, 12), [0.12, 0.25, zOff * 0.55], [Math.PI / 2, 0, 0], material);
+      });
+      addPart(new THREE.BoxGeometry(0.36, 0.06, 0.46), [-0.3, -0.02, 0], [0, 0, 0.1], material);
       break;
     }
     case 'overhead': {
-      addPart(new THREE.BoxGeometry(1.15, 0.16, 0.85), [0, 0, 0], [0, 0, -0.18]);
+      // Angled overhead panel frame + FDEP thumbwheels + annunciator matrix + switch strips
+      addPart(new THREE.BoxGeometry(1.22, 0.12, 0.92), [0, 0, 0], [0, 0, -0.18], dm.bezelMat);
+      addPart(new THREE.BoxGeometry(0.32, 0.06, 0.72), [0.35, -0.07, 0], [0, 0, -0.18], material);
+      addPart(new THREE.BoxGeometry(0.36, 0.06, 0.68), [-0.08, -0.13, 0], [0, 0, -0.18], dm.darkMetalMat);
+      addPart(new THREE.BoxGeometry(0.24, 0.06, 0.44), [-0.42, -0.19, 0], [0, 0, -0.18], dm.copperMat);
       break;
     }
     case 'lru-box': {
-      addPart(new THREE.BoxGeometry(0.88, 0.55, 0.52), [0, 0, 0]);
-      addPart(new THREE.BoxGeometry(0.82, 0.48, 0.48), [0.95, 0, 0]);
+      // Dual ATR / ARINC 600 LRU computers on rack shelf with front handles & status indicators
+      addPart(new THREE.BoxGeometry(1.78, 0.06, 0.72), [0.46, -0.32, 0], [0, 0, 0], dm.darkMetalMat);
+      [0, 0.92].forEach((xOff) => {
+        addPart(new THREE.BoxGeometry(0.84, 0.54, 0.48), [xOff, 0, 0], [0, 0, 0], material);
+        // Front faceplate & extractor handle
+        addPart(new THREE.BoxGeometry(0.05, 0.48, 0.44), [xOff, 0, 0.25], [0, 0, 0], dm.darkMetalMat);
+        addPart(new THREE.BoxGeometry(0.32, 0.05, 0.08), [xOff, -0.14, 0.3], [0, 0, 0], dm.chromeMat);
+        addPart(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 14), [xOff - 0.18, 0.12, 0.29], [Math.PI / 2, 0, 0], dm.ceramicMat);
+      });
       break;
     }
     case 'lru-rack': {
-      addPart(new THREE.BoxGeometry(1.45, 0.72, 0.62), [0, 0, 0]);
+      // Multi-shelf avionics radio rack bay with stacked transceivers
+      addPart(new THREE.BoxGeometry(1.65, 0.88, 0.68), [0, 0, 0], [0, 0, 0], dm.darkMetalMat);
+      [-0.22, 0.22].forEach((yOff) => {
+        [-0.45, 0.02, 0.48].forEach((xOff) => {
+          addPart(new THREE.BoxGeometry(0.4, 0.34, 0.58), [xOff, yOff, 0.06], [0, 0, 0], material);
+          addPart(new THREE.BoxGeometry(0.32, 0.05, 0.06), [xOff, yOff - 0.08, 0.38], [0, 0, 0], dm.chromeMat);
+        });
+      });
       break;
     }
     case 'antennas': {
-      addPart(new THREE.BoxGeometry(0.55, 0.48, 0.08), [1.8, 0, 0], [0, 0, -0.35]);
-      addPart(new THREE.BoxGeometry(0.45, 0.42, 0.08), [-1.2, 0.02, 0], [0, 0, -0.3]);
-      addPart(new THREE.CylinderGeometry(0.25, 0.25, 0.12, 18), [0.4, -0.05, 0]);
-      addPart(new THREE.BoxGeometry(0.6, 0.35, 0.1), [0.8, -3.55, 0], [0, 0, 0.25]);
-      addPart(new THREE.BoxGeometry(0.5, 0.12, 0.4), [-2.5, -3.52, 0]);
+      // Swept VHF-1/2/3 blade antennas (ExtrudeGeometry) + TCAS teardrop dome + ADF canoe + ventral LRRA plates
+      const bladeShape = new THREE.Shape();
+      bladeShape.moveTo(-0.35, 0);
+      bladeShape.lineTo(0.28, 0);
+      bladeShape.lineTo(0.08, 0.48);
+      bladeShape.lineTo(-0.22, 0.48);
+      bladeShape.closePath();
+      const bladeGeom = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.05, bevelEnabled: false });
+
+      addPart(bladeGeom, [1.85, -0.04, -0.025], [0, 0, 0], material); // Dorsal VHF-1
+      addPart(bladeGeom, [-1.35, -0.02, -0.025], [0, 0, 0], material); // Dorsal VHF-3
+      // Directional TCAS teardrop dome
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 12), material);
+      dome.scale.set(1.5, 0.38, 0.95);
+      dome.position.set(0.35, -0.02, 0);
+      dome.userData.componentId = comp.id;
+      group.add(dome);
+      // Ventral ATC/DME shark-fin stubs + LRRA flat aperture plates
+      addPart(bladeGeom, [0.9, -3.45, -0.025], [Math.PI, 0, 0], material);
+      addPart(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 18), [-1.9, -3.5, 0], [0, 0, 0], dm.ceramicMat);
+      addPart(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 18), [-2.7, -3.5, 0], [0, 0, 0], dm.ceramicMat);
       break;
     }
     case 'sensor': {
-      addPart(new THREE.BoxGeometry(0.65, 0.42, 0.65), [0, 0, 0]);
-      addPart(new THREE.CylinderGeometry(0.18, 0.18, 0.4, 16), [-0.6, -0.1, 0.45], [Math.PI / 2, 0, 0]);
-      addPart(new THREE.CylinderGeometry(0.18, 0.18, 0.4, 16), [-0.6, -0.1, -0.45], [Math.PI / 2, 0, 0]);
+      // Keel beam flange + machined triaxial accelerometer housing + L/R cylindrical hydraulic brake transducers
+      addPart(new THREE.BoxGeometry(1.1, 0.14, 0.55), [0, 0.22, 0], [0, 0, 0], dm.darkMetalMat);
+      addPart(new THREE.BoxGeometry(0.58, 0.42, 0.54), [0.15, -0.04, 0], [0, 0, 0], material);
+      addPart(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 12), [0.48, -0.04, 0], [0, 0, Math.PI / 2], dm.chromeMat);
+      [-0.48, 0.48].forEach((zOff) => {
+        addPart(new THREE.CylinderGeometry(0.14, 0.14, 0.48, 16), [-0.55, -0.06, zOff], [0, 0, Math.PI / 2], material);
+        addPart(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 12), [-0.84, -0.06, zOff], [0, 0, Math.PI / 2], dm.copperMat);
+      });
       break;
     }
     case 'wing-pair': {
+      // Dual wing hydraulic/servo actuator cylinders with chrome piston rods + synchro housings
       [-1, 1].forEach((side) => {
-        addPart(new THREE.BoxGeometry(1.1, 0.32, 2.2), [0, 0, side * 5.2], [0, side * -0.45, 0]);
-        addPart(new THREE.BoxGeometry(0.9, 0.3, 1.8), [-1.8, 0, side * 9.8], [0, side * -0.45, 0]);
+        // Inboard spoiler/aileron actuator assembly
+        addPart(new THREE.CylinderGeometry(0.18, 0.18, 1.35, 16), [0, 0, side * 5.1], [0, side * -0.45, Math.PI / 2], material);
+        addPart(new THREE.CylinderGeometry(0.08, 0.08, 0.85, 12), [-0.55, 0, side * 5.35], [0, side * -0.45, Math.PI / 2], dm.chromeMat);
+        // Outboard servo + Surface Position Synchro
+        addPart(new THREE.CylinderGeometry(0.15, 0.15, 1.1, 16), [-1.85, 0.04, side * 9.8], [0, side * -0.45, Math.PI / 2], material);
+        addPart(new THREE.BoxGeometry(0.45, 0.26, 0.45), [-1.2, 0.08, side * 7.6], [0, side * -0.45, 0], dm.darkMetalMat);
       });
       break;
     }
     case 'wingtip-pair': {
+      // Base mount brackets + slender P-static trailing-edge discharger wicks
       [-1, 1].forEach((side) => {
         for (let k = 0; k < 4; k++) {
-          addPart(
-            new THREE.CylinderGeometry(0.04, 0.04, 0.68, 8),
-            [-0.4 - k * 0.22, 0, side * (10.5 + k * 1.05)],
-            [0, 0, Math.PI / 2]
-          );
+          const z = side * (10.5 + k * 1.05);
+          const x = -0.35 - k * 0.22;
+          addPart(new THREE.BoxGeometry(0.18, 0.08, 0.12), [x + 0.3, 0, z], [0, 0, 0], dm.darkMetalMat);
+          addPart(new THREE.CylinderGeometry(0.025, 0.04, 0.78, 8), [x - 0.1, 0, z], [0, 0, Math.PI / 2], material);
         }
       });
       break;
     }
     case 'engines-pair': {
+      // Sculpted LatheGeometry JT8D-200 nacelles + intake spinner + fan blades + exhaust cone
+      const nacPts = [
+        new THREE.Vector2(0.58, 1.9),
+        new THREE.Vector2(0.75, 1.65),
+        new THREE.Vector2(0.82, 0.4),
+        new THREE.Vector2(0.76, -1.2),
+        new THREE.Vector2(0.54, -1.95),
+      ];
+      const nacGeom = new THREE.LatheGeometry(nacPts, 28);
       [-1, 1].forEach((side) => {
-        addPart(
-          new THREE.CylinderGeometry(0.76, 0.72, 3.6, 24),
-          [0, 0, side * 2.55],
-          [0, 0, Math.PI / 2]
-        );
+        const z = side * 2.55;
+        addPart(nacGeom, [0, 0, z], [0, 0, -Math.PI / 2], material);
+        // Bright chrome intake lip ring
+        addPart(new THREE.TorusGeometry(0.68, 0.08, 12, 28), [1.85, 0, z], [0, Math.PI / 2, 0], dm.chromeMat);
+        // Dark fan disk & chrome nose spinner
+        addPart(new THREE.CylinderGeometry(0.56, 0.56, 0.08, 22), [1.55, 0, z], [0, 0, Math.PI / 2], dm.bezelMat);
+        addPart(new THREE.ConeGeometry(0.22, 0.45, 16), [1.72, 0, z], [0, 0, -Math.PI / 2], dm.chromeMat);
+        // Exhaust tailpipe & turbine cone
+        addPart(new THREE.CylinderGeometry(0.46, 0.34, 0.65, 22), [-2.05, 0, z], [0, 0, Math.PI / 2], dm.darkMetalMat);
       });
       break;
     }
     case 'tail-box': {
-      addPart(new THREE.BoxGeometry(0.95, 0.62, 0.78), [0, 0, -0.32]);
-      addPart(new THREE.BoxGeometry(0.82, 0.56, 0.7), [0.1, 0, 0.48]);
+      // International-orange crash-protected DFDR & CVR boxes + white reflective stripe + ULB beacons
+      addPart(new THREE.BoxGeometry(1.15, 0.1, 1.55), [0, -0.32, 0], [0, 0, 0], dm.darkMetalMat);
+      [
+        { z: -0.38, w: 0.96, h: 0.54, d: 0.62 },
+        { z: 0.42, w: 0.86, h: 0.48, d: 0.56 },
+      ].forEach((box) => {
+        addPart(new THREE.BoxGeometry(box.w, box.h, box.d), [0, 0, box.z], [0, 0, 0], dm.orangeBoxMat);
+        // White reflective ID stripe
+        addPart(new THREE.BoxGeometry(box.w + 0.02, 0.1, box.d + 0.02), [0, 0.06, box.z], [0, 0, 0], dm.whiteStripeMat);
+        // Underwater Locator Beacon (ULB) cylinder mounted horizontally on front face
+        addPart(
+          new THREE.CylinderGeometry(0.09, 0.09, 0.42, 16),
+          [box.w / 2 + 0.08, -0.05, box.z],
+          [Math.PI / 2, 0, 0],
+          dm.chromeMat
+        );
+      });
       break;
     }
     case 'tail-antenna': {
-      addPart(new THREE.ConeGeometry(0.42, 1.6, 18), [0, 0, 0], [0, 0, Math.PI / 2]);
-      addPart(new THREE.BoxGeometry(0.55, 0.42, 0.45), [1.0, 0.15, 0]);
+      // Pressurized cylindrical HF Coupler + ribbed ceramic insulator + tail cone feed busbar & copper ground strap
+      addPart(new THREE.CylinderGeometry(0.32, 0.32, 1.05, 20), [0.95, 0.12, 0], [0, 0, Math.PI / 2], material);
+      addPart(new THREE.CylinderGeometry(0.14, 0.18, 0.55, 16), [0.15, 0.12, 0], [0, 0, Math.PI / 2], dm.ceramicMat);
+      addPart(new THREE.ConeGeometry(0.36, 1.45, 20), [-0.75, 0.1, 0], [0, 0, Math.PI / 2], dm.copperMat);
+      addPart(new THREE.BoxGeometry(1.1, 0.06, 0.14), [0.2, -0.25, 0.18], [0, 0, -0.1], dm.copperMat);
       break;
     }
     case 'tail-servos': {
-      addPart(new THREE.BoxGeometry(1.4, 1.6, 0.42), [0, -0.5, 0], [0, 0, 0.55]);
-      addPart(new THREE.BoxGeometry(1.2, 0.34, 3.6), [-1.6, 2.05, 0]);
+      // Swept vertical fin Rudder/Yaw Damper cylinder actuators + T-tail jackscrew trim assembly + elevator servos
+      addPart(new THREE.CylinderGeometry(0.18, 0.18, 1.4, 16), [0.2, -0.8, 0], [0, 0, 0.65], material);
+      addPart(new THREE.CylinderGeometry(0.08, 0.08, 0.75, 12), [-0.25, -0.3, 0], [0, 0, 0.65], dm.chromeMat);
+      // T-Tail Horizontal Stabilizer Jackscrew & dual elevator actuators
+      addPart(new THREE.CylinderGeometry(0.16, 0.16, 1.25, 16), [-1.25, 1.85, 0], [0, 0, -0.2], dm.copperMat);
+      [-1.15, 1.15].forEach((zOff) => {
+        addPart(new THREE.CylinderGeometry(0.14, 0.14, 1.15, 14), [-1.75, 2.08, zOff], [0, 0, Math.PI / 2], material);
+      });
       break;
     }
     default: {
@@ -409,41 +590,41 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
       airframeGroup.add(stripe);
     });
 
-    // Forward fuselage taper + Nose radome
-    const fwdTaper = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.65, 4.2, 36), skinMat);
-    fwdTaper.rotation.z = -Math.PI / 2;
-    fwdTaper.position.set(11.6, -0.06, 0);
-    airframeGroup.add(fwdTaper);
+    // Forward fuselage ogive & radome (smooth LatheGeometry)
+    const nosePts = [];
+    for (let i = 0; i <= 18; i++) {
+      const t = i / 18;
+      const y = t * 7.0;
+      const r = Math.max(0.04, 1.65 * Math.pow(Math.cos(t * (Math.PI / 2)), 0.72));
+      nosePts.push(new THREE.Vector2(r, y));
+    }
+    const smoothNose = new THREE.Mesh(new THREE.LatheGeometry(nosePts, 36), skinMat);
+    smoothNose.rotation.z = -Math.PI / 2;
+    smoothNose.position.set(9.5, -0.08, 0);
+    airframeGroup.add(smoothNose);
 
-    const noseDome = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 1.12, 2.7, 32), skinMat);
-    noseDome.rotation.z = -Math.PI / 2;
-    noseDome.position.set(15.05, -0.14, 0);
-    airframeGroup.add(noseDome);
-
-    const radomeCap = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), skinMat);
-    radomeCap.position.set(16.4, -0.16, 0);
-    airframeGroup.add(radomeCap);
-
-    // Cockpit windshield band
+    // Cockpit 6-pane wraparound windshield visor + frame
     const glassBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.22, 1.48, 1.1, 28, 1, false, -0.95, 1.9),
+      new THREE.CylinderGeometry(1.16, 1.44, 1.05, 16, 1, false, -1.0, 2.0),
       cockpitGlassMat
     );
     glassBand.rotation.z = -Math.PI / 2;
     glassBand.rotation.x = Math.PI / 2;
-    glassBand.position.set(12.2, 0.42, 0);
+    glassBand.position.set(12.25, 0.44, 0);
     airframeGroup.add(glassBand);
 
-    // Aft fuselage taper + Tail cone
-    const aftTaper = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 0.92, 4.4, 36), skinMat);
-    aftTaper.rotation.z = -Math.PI / 2;
-    aftTaper.position.set(-11.7, 0.08, 0);
-    airframeGroup.add(aftTaper);
-
-    const tailCone = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.16, 2.5, 28), skinMat);
-    tailCone.rotation.z = -Math.PI / 2;
-    tailCone.position.set(-15.1, 0.14, 0);
-    airframeGroup.add(tailCone);
+    // Aft fuselage tapered tail cone (smooth LatheGeometry)
+    const tailPts = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const y = t * 6.5;
+      const r = Math.max(0.05, 1.65 * (1 - Math.pow(t, 1.15)));
+      tailPts.push(new THREE.Vector2(r, y));
+    }
+    const smoothTail = new THREE.Mesh(new THREE.LatheGeometry(tailPts, 36), skinMat);
+    smoothTail.rotation.z = Math.PI / 2;
+    smoothTail.position.set(-9.5, 0.1, 0);
+    airframeGroup.add(smoothTail);
 
     // Low swept wings + Wing-body fairing
     const bellyFairing = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.55, 3.4), wingMat);
@@ -500,6 +681,7 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
     // Interactive MD-80 Components Group
     const componentsGroup = new THREE.Group();
     const componentMap = new Map();
+    const detailMats = createDetailMaterials();
 
     for (const comp of MD80_COMPONENTS) {
       const mat = new THREE.MeshStandardMaterial({
@@ -509,7 +691,7 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
         metalness: 0.35,
         roughness: 0.32,
       });
-      const grp = createComponentGeometry(comp, mat);
+      const grp = createComponentGeometry(comp, mat, detailMats);
       componentsGroup.add(grp);
       componentMap.set(comp.id, { comp, group: grp, material: mat });
     }
@@ -533,6 +715,7 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
       axes,
       airframeGroup,
       airframeMats: [skinMat, wingMat, accentStripeMat, engineShellMat],
+      detailMats: Object.values(detailMats),
       cockpitGlassMat,
       componentMap,
       selectionRing,
@@ -678,6 +861,10 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
         m.depthWrite = false;
       }
       m.needsUpdate = true;
+    });
+
+    ctx.detailMats.forEach((m) => {
+      m.wireframe = shadingMode === 'wireframe';
     });
 
     ctx.componentMap.forEach(({ comp, group, material }) => {
