@@ -1,0 +1,853 @@
+{
+  "moduleId": "ata34",
+  "moduleCode": "ATA 34",
+  "moduleTitle": "Navegación (Navigation)",
+  "hours": 10,
+  "slides": [
+    {
+      "id": "ata34-01-cover",
+      "layout": "section-cover",
+      "ataRef": "ATA 34-00",
+      "title": "ATA 34 — Navegación (Navigation)",
+      "subtitle": "Sistemas de Datos de Aire, Actitud/Rumbo, Radio Navegación, Vigilancia, Terreno y FMS del MD-80 · Carga horaria: 10 horas",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_116.png",
+        "alt": "Distribución de racks eléctricos y electrónicos (E&E) y compartimento delantero de accesorios en el MD-80",
+        "caption": "Compartimiento E&E y accesorios delanteros: ubicación de LRUs de Air Data, Actitud/Rumbo, Nav, Vigilancia y Terreno"
+      },
+      "objectives": [
+        "Describir los componentes y arquitectura de Air Data, Actitud/Rumbo, Radio Nav, Vigilancia, EGPWS/WAGS y FMS.",
+        "Efectuar BITE a las computadoras de navegación (CADC, WSC, EGPWS, TCAS, Mode-S, WXR, DME) y operar equipos de rampa.",
+        "Ejecutar caza fallas (troubleshooting) ante discrepancias de datos de aire, buses ARINC 429, alertas espúreas y actitud/rumbo.",
+        "Interpretar diagramas esquemáticos (SSM) y de cableado (WDM) de buses digitales, líneas sincro/resolver, calefacción Pitot y conmutación."
+      ],
+      "topics": [
+        "Pitot-Static y CADC 1/2",
+        "Indicadores y Altitude Alerting",
+        "Actitud, Rumbo (VG/IRS/Compass) y EFIS",
+        "VOR/ILS, Marker Beacon, ADF y DME",
+        "ATC Mode-S Transponder y TCAS",
+        "Radio Altímetro (LRRA) y Weather Radar",
+        "GPWS/EGPWS (Modos 1–6) y WAGS",
+        "FMS/MCDU, BITE, Caza Fallas y SSM/WDM"
+      ],
+      "notes": "Módulo de 10 horas enfocado en arquitectura de sistemas de navegación, diagnóstico BITE, aislamiento de fallas e interpretación SSM/WDM en MD-80."
+    },
+    {
+      "id": "ata34-02-pitot-static",
+      "layout": "split-image",
+      "title": "Sistema Pitot-Static, RAT, Calefacción y Pruebas de Fuga",
+      "subtitle": "Captación neumática redundante, protección antihielo y requisitos RVSM / RII tras intervención",
+      "ataRef": "ATA 34-11",
+      "objective": "Componentes",
+      "notes": "Consultar AMM 34-11 y GPM para determinar prueba de baja presión (3,000 ft) vs alta altitud/RVSM (26,000 ft) según líneas abiertas.",
+      "bullets": [
+        {
+          "label": "4 sondas Pitot y 2 placas estáticas (5 sistemas)",
+          "detail": "Pitot Capt (izq.), F/O (der.), Aux (centro nariz) y Rudder Limiter (borde de ataque del estabilizador vertical). Dos placas estáticas simétricas alimentan 5 sistemas: Capt, F/O, Aux, Cabin y Alternate."
+        },
+        {
+          "label": "Válvulas selectoras, drenajes y sonda RAT",
+          "detail": "Válvulas NORM/ALT en paneles de Capt y F/O conectan estática alterna; sumideros de condensación en pozo de nariz/E&E. Sonda RAT entrega resistencia al indicador TAT/Thrust Rating y DFGC."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_117.png",
+        "alt": "Diagrama neumático del sistema Pitot-Static H34-187 del MD-80",
+        "caption": "Pitot-Static Systems (H34-187): 4 sondas Pitot, 5 sistemas estáticos, válvulas selectoras y sumideros"
+      }
+    },
+    {
+      "id": "ata34-02-pitot-static-cont",
+      "layout": "split-image",
+      "title": "Sistema Pitot-Static, RAT, Calefacción y Pruebas de Fuga (Cont.)",
+      "subtitle": "Captación neumática redundante, protección antihielo y requisitos RVSM / RII tras intervención",
+      "ataRef": "ATA 34-11",
+      "objective": "Componentes",
+      "notes": "Consultar AMM 34-11 y GPM para determinar prueba de baja presión (3,000 ft) vs alta altitud/RVSM (26,000 ft) según líneas abiertas.",
+      "bullets": [
+        {
+          "label": "Calefacción eléctrica (Air Data Sensor Heating)",
+          "detail": "Calentadores integrales en sondas Pitot (28 VDC) y mantas calefactoras en placas estáticas y RAT (115 VAC), supervisados por amperímetro HEATER CUR y selector en panel superior."
+        },
+        {
+          "label": "Pruebas de fuga Pitot-Static (3,000 ft / 26,000 ft RVSM)",
+          "detail": "Ítem RII al abrir líneas primarias. No requiere prueba si se reemplaza un solo componente con quick-disconnect y bloqueo visual positivo; obligatoria si se intervienen ≥2 sistemas o sin QD."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "text": "Nunca remover los racimos de 4 puertos de su placa estática: la superficie aerodinámica de la placa compensa errores de flujo de aire (SSEC)."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_119.jpg",
+        "alt": "Fotografía real de placa estática en el fuselaje del MD-80 con puertos Capitán, Primer Oficial, Auxiliar y Cabina",
+        "caption": "Placa estática real en fuselaje delantero: arreglos de 4 orificios (Capitán, F/O, Auxiliar y Cabina)"
+      }
+    },
+    {
+      "id": "ata34-03-cadc-switching",
+      "layout": "split-image",
+      "title": "Central Air Data System (CADC 1 & 2) y Switching Unit",
+      "subtitle": "Cómputo digital redundante de parámetros de aire y distribución conmutable en cabina",
+      "ataRef": "ATA 34-16 / 34-12",
+      "objective": "Componentes",
+      "notes": "Verificar la diferencia entre datos dedicados (ej. EGPWS recibe CADC-1 en GPWS básico, CADC 1 y 2 en EGPWS) y datos conmutados.",
+      "bullets": [
+        {
+          "label": "Arquitectura de cada CADC (Honeywell)",
+          "detail": "Unidad de estado sólido con dos módulos transductores de presión (Total/Static), tarjetas enchufables y fuente de poder; calcula Altitud Barométrica, CAS/IAS, Mach, V/S, SAT y TAT."
+        },
+        {
+          "label": "Entradas de calibración y corrección",
+          "detail": "Presiones Pitot/Static, sonda RAT, jumpers de Static Source Error Correction (SSEC), jumpers de Vmo/Mmo y señal Baro Set desde los altímetros electrónicos."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_126.png",
+        "alt": "Diagrama del Central Air Data System H34-237 con CADC-1, CADC-2, Air Data Switching Unit e instrumentos",
+        "caption": "Central Air Data System (H34-237): CADC 1/2, Air Data Instrument Switching Unit y usuarios principales"
+      }
+    },
+    {
+      "id": "ata34-03-cadc-switching-cont",
+      "layout": "split-image",
+      "title": "Central Air Data System (CADC 1 & 2) y Switching Unit (Cont.)",
+      "subtitle": "Cómputo digital redundante de parámetros de aire y distribución conmutable en cabina",
+      "ataRef": "ATA 34-16 / 34-12",
+      "objective": "Componentes",
+      "notes": "Verificar la diferencia entre datos dedicados (ej. EGPWS recibe CADC-1 en GPWS básico, CADC 1 y 2 en EGPWS) y datos conmutados.",
+      "bullets": [
+        {
+          "label": "Salidas críticas a aviónica y seguridad",
+          "detail": "Alimenta EFIS SG 1/2, DFGC 1/2, Stall Warning 1/2, Windshear (WSC), FMS/GFMS 1/2, IRS, EGPWS, CAWS, FDAU y ATC Mode-S Transponders 1/2."
+        },
+        {
+          "label": "Air Data Instrument Switching Unit (Estante 2, Rack Izq.)",
+          "detail": "Selector superior: en NORM (CADC-1→Capt, CADC-2→F/O); en BOTH ON 1 o BOTH ON 2 unifica todos los indicadores en un CADC y enciende la luz ámbar CADC."
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "text": "Al conmutar a BOTH ON 1 o BOTH ON 2, la perilla BARO del lado seleccionado controla simultáneamente ambos altímetros eléctricos (la opuesta queda inoperativa)."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_128.png",
+        "alt": "Selector CADC en panel superior, luz ámbar CADC y ubicación en Aft Left Radio Rack",
+        "caption": "Conmutación CADC (NORM / BOTH ON 1 / BOTH ON 2), luz ámbar de transferencia y ubicación en rack E&E"
+      }
+    },
+    {
+      "id": "ata34-04-air-data-indicators",
+      "layout": "split-image",
+      "title": "Indicadores Air Data y Sistema Altitude Alerting",
+      "subtitle": "Indicadores Primarios y Standby",
+      "ataRef": "ATA 34-12 / 34-13 / 34-14",
+      "objective": "Componentes",
+      "notes": "En falla del sistema asesor Vmo del CADC, la aguja Vmo se posiciona automáticamente en 257.5 kt.",
+      "bullets": [
+        {
+          "label": "Altímetros Primarios (28 VAC) y Standby",
+          "detail": "Decodifican altitud corregida del CADC con bandera OFF ante falla, bug de referencia y perilla Baro. Standby Altimeter y Standby ASI (0–450 kt) operan neumáticamente con Aux Pitot / Alt Static."
+        },
+        {
+          "label": "Mach / Airspeed Indicator",
+          "detail": "Muestra Mach (3 dígitos), CAS (0–450 kt), Vmo (257.5–450 kt) y bug de comando desde DFGC. Señal inválida fija Mach en .000 + flag OFF; pérdida >2 s fija .054 + flag; discreto Overspeed va a CAWS."
+        },
+        {
+          "label": "Vertical Speed / TCAS Indicator",
+          "detail": "Señal analógica proporcional ±10 VDC (~500 mV por 1,000 fpm) desde CADC; bandera VSI aparece por pérdida de validez, sobre-rango (>±10 VDC) o falla de seguimiento."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_140.png",
+        "alt": "Diagrama de interfaces de altímetros, baro set desde Standby Altimeter hacia DFGS y enlace a Transponders",
+        "caption": "Altimeter Interfaces: salida independiente 29.92\" hacia ATC Transponders y corrección baro hacia DFGS"
+      }
+    },
+    {
+      "id": "ata34-04-air-data-indicators-cont",
+      "layout": "split-image",
+      "title": "Indicadores Air Data y Sistema Altitude Alerting (Cont.)",
+      "subtitle": "Altitude Alerting y Salidas Independientes",
+      "ataRef": "ATA 34-12 / 34-13 / 34-14",
+      "objective": "Componentes",
+      "notes": "En falla del sistema asesor Vmo del CADC, la aguja Vmo se posiciona automáticamente en 257.5 kt.",
+      "bullets": [
+        {
+          "label": "Lógica de aproximación (DFGC)",
+          "detail": "Armado al preseleccionar altitud en el FGP: al aproximarse a 750 ft del nivel seleccionado enciende luz ámbar fija y se apaga al cruzar 250 ft."
+        },
+        {
+          "label": "Alerta de desviación (±250 ft)",
+          "detail": "Si la aeronave se desvía más de ±250 ft de la altitud seleccionada, destellan las luces ámbar y la CAWS emite tono + voz 'ALTITUDE' (cancela al regresar, pulsar perilla o reseleccionar)."
+        },
+        {
+          "label": "Referencia a Transponders y DFGS",
+          "detail": "ATC Transponder 1 y 2 reciben altitud fija en 29.92\" directo de CADC-1 y CADC-2 (independiente del DFGS). Altitude Alert/Capture usa CADC corregido por el Baro Set del Standby Altimeter."
+        }
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Un ajuste barométrico erróneo en el Standby Altimeter afecta directamente la captura y alerta de altitud del DFGS aunque los altímetros primarios marquen correctamente."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_143.png",
+        "alt": "Indicador Mach/Airspeed del MD-80 con puntero Vmo, lectura Mach y banderas OFF y A/S",
+        "caption": "Mach/Airspeed Indicator: lectura digital Mach, CAS, aguja Vmo y banderas de falla OFF / A/S"
+      }
+    },
+    {
+      "id": "ata34-05-attitude-heading-efis",
+      "layout": "split-image",
+      "title": "Actitud, Rumbo (VG / IRS / Compass) e Integración EFIS",
+      "subtitle": "Actitud (VG / IRS) y Standby Horizon",
+      "ataRef": "ATA 34-21 / 34-22 / 34-23",
+      "objective": "Componentes",
+      "notes": "Las 4 unidades de pantalla (DU) del EFIS son físicamente idénticas y asumen función PFD o ND según su conector de rack superior o inferior.",
+      "bullets": [
+        {
+          "label": "Vertical Gyros 1, 2 y Auxiliar (Comp. Del.)",
+          "detail": "Sensan pitch y roll en señales sincro CX para DFGC, PFD/ADI, TCAS, WXR (VG-2) y FDAU. El selector superior VERT GYRO (L ON AUX / NORM / R ON AUX) comanda motores del Attitude Switching Unit."
+        },
+        {
+          "label": "Standby Horizon e Inversor Estático",
+          "detail": "Alimentado por 115 VAC 400 Hz 3φ independiente (giro en 3–5 min). Precaución de caging: no halar perilla antes de 60 s de operación ni sostenerla más de 120 s."
+        },
+        {
+          "label": "Inertial Reference System (IRS)",
+          "detail": "En flotas equipadas con IRS/FMS, provee actitud, rumbo verdadero/magnético, velocidad inercial y aceleraciones digitales vía ARINC 429 a EFIS, TCAS, FMS y DFGS."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_149.png",
+        "alt": "Esquema del sistema de Actitud con VG-1, VG-2, Aux Vertical Gyro, Attitude Switching Unit y Symbol Generators",
+        "caption": "Attitude System: VG-1, VG-2, Aux Gyro, Attitude Switching Unit y distribución hacia DFGC, WXR, TCAS y EFIS"
+      }
+    },
+    {
+      "id": "ata34-05-attitude-heading-efis-cont",
+      "layout": "split-image",
+      "title": "Actitud, Rumbo (VG / IRS / Compass) e Integración EFIS (Cont.)",
+      "subtitle": "Gyrosyn Compass e Integración EFIS",
+      "ataRef": "ATA 34-21 / 34-22 / 34-23",
+      "objective": "Componentes",
+      "notes": "Las 4 unidades de pantalla (DU) del EFIS son físicamente idénticas y asumen función PFD o ND según su conector de rack superior o inferior.",
+      "bullets": [
+        {
+          "label": "Gyrosyn Compass System (34-21)",
+          "detail": "Flux Valve + Directional Gyro + Compass Amp + Compass Indicator (alimentación cruzada: DG-2→Capt CI y DG-1→F/O CI). Alimenta EFIS SG, DFGC, VOR/ILS, TCAS, FMS y FDAU."
+        },
+        {
+          "label": "EFIS Symbol Generators (SG-1 / SG-2)",
+          "detail": "Procesadores duales con crosstalk ARINC 429; conmutación BOTH ON 1/2 en panel superior y brillo automático vía Remote Light Sensor (RLS) en glareshield."
+        },
+        {
+          "label": "PFD Split Cue y Modos del ND",
+          "detail": "PFD integra actitud, barras FD, desviación LOC/GS, radio altitud, DH y Marker Beacon. ND ofrece modos ROSE (tipo HSI), ARC (sector radar), MAP (ruta FMS), PLAN (Norte arriba) y COMPACT."
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "text": "Si se ilumina el anunciador AUX GYRO INOP junto al selector VERT GYRO, está prohibido transferir la instrumentación fuera de NORM."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_181.png",
+        "alt": "Componentes del sistema EFIS del MD-80: Symbol Generators, Display Units PFD/ND, Mode Select, Dimming y RLS",
+        "caption": "Componentes EFIS (34-987C): 2 Symbol Generators, 4 Display Units intercambiables, paneles y selector BOTH ON 1/2"
+      }
+    },
+    {
+      "id": "ata34-06-vor-ils-marker",
+      "layout": "split-image",
+      "title": "Sistemas VOR / ILS y Marker Beacon",
+      "subtitle": "Receptores duales VHF Nav, antenas dedicadas, guía de aproximación e indicación en PFD / ND / RDMI",
+      "ataRef": "ATA 34-31 / 34-32",
+      "objective": "Componentes",
+      "notes": "En aeronaves no-EFIS, las desviaciones VOR/LOC/GS y curso seleccionado se muestran en el Horizontal Situation Indicator (HSI) y RDMI.",
+      "bullets": [
+        {
+          "label": "Receptores duales VHF NAV (VOR/ILS 1 & 2)",
+          "detail": "Instalados en racks E&E (delantero derecho y trasero izquierdo) y sintonizados desde los paneles VHF NAV del DFGCP en el glareshield (108.00–117.95 MHz)."
+        },
+        {
+          "label": "Antenas independientes VOR/LOC y Glideslope",
+          "detail": "Cada receptor cuenta con antena VOR/Localizer y antena Glideslope dedicadas para recepción simultánea de curso lateral y senda de planeo durante aproximaciones ILS."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_195.png",
+        "alt": "Diagrama del sistema VOR/ILS H34-153A con receptores 1 y 2, antenas VOR/LOC y Glideslope, DFGS, FMS y EFIS",
+        "caption": "VOR/ILS System (H34-153A): sintonía dual, antenas separadas y distribución a EFIS, RDMI, DFGS y FMS"
+      }
+    },
+    {
+      "id": "ata34-06-vor-ils-marker-cont",
+      "layout": "split-image",
+      "title": "Sistemas VOR / ILS y Marker Beacon (Cont.)",
+      "subtitle": "Receptores duales VHF Nav, antenas dedicadas, guía de aproximación e indicación en PFD / ND / RDMI",
+      "ataRef": "ATA 34-31 / 34-32",
+      "objective": "Componentes",
+      "notes": "En aeronaves no-EFIS, las desviaciones VOR/LOC/GS y curso seleccionado se muestran en el Horizontal Situation Indicator (HSI) y RDMI.",
+      "bullets": [
+        {
+          "label": "Salidas de navegación, guía y audio",
+          "detail": "Entrega marcación VOR, desviaciones LOC/GS y audio Morse de identificación (filtrado por switch VOICE/IDENT en ACP) hacia DFGS (Autoland), FMS (actualización de posición), RDMI y EFIS SG."
+        },
+        {
+          "label": "Marker Beacon (75 MHz)",
+          "detail": "Receptor en estante del rack delantero derecho; decodifica balizas Outer (azul), Middle (ámbar) e Inner (blanca) presentándolas en PFD/anunciadores y audio en ACP."
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "text": "Al sintonizar una frecuencia ILS en el panel VHF NAV, el Symbol Generator habilita automáticamente las escalas LOC/GS en PFD y ND y canaliza la frecuencia DME apareada."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_185.png",
+        "alt": "Primary Flight Display Split Cue mostrando escalas de Localizer, Glideslope, Radio Altitud y Marker Beacon",
+        "caption": "PFD Split Cue: escalas de desviación Localizer/Glideslope, Rising Runway, DH y anunciación Marker Beacon"
+      }
+    },
+    {
+      "id": "ata34-07-adf-dme",
+      "layout": "split-image",
+      "title": "Sistemas ADF (Automatic Direction Finder) y DME",
+      "subtitle": "ADF (Automatic Direction Finder)",
+      "ataRef": "ATA 34-52 / 34-53",
+      "objective": "Componentes",
+      "notes": "La distancia reportada por el DME es distancia oblicua (slant range) en millas náuticas, influenciada por la altitud sobre la estación.",
+      "bullets": [
+        {
+          "label": "Antena combinada Sense / Loop",
+          "detail": "Instalada en la línea central superior del fuselaje bajo cubierta dieléctrica; aloja un elemento omnidireccional (Sense) y dos antenas direccionales ortogonales (Loop)."
+        },
+        {
+          "label": "Modos de operación (ADF / ANT)",
+          "detail": "En modo ADF utiliza elementos Sense + Loop para calcular marcación hacia radiofaros NDB; en modo ANT usa solo el elemento Sense para recepción limpia de audio sin marcación."
+        },
+        {
+          "label": "Control, BITE y presentación",
+          "detail": "Panel en pedestal con frecuencia activa/standby y switch de transferencia; LEDs frontales BITE en el receptor ADF-700. Presentación en ND (vía Mode Select Panel) y agujas del RDMI."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_158.png",
+        "alt": "Diagrama del sistema ADF-700 con antena Loop/Sense, panel de control, ND y RDMI",
+        "caption": "Automatic Direction Finder System: antena Loop/Sense combinada, receptor ADF-700, ND y RDMI"
+      }
+    },
+    {
+      "id": "ata34-07-adf-dme-cont",
+      "layout": "split-image",
+      "title": "Sistemas ADF (Automatic Direction Finder) y DME (Cont.)",
+      "subtitle": "DME (Distance Measuring Equipment)",
+      "ataRef": "ATA 34-52 / 34-53",
+      "objective": "Componentes",
+      "notes": "La distancia reportada por el DME es distancia oblicua (slant range) en millas náuticas, influenciada por la altitud sobre la estación.",
+      "bullets": [
+        {
+          "label": "Doble sistema DME-1 y DME-2",
+          "detail": "Dos interrogadores en rack trasero izquierdo E&E con antenas blade polarizadas verticalmente en vientre del fuselaje (delantera = DME-1, trasera = DME-2)."
+        },
+        {
+          "label": "Interrogación en banda L (960–1220 MHz)",
+          "detail": "252 canales (126 X / 126 Y) sintonizados automáticamente por los paneles VHF NAV; transmite pares de pulsos y mide el tiempo de respuesta terrestre (ident 1,350 Hz cada 30 s)."
+        },
+        {
+          "label": "Supresión mutua y lectura en cabina",
+          "detail": "Envía pulso de supresión al Transponder y al otro DME para proteger receptores. Distancia en NM aparece en esquinas superiores del ND (o '---' si inválida) y ventanas DME-1/2 del HSI/RDMI."
+        }
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Si ambos DME operan simultáneamente sin falla en banda L pero presentan saltos de lectura o pérdida al transmitir ATC, verificar la línea coaxial del bus de supresión mutua."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_211.png",
+        "alt": "Diagrama de interrogación y respuesta del sistema DME entre el MD-80 y la estación terrestre",
+        "caption": "DME System: medición de distancia oblicua (slant range) mediante pares de pulsos interrogación/respuesta"
+      }
+    },
+    {
+      "id": "ata34-08-atc-tcas",
+      "layout": "split-image",
+      "title": "ATC Transponder (Mode A/C/S) y Sistema TCAS",
+      "subtitle": "Vigilancia secundaria ATC, enlace Mode-S y alertas de tráfico/resolución (TA/RA) en VSI-TCAS",
+      "ataRef": "ATA 34-54 / 34-46",
+      "objective": "Componentes",
+      "notes": "Los leds frontales de cada transponder (LRU STATUS, ANT TOP/BOT FAIL, ALTITUDE FAIL, CONTROL FAIL) agilizan el aislamiento tras presionar TEST.",
+      "bullets": [
+        {
+          "label": "Transponders Mode-S duales y antenas",
+          "detail": "Dos unidades en rack trasero izquierdo E&E (opera una a la vez mediante selector ATC 1/2); cada transponder posee antena superior e inferior para cobertura omnidireccional."
+        },
+        {
+          "label": "Modos A, C y S con altitud independiente",
+          "detail": "Modo A transmite código squawk de 4 dígitos; Modo C reporta altitud fija a 29.92\" desde CADC independiente (XPDR-1←CADC-1, XPDR-2←CADC-2); Modo S coordina datos aire-aire con TCAS."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_162.png",
+        "alt": "Diagrama del sistema ATC Mode S Transponder 1 y 2 con antenas superior/inferior, panel y enlace a TCAS y CADS",
+        "caption": "ATC Mode-S Transponder System: transponders 1/2, antenas duales, CADS independiente y enlace TCAS"
+      }
+    },
+    {
+      "id": "ata34-08-atc-tcas-cont",
+      "layout": "split-image",
+      "title": "ATC Transponder (Mode A/C/S) y Sistema TCAS (Cont.)",
+      "subtitle": "Vigilancia secundaria ATC, enlace Mode-S y alertas de tráfico/resolución (TA/RA) en VSI-TCAS",
+      "ataRef": "ATA 34-54 / 34-46",
+      "objective": "Componentes",
+      "notes": "Los leds frontales de cada transponder (LRU STATUS, ANT TOP/BOT FAIL, ALTITUDE FAIL, CONTROL FAIL) agilizan el aislamiento tras presionar TEST.",
+      "bullets": [
+        {
+          "label": "Sistema TCAS II y supresión mutua",
+          "detail": "Computador TCAS interroga transponders vecinos y recibe Radio Altímetro, IRS y Mode-S; coordina supresión mutua de pulsos con ATC y DME para evitar auto-interferencias."
+        },
+        {
+          "label": "Alertas TA y RA en VSI-TCAS (TVI-920)",
+          "detail": "Traffic Advisory (TA) alerta visual/aural sin maniobra; Resolution Advisory (RA) ordena ascenso/descenso preventivo o correctivo mediante arcos rojo/verde en VSI-TCAS y altavoces dedicados."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "text": "Si ocurre una alerta activa de GPWS/EGPWS, este envía un discreto al TCAS para inhibir mensajes de voz TCAS y conmutar el sistema a modo TA solamente."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_147.png",
+        "alt": "Indicador Vertical Speed / TCAS Collins TVI-920 mostrando símbolos de tráfico y rango",
+        "caption": "VSI/TCAS (Collins TVI-920): despliegue combinado de velocidad vertical, tráfico TA y arcos de comando RA"
+      }
+    },
+    {
+      "id": "ata34-09-lrra-wxr",
+      "layout": "split-image",
+      "title": "Radio Altímetro (LRRA) y Radar Meteorológico (WXR)",
+      "subtitle": "Radio Altímetro (LRRA 1 & 2)",
+      "ataRef": "ATA 34-42 / 34-41",
+      "objective": "Componentes",
+      "notes": "En aeronaves con EGPWS, el botón TERR en el panel principal conmuta la presentación del ND entre Weather Radar y Terrain Display.",
+      "bullets": [
+        {
+          "label": "Antenas Tx/Rx separadas (0–2,500 ft AGL)",
+          "detail": "Cada sistema emplea un transceptor y dos antenas ventrales separadas (Tx y Rx) por aislamiento de señal; permanece inoperativo sobre 2,500 ft AGL."
+        },
+        {
+          "label": "Presentación en PFD y Decision Height",
+          "detail": "Despliega lectura digital, cinta de radio altitud y rising runway en ambos PFD; perilla DH en Dimming Panel ajusta altura de decisión y alerta en SG-1."
+        },
+        {
+          "label": "Integración crítica en aproximación",
+          "detail": "Alimenta DFGS (Autoland y Retard a 50 ft), TCAS (inhibición RA cerca del suelo), GPWS/EGPWS (exclusivamente RA-1) y WXR predictivo (RA-2)."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_196.png",
+        "alt": "Diagrama del sistema Radio Altimeter H34-142A con transceptores 1 y 2, antenas Tx/Rx separadas y usuarios",
+        "caption": "Radio Altimeter System (H34-142A): sistemas 1 y 2, antenas Tx/Rx dedicadas y distribución a EFIS, DFGS, TCAS y GPWS"
+      }
+    },
+    {
+      "id": "ata34-09-lrra-wxr-cont",
+      "layout": "split-image",
+      "title": "Radio Altímetro (LRRA) y Radar Meteorológico (WXR) (Cont.)",
+      "subtitle": "Weather Radar (WXR Bendix RTA-4A)",
+      "ataRef": "ATA 34-42 / 34-41",
+      "objective": "Componentes",
+      "notes": "En aeronaves con EGPWS, el botón TERR en el panel principal conmuta la presentación del ND entre Weather Radar y Terrain Display.",
+      "bullets": [
+        {
+          "label": "Transceptor, pedestal y antena plana",
+          "detail": "R/T en compartimento delantero de accesorios (9,345 MHz, 125 W); antena flat-plate de 30\" en radomo estabilizada en pitch/roll por VG-2 o Aux Gyro."
+        },
+        {
+          "label": "Control en pedestal y presentación en ND",
+          "detail": "Panel P40-290 controla modos (TEST, WX, WX/TURB, MAP), GAIN y TILT; los retornos meteorológicos se superponen en los modos ARC y MAP del ND."
+        },
+        {
+          "label": "Precauciones de radiación RF en tierra",
+          "detail": "PROHIBIDO operar el WXR durante carga de combustible o cerca de cisternas/líquidos inflamables. Mantener personal fuera de la zona MPEL (37 ft / 240°) y nunca mirar guías de onda abiertas."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "text": "Antes de energizar el WXR en hangar o rampa, confirmar área frontal despejada a más de 37 ft en un sector de 240°, ausencia de operaciones de combustible y radomo cerrado o carga ficticia instalada."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_219.png",
+        "alt": "Límite de exposición permisible MPEL del radar meteorológico mostrando arco de 240 grados y distancia de 37 pies",
+        "caption": "Precaución RF (AC 20-68B): frontera MPEL de 37 ft / 240° (10 mW/cm²) y prohibición absoluta durante reabastecimiento"
+      }
+    },
+    {
+      "id": "ata34-10-gpws-egpws",
+      "layout": "grid-cards",
+      "title": "GPWS / EGPWS — Modos 1 al 6 y Alertas de Terreno",
+      "subtitle": "Computador en Right Aft Radio Rack (RA-1, CADC 1/2, VOR/ILS-1, Gear/Flaps, GPS/GFMS) con carga PCMCIA",
+      "ataRef": "ATA 34-45",
+      "objective": "Componentes",
+      "notes": "Verificar la actualización vigente de la base de datos de terreno mediante la ranura PCMCIA frontal del computador EGPWS.",
+      "cards": [
+        {
+          "tag": "< 2,450 ft AGL",
+          "title": "Modo 1 · Descenso Excesivo",
+          "items": [
+            "Compara radio altitud vs régimen de descenso barométrico sin importar configuración.",
+            "Visual: luz roja GPWS. Aural: 'SINK RATE' (c/0.75 s) y 'WHOOP-WHOOP PULL UP' continuo."
+          ]
+        },
+        {
+          "tag": "< 1,800 ft AGL",
+          "title": "Modo 2 · Cierre con Terreno",
+          "items": [
+            "Detecta tasa excesiva de acercamiento al terreno creciente bajo 1,800 ft AGL.",
+            "Visual: luz roja GPWS. Aural: 'TERRAIN-TERRAIN' rápido seguido de 'WHOOP-WHOOP PULL UP'."
+          ]
+        },
+        {
+          "tag": "50 – 700 ft AGL",
+          "title": "Modo 3 · Pérdida Post-Despegue",
+          "items": [
+            "Activo tras despegue o go-around ante pérdida excesiva de altitud barométrica.",
+            "Aural: 'DON'T SINK, DON'T SINK' cada 0.75 s hasta recuperar ascenso positivo."
+          ]
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_197.png",
+        "alt": "Diagrama del sistema Ground Proximity Warning System H34-144B con entradas, switch OVRD/NORM/TEST y luces",
+        "caption": "GPWS/EGPWS (H34-144B): entradas de sensores, switch GND PROX WARN (OVRD/NORM/TEST) y salidas a cabina/TCAS/DFDAU"
+      }
+    },
+    {
+      "id": "ata34-10-gpws-egpws-cont",
+      "layout": "grid-cards",
+      "title": "GPWS / EGPWS — Modos 1 al 6 y Alertas de Terreno (Cont.)",
+      "subtitle": "Computador en Right Aft Radio Rack (RA-1, CADC 1/2, VOR/ILS-1, Gear/Flaps, GPS/GFMS) con carga PCMCIA",
+      "ataRef": "ATA 34-45",
+      "objective": "Componentes",
+      "notes": "Verificar la actualización vigente de la base de datos de terreno mediante la ranura PCMCIA frontal del computador EGPWS.",
+      "cards": [
+        {
+          "tag": "Gear / Flaps",
+          "title": "Modos 4A / 4B · Configuración",
+          "items": [
+            "4A (<0.35 M, tren arriba): 'TOO LOW GEAR' / 'TOO LOW TERRAIN'.",
+            "4B (<700 ft AGL, <0.29 M, tren abajo sin flaps landing): 'TOO LOW FLAP' / 'TOO LOW TERRAIN'."
+          ]
+        },
+        {
+          "tag": "< 1,000 ft RA + ILS",
+          "title": "Modo 5 · Bajo Glideslope",
+          "items": [
+            "Activo bajo 1,000 ft de radio altitud con frecuencia ILS válida y desviación inferior.",
+            "Visual: luz ámbar BELOW G/S (pulsador inhibidor). Aural: 'GLIDESLOPE' (aumenta volumen/tasa)."
+          ]
+        },
+        {
+          "tag": "Terrain Clearance Floor",
+          "title": "Modo 6 (EGPWS) · TCF",
+          "items": [
+            "Envolvente protectora alrededor de pista vía GPS/GFMS y base de datos PCMCIA.",
+            "Aural: 'TOO LOW TERRAIN', 'CAUTION TERRAIN' (c/7 s) y 'TERRAIN TERRAIN PULL UP'; auto-despliega TERR en ND."
+          ]
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "text": "Todas las alertas vocales del GPWS/EGPWS se emiten por un altavoz dedicado en el panel superior (overhead), independiente de la CAWU."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_200.png",
+        "alt": "Ubicación de botones TERR y OVRD/FAIL en el panel principal de instrumentos del Capitán",
+        "caption": "Switchlights TERR (selección Radar/Terreno en ND) y OVRD/FAIL (anulación/falla de Terrain Clearance Floor)"
+      }
+    },
+    {
+      "id": "ata34-11-wags-windshear",
+      "layout": "split-image",
+      "title": "Windshear Alert and Guidance System (WAGS)",
+      "subtitle": "Detección de cizalladura de bajo nivel (≤1,500 ft RA), alertas rojas/ámbar y guía en FD / FMA",
+      "ataRef": "ATA 34-47",
+      "objective": "Componentes",
+      "notes": "Las luces WNDSHR (roja y ámbar) se ubican en ambos glareshields junto a las luces STALL y dentro del PFD.",
+      "bullets": [
+        {
+          "label": "Windshear Computer (WSC — Aft Left Radio Rack)",
+          "detail": "LRU único de procesamiento dual; compara velocidad aerodinámica (CADC) contra aceleración/velocidad inercial (DFGS) y margen al stick shaker (Stall Warning 1/2)."
+        },
+        {
+          "label": "Ventana operativa y alertas Ámbar vs Roja",
+          "detail": "Alertas/guía habilitadas ≤1,500 ft RA. Incremento de rendimiento (headwind/updraft) enciende luz ámbar WNDSHR; pérdida (tailwind/downdraft) enciende luz roja WNDSHR + tono + voz 'WINDSHEAR' ×3 (CAWS)."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_210.png",
+        "alt": "Diagrama de bloques del Windshear Computer integrando CADC, DFGC, Stall Warning, EFIS, CAWS y GPWS",
+        "caption": "Windshear Computer (WSC): integración con CADC 1/2, DFGC 1/2, Stall Warning, EFIS SG, CAWS e inhibiciones"
+      }
+    },
+    {
+      "id": "ata34-11-wags-windshear-cont",
+      "layout": "split-image",
+      "title": "Windshear Alert and Guidance System (WAGS) (Cont.)",
+      "subtitle": "Detección de cizalladura de bajo nivel (≤1,500 ft RA), alertas rojas/ámbar y guía en FD / FMA",
+      "ataRef": "ATA 34-47",
+      "objective": "Componentes",
+      "notes": "Las luces WNDSHR (roja y ámbar) se ubican en ambos glareshields junto a las luces STALL y dentro del PFD.",
+      "bullets": [
+        {
+          "label": "Guía de cabeceo en Flight Director, AP y FMA",
+          "detail": "Envía comando de cabeceo por bus ARINC 429 al DFGS para barras F/D y servo AP; FMA anuncia modo armado AUT W/S o F/D W/S y el PFD muestra el Pitch Limit Indicator (PLI)."
+        },
+        {
+          "label": "Gestión automática de empuje e inhibiciones",
+          "detail": "Solicita límite TRI GA y dispara ART si está armado; inhibe Post-Stall Recovery (PSRS), trim automático (a <2° del shaker) y voz GPWS si se sigue la guía F/D."
+        }
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "El WSC utiliza el Status Test Panel (STP) para revisión de fallas en vuelo, historial de eventos de windshear y pruebas de mantenimiento."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_208.png",
+        "alt": "Perfil aerodinámico de microrráfaga (microburst / downburst) con corrientes descendentes de 6,000 a 7,000 fpm",
+        "caption": "Microburst de bajo nivel (<1,600 ft): transición rápida de viento de frente a descendente y viento de cola"
+      }
+    },
+    {
+      "id": "ata34-12-fms-mcdu",
+      "layout": "split-image",
+      "title": "Flight Management System (FMS / AFMC) y MCDU",
+      "subtitle": "Gestión lateral y vertical, base de datos de navegación e integración con CADC, IRS y DFGS",
+      "ataRef": "ATA 34-63 / 34-13",
+      "objective": "Componentes",
+      "notes": "Verificar vigencia del ciclo de base de datos de navegación en INIT REF / IDENT antes de despacho IFR/RNAV.",
+      "bullets": [
+        {
+          "label": "MCDU (Multipurpose Control Display Unit)",
+          "detail": "Interfaz de cabina (7.5\"×5.75\", CRT 14×24 caracteres) con 6 LSK por lado, scratchpad inferior, teclas de modo (INIT REF, RTE, LEGS, CLB/CRZ/DES, PROG) y tecla EXEC luminosa."
+        },
+        {
+          "label": "AFMC / GFMS y Base de Datos (Data Loader)",
+          "detail": "Computador de gestión de vuelo en rack trasero izquierdo; almacena rutas y procedimientos cargados vía Data Loader (ciclos AIRAC), permitiendo verificación y lectura desde la MCDU."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_276.png",
+        "alt": "Diagrama de bloques del AFMC System 34-1340 mostrando MCDU-1/2, Data Loader, CADC, IRS, VOR/ILS, DME, EFIS y DFGC",
+        "caption": "AFMC System Block Diagram (34-1340): arquitectura central del FMS con MCDU dual, Data Loader, sensores y guía"
+      }
+    },
+    {
+      "id": "ata34-12-fms-mcdu-cont",
+      "layout": "split-image",
+      "title": "Flight Management System (FMS / AFMC) y MCDU (Cont.)",
+      "subtitle": "Gestión lateral y vertical, base de datos de navegación e integración con CADC, IRS y DFGS",
+      "ataRef": "ATA 34-63 / 34-13",
+      "objective": "Componentes",
+      "notes": "Verificar vigencia del ciclo de base de datos de navegación en INIT REF / IDENT antes de despacho IFR/RNAV.",
+      "bullets": [
+        {
+          "label": "Fusión de sensores (CADC, IRS, VOR/ILS, DME)",
+          "detail": "Integra altitud/Mach/TAS del CADC, posición/actitud/viento del IRS, reloj digital del Capitán y sintonía automática vía Tuning Converters hacia DME-1/2 y VOR/ILS para radio-actualización."
+        },
+        {
+          "label": "Salidas hacia DFGS y EFIS (MAP / PLAN)",
+          "detail": "Entrega comandos de navegación lateral/vertical y rendimiento (LNAV/VNAV/PERF) a DFGC-1/2 y genera plan de vuelo, waypoints, DTW y ETA en los ND vía EFIS SG-1/2."
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "text": "La pérdida de actualización desde IRS o DME degrada la precisión de navegación RNAV y dispara mensajes de aviso en el scratchpad y en el PFD (MCDU MSG)."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_275.jpg",
+        "alt": "Carátula frontal de la Multipurpose Control Display Unit (MCDU) con pantalla 14x24, LSK y scratchpad",
+        "caption": "MCDU: pantalla CRT de 14 líneas × 24 caracteres, 6 Line Select Keys por lado, scratchpad y tecla EXEC"
+      }
+    },
+    {
+      "id": "ata34-13-bite-navegacion",
+      "layout": "bite-procedure",
+      "title": "Procedimientos BITE en ATA 34 y Equipos de Rampa",
+      "subtitle": "Los 3 Auto-Tests del CADC, pruebas BITE de WSC/EGPWS/WXR/TCAS/DME y verificación con ADTS e IFR-6000",
+      "ataRef": "ATA 34-BITE",
+      "objective": "BITE",
+      "notes": "Confirmar siempre áreas hidráulicas y de superficies despejadas antes de pulsar PUSH TO TEST en el CADC.",
+      "steps": [
+        {
+          "step": "01",
+          "title": "CADC — Los 3 Auto-Tests frontales (MODE SELECT + PUSH TO TEST)",
+          "detail": "Ejecutar secuencialmente: (1) FUNCTION TEST (lleva indicadores a valores fijos de prueba), (2) DELTA TEST (verifica lazo funcional con DFGC/Autopilot) y (3) FAILURE WARNING (activa banderas OFF en Alt/Mach/VSI y fija Vmo en 257±10 kt). — Esperado: Luz VALID WHEN ON encendida; al soltar en Failure Warning, leer los 2 LEDs FAILURE HISTORY: OFF/OFF = NO FAIL, ON/ON = DADC, OFF/ON = ALT, ON/OFF = A/S."
+        },
+        {
+          "step": "02",
+          "title": "WSC, EGPWS y EFIS (Overhead Switches y Status Test Panel)",
+          "detail": "En tierra, pulsar WNDSHR TEST y colocar GND PROX WARN en TEST (panel superior); para historial del WSC y pruebas EFIS, usar el STP (colocar switch STP MODE SELECT en EFIS Select cuando aplique). — Esperado: WSC ilumina WNDSHR ámbar/roja y dispara voz 'WINDSHEAR'; EGPWS ilumina GPWS/BELOW G/S y recorre alertas aurales; STP lista fallas en memoria sin fallos activos."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_130.png",
+        "alt": "Panel frontal del Honeywell Central Air Data Computer mostrando MODE SELECT, PUSH TO TEST y luces FAILURE HISTORY",
+        "caption": "Panel frontal CADC: MODE SELECT (Function, Delta, Failure Warning), VALID WHEN ON y LEDs FAILURE HISTORY"
+      }
+    },
+    {
+      "id": "ata34-13-bite-navegacion-cont",
+      "layout": "bite-procedure",
+      "title": "Procedimientos BITE en ATA 34 y Equipos de Rampa (Cont.)",
+      "subtitle": "Los 3 Auto-Tests del CADC, pruebas BITE de WSC/EGPWS/WXR/TCAS/DME y verificación con ADTS e IFR-6000",
+      "ataRef": "ATA 34-BITE",
+      "objective": "BITE",
+      "notes": "Confirmar siempre áreas hidráulicas y de superficies despejadas antes de pulsar PUSH TO TEST en el CADC.",
+      "steps": [
+        {
+          "step": "03",
+          "title": "WXR, TCAS, Mode-S, ADF y DME (Paneles y LEDs frontales)",
+          "detail": "Seleccionar TEST en panel WXR (P40-290), pulsar TEST en panel ATC/TCAS y verificar LEDs PASS/FAIL o botones TEST en carátulas de DME, ADF-700 y Transponders. — Esperado: WXR despliega patrón multicolor de arcoíris en ND; TCAS/ATC presenta patrón de prueba en VSI-TCAS y audio 'TCAS SYSTEM TEST OK'; LEDs de LRU en PASS."
+        },
+        {
+          "step": "04",
+          "title": "Equipos de prueba en rampa (ADTS / DPS e IFR-6000)",
+          "detail": "Conectar ADTS/DPS (Air Data Test Set) con adaptadores homologados para simular altitud/CAS y fugas (3,000 ft / 26,000 ft RVSM); emplear IFR-6000 para interrogar ATC Mode-S, TCAS, DME y simular VOR/ILS. — Esperado: Tolerancias de estanqueidad dentro de AMM 34-10/11, correlación correcta de Mode-C (29.92\") con altitud simulada y disparo preciso de alertas TA/RA."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "text": "PRECAUCIÓN AMM (CADC SELF TEST): Bajo ciertas condiciones, ejecutar el auto-test del CADC (especialmente Delta Test) puede provocar el movimiento súbito de superficies de vuelo energizadas."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_127.jpg",
+        "alt": "Fotografía real del CADC-2 instalado en el rack E&E con mangueras Pitot/Static y LEDs frontales",
+        "caption": "CADC-2 instalado en rack E&E: tomas rápidas Total/Static, conector de prueba J4 y matriz FAILURE HISTORY"
+      }
+    },
+    {
+      "id": "ata34-14-troubleshooting",
+      "layout": "grid-cards",
+      "title": "Caza Fallas (Troubleshooting) en ATA 34",
+      "subtitle": "Metodología práctica para aislar discrepancias neumáticas, buses ARINC 429, alertas espúreas y actitud/rumbo",
+      "ataRef": "ATA 34-FIM",
+      "objective": "Caza Fallas",
+      "notes": "Documentar códigos de FAILURE HISTORY del CADC y mensajes del STP antes de remover cualquier LRU.",
+      "cards": [
+        {
+          "tag": "CADC vs Neumático",
+          "title": "Discrepancia Altitud / Airspeed",
+          "items": [
+            "Conmutar selector CADC a BOTH ON 1 / BOTH ON 2: si la falla desaparece en ambos lados, el error es del CADC opuesto o su línea neumática.",
+            "Conmutar STATIC SELECTOR a ALT; drenar sumideros, inspeccionar fugas y medir amperaje en METER SEL & HEAT para descartar hielo en puertos."
+          ]
+        },
+        {
+          "tag": "PFD / ND / DME / CADC",
+          "title": "Fallas de Bus ARINC 429",
+          "items": [
+            "Síntomas típicos: banderas OFF, Mach en .000/.054, guiones '---' en DME o ausencia de datos FMS/TCAS en pantallas.",
+            "Verificar si la falla afecta un solo usuario o múltiples receptores de un mismo transmisor (aislar pines TX+/TX- en rack vs Symbol Generator)."
+          ]
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_124.jpg",
+        "alt": "Fotografía real del panel superior ICE PROTECT mostrando selector METER SEL & HEAT y amperímetro",
+        "caption": "Panel Overhead ICE PROTECT: verificación de corriente de calentadores Pitot, Static, Stall Vane y RAT Probe"
+      }
+    },
+    {
+      "id": "ata34-14-troubleshooting-cont",
+      "layout": "grid-cards",
+      "title": "Caza Fallas (Troubleshooting) en ATA 34 (Cont.)",
+      "subtitle": "Metodología práctica para aislar discrepancias neumáticas, buses ARINC 429, alertas espúreas y actitud/rumbo",
+      "ataRef": "ATA 34-FIM",
+      "objective": "Caza Fallas",
+      "notes": "Documentar códigos de FAILURE HISTORY del CADC y mensajes del STP antes de remover cualquier LRU.",
+      "cards": [
+        {
+          "tag": "Entradas Discretas y RA",
+          "title": "Alertas Espúreas GPWS / TCAS / WAGS",
+          "items": [
+            "GPWS/EGPWS espúreo: revisar coaxial/antena de RA-1 (humedad), discretos de tren y PSEU (flaps >26°); usar GND PROX OVRD para aislar modo.",
+            "WAGS espúreo: consultar historial en STP para verificar acelerómetros DFGS (ISDAS) o señal de Shaker Margin desde Stall Warning."
+          ]
+        },
+        {
+          "tag": "VG / Compass / IRS",
+          "title": "Fallas de Actitud o Rumbo",
+          "items": [
+            "Actitud: conmutar VERT GYRO a L/R ON AUX (si AUX GYRO INOP está apagada) y verificar alimentación 115 VAC 400 Hz hacia VG-1/VG-2.",
+            "Rumbo: recordar cruce DG-2→Capt CI y DG-1→F/O CI; revisar discrepancia >±6° que bloquea el enganche del DFGS y continuidad de Flux Valve."
+          ]
+        }
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Antes de condenar un computador por falla de altitud en ATC Mode-C, recordar que el Transponder lee 29.92\" directo del CADC; una diferencia con la cabina suele deberse al ajuste Baro del altímetro."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_154.png",
+        "alt": "Esquema Compass System EFIS Aircraft 34-55 con Flux Valve, Directional Gyro, CI y Symbol Generators",
+        "caption": "Compass System EFIS (34-55): trazado de señales sincro/flux valve hacia CI, DFGC, VOR/ILS y Symbol Generators"
+      }
+    },
+    {
+      "id": "ata34-15-wiring-ssm-wdm",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos SSM y Cableado WDM (ATA 34)",
+      "subtitle": "Lectura de buses ARINC 429, líneas sincro/resolver, calefacción Pitot-Static y conmutación Air Data",
+      "ataRef": "ATA 34-WDM / SSM",
+      "objective": "Esquemáticos SSM/WDM",
+      "notes": "Utilizar siempre el recuadro de referencias cruzadas WIRING DIAGRAMS (ej. 33-13-01, 34-12-12, 34-16-12, 30-31-01) al rastrear señales entre capítulos.",
+      "cards": [
+        {
+          "tag": "CADC J1A/J1B (DB-1A..1D / DB-2A..2D, pines 57/58) → WSC, EFIS SG, DFGC, EGPWS",
+          "title": "Buses Digitales ARINC 429 (TX+ / TX- y Blindaje EWIS)",
+          "body": "Transmisión diferencial balanceada en par trenzado apantallado (A/B o HI/LO). El blindaje (shield) se aterriza en un solo extremo según práctica EWIS para evitar lazos de masa; verificar impedancia y continuidad de pines antes de sustituir LRUs."
+        },
+        {
+          "tag": "11-bit Coarse/Fine Resolver (WDM 34-23) · VG/Compass CX-CT-TX (X, Y, Z + Ref 26 VAC 400 Hz)",
+          "title": "Líneas Sincro / Resolver (Actitud, Rumbo y Altímetro)",
+          "body": "Los altímetros decodifican datos digitales vía oscilador 350 Hz y resolvers coarse/fine; VG y Compass usan ternas estator (X, Y, Z) y rotores 26 VAC. Un hilo abierto en terna genera error angular de 180° o bandera OFF/MONITOR."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_135.png",
+        "alt": "Esquemático WDM/SSM Altimeters 34-23 con Air Data Switching Unit U10-207, CADC-1/2, resolvers y buses",
+        "caption": "SSM/WDM Altimeters (34-23): CADC-1/2 (U10-202/203), Air Data Switching Unit (U10-207), resolvers y DFGC-1/2"
+      }
+    },
+    {
+      "id": "ata34-15-wiring-ssm-wdm-cont",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos SSM y Cableado WDM (ATA 34) (Cont.)",
+      "subtitle": "Lectura de buses ARINC 429, líneas sincro/resolver, calefacción Pitot-Static y conmutación Air Data",
+      "ataRef": "ATA 34-WDM / SSM",
+      "objective": "Esquemáticos SSM/WDM",
+      "notes": "Utilizar siempre el recuadro de referencias cruzadas WIRING DIAGRAMS (ej. 33-13-01, 34-12-12, 34-16-12, 30-31-01) al rastrear señales entre capítulos.",
+      "cards": [
+        {
+          "tag": "28 VDC-EMER (B1-265 Capt), 28 VDC-L (B1-174 Aux), 28 VDC-R (B1-266 F/O) · 115 VAC ØC Static/RAT",
+          "title": "Calefacción Pitot-Static y Monitoreo (WDM 30-31 / 34-11)",
+          "body": "Shunts S4-7/8/9 y transformadores de corriente (T1-57..65) alimentan el amperímetro I2-52 vía selector S1-13; relés sensores de corriente (R2-177..182) encienden la luz PITOT/STALL HEATER OFF ante circuito abierto."
+        },
+        {
+          "tag": "Selector P40-237 (28 VDC-EMER, B10-321) → Relés motorizados S1/S2 en U10-207 (34-12-04)",
+          "title": "Conmutación Air Data Switching (WDM 34-12-04)",
+          "body": "En NORM, S1/S2 enrutan ALT, IAS, MACH y VS desde CADC-1 (U10-202) al Capitán y CADC-2 (U10-203) al F/O; en BOTH ON 1/2 energizan el motor de conmutación, transfieren todas las líneas (incl. Baro Set) y cierran tierra a la luz ámbar CADC (B10-320)."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "text": "Al inspeccionar mazos ARINC 429 o líneas sincro bajo estándares EWIS, confirmar que los pigtails de pantalla no superen la longitud permitida por AMM/SWPM y no tengan terminación doble a tierra en campo."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_125.png",
+        "alt": "Esquemático Air Data Sensor Heating con circuitos 28 VDC Pitot, 115 VAC Static/RAT y relés de corriente",
+        "caption": "WDM/SSM Air Data Sensor Heating (30-31 / 34-11): buses 28 VDC/115 VAC, shunts S4-7/8/9, transformadores y relés"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "moduleId": "intro",
+  "moduleCode": "INTRODUCCIÓN",
+  "moduleTitle": "Presentación, Ponente, Buenas Prácticas y Fundamentos",
+  "hours": 3,
+  "slides": [
+    {
+      "id": "intro-01-cover",
+      "layout": "cover",
+      "badge": "CURSO TÉCNICO · 40 HORAS",
+      "title": "Aviónica MD-80 Series",
+      "subtitle": "Indicación, Comunicaciones, Navegación y Piloto Automático basados en el Manual de Mantenimiento del Fabricante (AMM / SSM / WDM / FIM)",
+      "bullets": [
+        "Arquitectura integral de aviónica para línea y hangar en aeronaves McDonnell Douglas MD-80",
+        "Enfoque práctico en pruebas BITE, aislamiento de fallas (troubleshooting) y lectura de esquemáticos",
+        "Integración de buenas prácticas EWIS y control de descargas electrostáticas (ESD)"
+      ],
+      "meta": {
+        "duration": "40 Horas Académicas (6 Bloques)",
+        "aircraft": "Serie MD-80 (ATA 31 · 23 · 34 · 22)",
+        "reference": "AMM / SSM / WDM / FIM / EWIS",
+        "instructor": "Leibis Omar Pinto Ortíz · TMA & Especialista en Aviónica"
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_016.png",
+        "caption": "Cabina de mando serie MD-80: paneles de vuelo, consola central, pedestal y sobrecabeza"
+      },
+      "cards": [
+        {
+          "tag": "INTRODUCCIÓN",
+          "title": "Componente / Módulo 1",
+          "body": "Descripción técnica, ubicación en rack E&E y parámetros."
+        },
+        {
+          "tag": "INTRODUCCIÓN",
+          "title": "Componente / Módulo 2",
+          "body": "Descripción técnica, ubicación en rack E&E y parámetros."
+        }
+      ],
+      "elements": [
+        {
+          "id": "txt-mx540ebg-502",
+          "type": "text",
+          "x": 680,
+          "y": 820,
+          "w": 440,
+          "h": 96,
+          "rotation": 0,
+          "opacity": 1,
+          "fill": "transparent",
+          "stroke": "#0072CE",
+          "strokeWidth": 0,
+          "text": "Leibis Pinto",
+          "textColor": "#FFFFFF",
+          "fontFamily": "'Georama', system-ui, sans-serif",
+          "fontSize": 47,
+          "fontWeight": 700,
+          "fontStyle": "normal",
+          "textDecoration": "none",
+          "textTransform": "none",
+          "textAlign": "right",
+          "locked": false,
+          "zIndex": 1
+        }
+      ],
+      "style": {
+        "accentColor": "#040A5B"
+      }
+    },
+    {
+      "id": "intro-02-bio",
+      "layout": "bio",
+      "badge": "PONENTE DEL CURSO",
+      "title": "Leibis Omar Pinto Ortíz",
+      "subtitle": "Técnico en Mantenimiento Aeronáutico (TMA) & Especialista en Aviónica",
+      "speaker": {
+        "name": "Leibis Omar Pinto Ortíz",
+        "role": "Técnico en Aviónica · Inspector Aeronáutico · Instructor",
+        "summary": "Formado en la Escuela de Adiestramiento Aeropostal (1989–1991), con amplia trayectoria en mantenimiento de línea, inspección, coordinación de centro de mantenimiento e integración de aviónica.",
+        "licenses": [
+          "Licencia INAC de Técnico en Mantenimiento Aeronáutico",
+          "Habilitación: Motores a Turbina y Accesorios I (TEA I)",
+          "Habilitación: Fuselaje de Ala Fija II",
+          "Habilitación: Aviónica II"
+        ],
+        "experience": [
+          "Aeroman (El Salvador) — Técnico en Aviónica",
+          "Caribe Centro de Mantenimiento (La Guaira) — Inspector Aeronáutico",
+          "Estelar Latinoamérica — Coordinador de CCM",
+          "Laser Airlines — Inspector Aeronáutico",
+          "MAP Líneas Aéreas (Manaus, Brasil) — Técnico Aeronáutico"
+        ],
+        "training": [
+          "Aviónica MD-80 Series, TCAS Training y RSU II (Ruggedized Service Unit)",
+          "EWIS Awareness, Pitot-Static & Transponder Certification y RVSM",
+          "Equipos de prueba: IFR-4000 / IFR-6000, DPS-450 / DPS-1000 y ADTS-500",
+          "Inducción Docente e Interpretación de Manuales Técnicos (AMM / WDM / SSM)"
+        ]
+      },
+      "image": {
+        "src": "/assets/speaker-leibis.jpeg",
+        "caption": "Leibis Omar Pinto Ortíz — Especialista en Aviónica MD-80"
+      }
+    },
+    {
+      "id": "intro-03-objetivos-estructura",
+      "layout": "grid-cards",
+      "badge": "OBJETIVOS Y PROGRAMA",
+      "title": "Objetivos Específicos y Estructura de 40 Horas",
+      "subtitle": "Competencias técnicas orientadas a la autonomía del técnico en rampa, taller y análisis documental",
+      "cards": [
+        {
+          "title": "1. Componentes de Sistemas",
+          "tag": "OBJETIVO 01",
+          "items": [
+            "Identificar cada LRU, ubicación en racks E&E, paneles de cabina y antenas",
+            "Comprender buses de datos (ARINC 429), alimentación AC/DC y señales discretas"
+          ]
+        },
+        {
+          "title": "2. Ejecución de BITE",
+          "tag": "OBJETIVO 02",
+          "items": [
+            "Ejecutar pruebas integradas (BITE) en computadoras DFGC, CADC, CAWS, FDAU, SG y radios",
+            "Interpretar códigos de falla, anunciadores frontales y paneles de prueba (STP / FDEP)"
+          ]
+        },
+        {
+          "title": "3. Caza Fallas (Troubleshooting)",
+          "tag": "OBJETIVO 03",
+          "items": [
+            "Aplicar metodología lógica de aislamiento con FIM/TSM y árbol de fallas del AMM",
+            "Diferenciar fallas de LRU, sensores periféricos, buses de potencia y cableado"
+          ]
+        },
+        {
+          "title": "4. Manuales SSM y WDM",
+          "tag": "OBJETIVO 04",
+          "items": [
+            "Leer compuertas lógicas, relés y temporizadores en el System Schematic Manual (SSM)",
+            "Trazar pines, conectores, empalmes, tierras y calibres en el Wiring Diagram Manual (WDM)"
+          ]
+        },
+        {
+          "title": "Distribución Horaria (40 h)",
+          "tag": "CRONOGRAMA",
+          "items": [
+            "Módulo 0 · Introducción, EWIS y Lógica Digital: 3 h",
+            "Módulo 1 · ATA 31 Instrumentos (Indicating & Recording): 9 h",
+            "Módulo 2 · ATA 23 Comunicaciones: 8 h"
+          ]
+        },
+        {
+          "title": "Continuación y Cierre (40 h)",
+          "tag": "CRONOGRAMA",
+          "items": [
+            "Módulo 3 · ATA 34 Navegación (10 h) y Módulo 4 · ATA 22 DFGS (9 h)",
+            "Módulo 5 · Cierre: Síntesis, Evaluación y Clausura: 1 h",
+            "Carga total certificada: 3 + 9 + 8 + 10 + 9 + 1 = 40 horas"
+          ]
+        }
+      ],
+      "footerNote": "Evaluación continua basada en lectura real de esquemáticos MD-80, secuencias BITE y casos de aislamiento de fallas."
+    },
+    {
+      "id": "intro-04-buenas-practicas",
+      "layout": "best-practices",
+      "title": "Buenas Prácticas para el Curso y Mantenimiento EWIS",
+      "subtitle": "Lineamientos obligatorios de seguridad, disciplina técnica y cuidado de aeronaves para todos los participantes",
+      "badge": "ESTÁNDARES DE TALLER Y AULA",
+      "practices": [
+        {
+          "category": "DOCUMENTACIÓN",
+          "title": "Uso obligatorio de manuales vigentes",
+          "description": "Consultar siempre AMM, WDM, SSM, FIM y MEL actualizados verificando el número de efecto (Effectivity) de la aeronave antes de intervenir.",
+          "standard": "Cero trabajo de memoria"
+        },
+        {
+          "category": "PROTECCIÓN ESD",
+          "title": "Control de descarga electrostática",
+          "description": "Utilizar muñequera antiestática conectada a tierra y bolsas blindadas de tres capas (níquel, poliéster y polietileno antiestático) al manipular tarjetas o LRUs.",
+          "standard": "Estándar ESD"
+        },
+        {
+          "category": "PRÁCTICAS EWIS",
+          "title": "Integridad del cableado y conectores",
+          "description": "Evitar contacto de mazos con líneas hidráulicas, respetar abrazaderas cada ≤24 in, separación de retornos AC/DC, marcado legible ≤15 in y crimpado calibrado.",
+          "standard": "FAR 25.1701 / AC 43.13-1B"
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_003.png",
+        "caption": "Advertencia estándar ESD para manejo de equipos electrónicos sensibles"
+      }
+    },
+    {
+      "id": "intro-04-buenas-practicas-cont",
+      "layout": "best-practices",
+      "title": "Buenas Prácticas para el Curso y Mantenimiento EWIS (Cont.)",
+      "subtitle": "Lineamientos obligatorios de seguridad, disciplina técnica y cuidado de aeronaves para todos los participantes",
+      "badge": "ESTÁNDARES DE TALLER Y AULA",
+      "practices": [
+        {
+          "category": "SEGURIDAD BITE",
+          "title": "Verificación de breakers y tarjetas",
+          "description": "Confirmar estado de circuit breakers, collares de seguridad (safety collars) y configuración de potencia 115 VAC / 28 VDC antes de energizar o correr BITE.",
+          "standard": "Pre-energización"
+        },
+        {
+          "category": "CAZA FALLAS",
+          "title": "Registro metódico y disciplina de aula",
+          "description": "Documentar cada código BITE, pin medido y resultado de prueba; mantener puntualidad, orden en el puesto y participación activa en ejercicios.",
+          "standard": "Trazabilidad técnica"
+        }
+      ],
+      "callout": "Un conector sin freno, una abrazadera floja o un retorno AC/DC mezclado generan fallas intermitentes críticas en sistemas digitales.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_011.png",
+        "caption": "Tarjeta electrónica protegida dentro de bolsa conductiva ESD"
+      }
+    },
+    {
+      "id": "intro-05-documentacion-md80",
+      "layout": "two-column",
+      "badge": "MANUALES DEL FABRICANTE",
+      "title": "Documentación Técnica MD-80 y Estructura ATA 100",
+      "subtitle": "Cómo navegar e interrelacionar los manuales de mantenimiento para resolver discrepancias reales",
+      "left": {
+        "heading": "Familia de Manuales MD-80",
+        "bullets": [
+          "AMM (Aircraft Maintenance Manual): descripción del sistema, ubicación, operación normal, remoción/instalación, ajustes y pruebas BITE/operacionales.",
+          "SSM (System Schematic Manual): diagramas funcionales simplificados con compuertas lógicas, relés, temporizadores, buses y flujo de señal.",
+          "WDM (Wiring Diagram Manual): planos de cableado punto a punto, conectores (J/P), números de pin, calibres, empalmes, tierras y rutas de mazos.",
+          "FIM / TSM (Fault Isolation / Troubleshooting Manual): árboles de diagnóstico por código de falla o síntoma en cabina.",
+          "IPC / MEL: catálogo ilustrado de partes por efecto y despacho diferido bajo Lista de Equipo Mínimo."
+        ]
+      },
+      "right": {
+        "heading": "Lectura de Referencias ATA y Bloques",
+        "bullets": [
+          "Estructura ATA-100 (XX-YY-ZZ): Capítulo (ej. 31 Instrumentos), Sección/Sistema (ej. 31-31 DFDR) y Subsistema/Unidad (ej. 31-51-01 CAWS).",
+          "Bloques de páginas AMM: 001 (Descripción y Operación), 101 (Troubleshooting), 201 (Prácticas de mantenimiento), 401 (R&I), 501 (Ajuste/Prueba).",
+          "Efectividad (Effectivity): verificar rango de fuselaje (ej. 109–150, 151–999) y Service Bulletins incorporados (ej. SB 31-34 en CAWS).",
+          "Cruce SSM ↔ WDM: ubicar primero la lógica funcional en el SSM y luego confirmar pines, cables y CBs exactos en el WDM."
+        ]
+      },
+      "callout": "Regla de oro: el SSM explica QUÉ hace el circuito y por qué lógica opera; el WDM indica POR DÓNDE viaja físicamente cada cable."
+    },
+    {
+      "id": "intro-06-logica-digital",
+      "layout": "split-image",
+      "badge": "FUNDAMENTOS DE ESQUEMÁTICOS",
+      "title": "Símbolos de Lógica Digital en Esquemáticos MD-80",
+      "subtitle": "Interpretación de compuertas lógicas empleadas en el SSM para simplificar circuitos complejos",
+      "bullets": [
+        "Estado lógico: 1 = señal presente/activa según etiqueta; 0 = señal ausente/inactiva. El círculo pequeño (bubble) indica inversión (NOT).",
+        "AND / NAND: en AND todas las entradas deben ser 1 para obtener salida 1; en NAND basta un 0 en cualquier entrada para producir salida 1.",
+        "OR / NOR / XOR: en OR cualquier entrada en 1 da salida 1; NOR exige todas en 0; Exclusive OR (XOR) da 1 solo si las entradas son distintas.",
+        "Inverter (NOT): invierte el nivel lógico de entrada (1→0 y 0→1) y suele representar la transición entre estado de relé energizado y desenergizado.",
+        "Time Delay y Comparator: Time Delay (líneas verticales gemelas) retarda la salida un tiempo fijo; 'All or None' Comparator exige todas en 1 o todas en 0."
+      ],
+      "callout": "En los SSM del MD-80, incluso la lógica ejecutada por microprocesador (ej. CAWS) se dibuja mediante compuertas equivalentes para facilitar el caza fallas.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_015.png",
+        "caption": "Tabla de símbolos lógicos estándar del manual MD-80 (00-23A): AND, OR, NAND, NOR, XOR, Comparator, NOT y Time Delay"
+      }
+    }
+  ]
+}

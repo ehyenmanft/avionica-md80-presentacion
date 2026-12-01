@@ -1,0 +1,470 @@
+{
+  "moduleId": "ata22",
+  "moduleCode": "ATA 22",
+  "moduleTitle": "Piloto y Control Automático (Auto Flight / DFGS)",
+  "hours": 9,
+  "slides": [
+    {
+      "id": "ata22-01-section-cover",
+      "layout": "section-cover",
+      "badge": "MÓDULO 4 · ATA 22",
+      "title": "Piloto y Control Automático (Auto Flight / DFGS)",
+      "subtitle": "Digital Flight Guidance System (DFGS) del MD-80: arquitectura dual DFGC-1/2, paneles DFGCP y FMA, ejes de control, Autothrottle, BITE, caza fallas y esquemáticos SSM/WDM",
+      "hours": 9,
+      "bullets": [
+        "Describir los componentes, sensores, servos y arquitectura redundante del DFGS (DFGC-1 y DFGC-2).",
+        "Efectuar pruebas BITE: Power-Up Test, Status Test Panel (Flight Fault Review, RTS y Maintenance Test).",
+        "Ejecutar caza fallas ante fallas de enganche (Interlock), desconexiones A/B, Yaw Damper, Mach Trim y AT.",
+        "Interpretar diagramas esquemáticos (SSM) y de cableado (WDM) de Engage Interlock, embragues y buses digitales."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_070.png",
+        "caption": "Cabina MD-80: DFGCP central en el glareshield, FMA, PFD/ADI y cuadrante de aceleradores"
+      },
+      "speakerNotes": "Presentar el capítulo ATA 22 (9 horas): resaltar que en el MD-80 el sistema de vuelo automático se unifica en el Digital Flight Guidance System (DFGS) con dos computadoras digitales intercambiables DFGC-1 y DFGC-2."
+    },
+    {
+      "id": "ata22-02-arquitectura-dfgs",
+      "layout": "split-image",
+      "badge": "ATA 22-01 · ARQUITECTURA",
+      "title": "Arquitectura General del DFGS (DFGC-1 y DFGC-2)",
+      "subtitle": "Dos sistemas digitales idénticos e independientes; solo una computadora asume el comando activo",
+      "bullets": [
+        "Computadoras duales (DFGC-1 U10-212 / DFGC-2 U10-213): instaladas en los racks izquierdo y derecho del compartimiento E&E; el selector 1/2 en el DFGCP elige la computadora en comando mientras la otra procesa en paralelo.",
+        "Entradas primarias: Dual 3-Axis Accelerometer, Dual Lateral Accelerometer, 7 Surface Position Sensors, CADC 1/2, IRS / Vertical Gyros y compases, Radio Altímetros 1/2, VOR/ILS, AOA, Ground Spoiler Control Box y PSEU.",
+        "Salidas y subsistemas comandados: FMA, PFD/ADI (vía Symbol Generators 1/2), Dual Servo Drives (AP), Autothrottle Servo (AT/SC), Yaw Damper, Mach Trim y Auto Pitch Trim.",
+        "Funciones adicionales integradas: Thrust Rating (TRI), Automatic Reserve Thrust (ART), EPR Synchronizer, Altitude Advisory, FDAU y Central Aural Warning System (CAWS)."
+      ],
+      "callout": "Cada DFGC integra internamente canales redundantes A y B para monitoreo cruzado continuo en operación normal y Autoland.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_224.png",
+        "caption": "Flight Guidance Functional Diagram: integración de DFGC-1/2 con DFGCP, EFIS/ADI y actuadores"
+      },
+      "speakerNotes": "Explicar en el diagrama funcional que aunque DFGC-1 (U10-212) y DFGC-2 (U10-213) procesan en paralelo, el selector 1/2 del DFGCP define cuál ejerce el comando activo sobre servos y FMA. Destacar las entradas de acelerómetros, CADC, IRS/VG y los 7 sensores de posición."
+    },
+    {
+      "id": "ata22-03-dfgcp",
+      "layout": "split-image",
+      "badge": "ATA 22-04 / 22-05 · PANEL DE CONTROL",
+      "title": "Digital Flight Guidance Control Panel (DFGCP)",
+      "subtitle": "Interfaz principal de la tripulación en el centro del glareshield (P40-229)",
+      "bullets": [
+        "4 conjuntos sincro y controles: perilla SPD/MACH (3 posiciones axiales), HDG (4 posiciones + aro concéntrico de límite de banqueo 10°–30°), Pitch Wheel (desplazamiento proporcional) y ALT (incrementos de 50 ft).",
+        "13 pulsadores momentáneos (matriz 4×7): Combinados (AUTO LAND, ILS, TURB), Pitch (IAS/MACH, PERF, VERT SPD, ALT HOLD), Roll (VOR LOC, NAV) y Autothrottle (SPD SEL, MACH SEL, EPR LIM, PERF).",
+        "Interruptores de enganche y selector 1/2: dos switches FD no retenidos por solenoide en extremos; switches AP y AUTO THROT de 2 posiciones retenidos por solenoide; palanca selectora DFGC 1 / 2 concéntrica al AP.",
+        "4 lecturas digitales: SPD/MACH (kt o Mach), HDG (3 dígitos), ALT (pies) y Perfil Pitch (V: V/S, S: IAS, M: Mach, P: Pitch en TURB), gestionadas por 7 tarjetas impresas internas."
+      ],
+      "callout": "Dos potenciómetros inferiores regulan la iluminación de bordes/pulsadores (izquierdo) y el brillo de las ventanas digitales (derecho).",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_226.png",
+        "caption": "DFGS Control Panel (P40-229): ubicación de perillas sincro, 13 pulsadores, switches AP/AT/FD y selector 1-2"
+      },
+      "speakerNotes": "Recorrer el panel P40-229 en el glareshield: los 4 conjuntos sincro (SPD/MACH, HDG con aro de banqueo, Pitch Wheel y ALT en pasos de 50 ft), los 13 pulsadores en matriz 4x7 y los interruptores AP/AT retenidos por solenoide."
+    },
+    {
+      "id": "ata22-04-fma",
+      "layout": "split-image",
+      "badge": "ATA 22-17 · ANUNCIADOR DE MODOS",
+      "title": "Flight Mode Annunciator (FMA)",
+      "subtitle": "Unidades independientes para Capitán (I20-133) y Primer Oficial (I20-134)",
+      "bullets": [
+        "4 secciones de modos de vuelo (TARP): Autothrottle (verde, 7 caracteres), Armed AP/FD (ámbar, 6 caracteres), Roll (verde, 6 caracteres) y Pitch (verde, 7 caracteres).",
+        "Leyendas fijas de falla / comparador: ILS, HORIZON, HEADING, MONITOR, AP TRIM y NO AUTOLAND en ámbar (ensambles de doble bombilla reseteables y verificables vía switch de luces o STP).",
+        "Luces rojas de advertencia AP y THROTTLE: ubicadas en la parte superior de cada FMA; destellan ante pérdida de lógica de enganche en Canal A o Canal B del DFGC.",
+        "Indicadores operativos y RESET: leyendas fijas AP 1 / AP 2, estado FD y pulsador frontal RESET para confirmación de alertas."
+      ],
+      "callout": "La pérdida de lógica de Canal A o Canal B en el DFGC activo dispara simultáneamente las luces rojas intermitentes en ambos FMA.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_228.png",
+        "caption": "Flight Mode and Instrument Failure Warning Annunciator: ventanas TARP, comparadores y luces AP/THROTTLE"
+      },
+      "speakerNotes": "Detallar las 4 ventanas TARP (Autothrottle, Armed, Roll, Pitch) en los FMA de Capitán (I20-133) y F/O (I20-134). Recalcar el comportamiento de las luces rojas AP/THROTTLE cuando cae la lógica de Canal A o Canal B."
+    },
+    {
+      "id": "ata22-05-roll-axis",
+      "layout": "split-image",
+      "badge": "ATA 22-11 · CANAL DE ALABEO",
+      "title": "Canal de Alabeo (Roll Axis)",
+      "subtitle": "Control lateral automático a través del sistema alerón-spoiler y Dual Aileron Servo Drive",
+      "bullets": [
+        "Modos de Roll (AP / FD): Synchronization (pre-enganche), Takeoff (post-despegue), HDG Hold, HDG Select, VOR Cap/Trk, Localizer Cap/Trk, Turbulence (alas niveladas), Go-Around y Autoland (LOC/Align).",
+        "Entradas y promediadores: Radio Altímetro 1/2 (ganancia LOC/Align), CADC 1/2 (Bus 1D/2C), Compás 1/2, VOR/ILS 1/2, Vertical Gyros (VG-1, VG-AUX, VG-2) y aceleración lateral.",
+        "Dual Aileron Servo Drive (22-11): montado en el techo del compartimiento E&E; acciona el sistema de cables para mover los tabs de alerón con feedback de tacogenerador y sincro CX.",
+        "Limitación de torque por reóstato: reduce el voltaje de enganche del embrague según posición del volante; con flaps > 28° (26°–40°) se anula la limitación para autoridad plena."
+      ],
+      "callout": "Si los compases 1 y 2 discrepan más de ±6° en tierra por perturbación magnética, el Autopilot y el Flight Director no enganchan.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_236.png",
+        "caption": "Esquema funcional Roll Axis (22-11): sensores, amplificadores A/B, Dual Aileron Servo Drive y torque limiter"
+      },
+      "speakerNotes": "Explicar los modos laterales (Sync, Takeoff, HDG, VOR/LOC, TURB, Autoland), el Dual Aileron Servo Drive en techo del compartimiento E&E y cómo el reóstato limitador de torque reduce autoridad hasta anularse con flaps >28°."
+    },
+    {
+      "id": "ata22-06-pitch-axis",
+      "layout": "split-image",
+      "badge": "ATA 22-12 · CANAL DE CABECEO",
+      "title": "Canal de Cabeceo (Pitch Axis) y Auto Pitch Trim",
+      "subtitle": "Control de elevadores mediante Dual Elevator Servo Drive y descarga por estabilizador horizontal",
+      "bullets": [
+        "Modos de Pitch: Sync, Takeoff, Vertical Speed, ALT Hold, ALT Preselect & Advisory, IAS/Mach Hold, Turbulence, PERF (PMS), Glideslope Cap/Trk, Lift Compensation, Go-Around y Autoland (Flare/Nose Lowering).",
+        "Dual Elevator Servo Drive (22-12): instalado en techo de bodega delantera sobre placa abisagrada con resortes mecánicos limitadores de torque ajustados por posición de estabilizador y flaps.",
+        "Auto Pitch Trim: toda deflexión sostenida al tab de elevador por >5 s comanda el motor de trim alterno para mover el estabilizador y descargar el elevador (luz AP TRIM si excede 8 s).",
+        "Altitude Advisory (independiente de AP/FD): referenciado al altímetro standby; luz ámbar fija a 750 ft antes del nivel, apaga a 250 ft, y destella con voz \"ALTITUDE\" si desvía >250 ft."
+      ],
+      "callout": "En tierra o en modo Turbulence (TURB) se inhibe el Auto Pitch Trim; en modo TO/GA se inhibe únicamente el trim automático nariz arriba.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_239.png",
+        "caption": "Esquema funcional Autopilot Pitch Axis (22-12): modos de perfil, Dual Elevator Servo y Auto Pitch Trim"
+      },
+      "speakerNotes": "Explicar el Dual Elevator Servo Drive en bodega delantera y la transición hacia Auto Pitch Trim (a los >5 s de deflexión sostenida; luz AP TRIM si supera 8 s), además de la función independiente Altitude Advisory (750 ft / 250 ft / voz ALTITUDE)."
+    },
+    {
+      "id": "ata22-07-yaw-mach-trim",
+      "layout": "split-image",
+      "title": "Yaw Damper, Parallel Rudder y Mach Trim",
+      "subtitle": "Yaw Damper y Parallel Rudder",
+      "badge": "ATA 22-21 / 22-22 · ESTABILIDAD Y TRIM",
+      "speakerNotes": "Diferenciar el actuador serie del Yaw Damper (en compartimiento trasero; verificar punto nulo antes de instalar) del Dual Rudder Servo Drive paralelo (<1500 ft RA + LOC/GS + PSEU). En Mach Trim, mostrar cómo el actuador bajo la columna del F/O extiende 0.0–0.9 in entre Mach 0.80 y ~0.85.",
+      "bullets": [
+        "Yaw Damp Actuator (serie): ubicado en mamparo trasero del compartimiento de accesorios posterior; amortigua Dutch Roll a tiempo completo (verificar posición nula antes de instalar).",
+        "Switch YAW DAMP (Overhead): OFF / ON / OVRD; se acopla automáticamente al enganchar AP (salvo en OVRD). Luz ámbar YAW DAMP OFF indica OFF/OVRD o falla de monitor DFGC.",
+        "Dual Rudder Servo Drive (Parallel Rudder, 22-13): en bodega trasera, sin limitación de torque; reemplaza al YD en ILS/AUTOLAND (<1500 ft RA con LOC/GS Track y 2 sensores PSEU en RUDDER UNRESTRICTED) y TO/GA."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_246.png",
+        "caption": "Yaw Damp Actuation Schematic: acelerómetros laterales, DFGC-1/2 y actuador en serie"
+      }
+    },
+    {
+      "id": "ata22-07-yaw-mach-trim-cont",
+      "layout": "split-image",
+      "title": "Yaw Damper, Parallel Rudder y Mach Trim (Cont.)",
+      "subtitle": "Mach Trim Compensation y Alt Trim",
+      "badge": "ATA 22-21 / 22-22 · ESTABILIDAD Y TRIM",
+      "speakerNotes": "Diferenciar el actuador serie del Yaw Damper (en compartimiento trasero; verificar punto nulo antes de instalar) del Dual Rudder Servo Drive paralelo (<1500 ft RA + LOC/GS + PSEU). En Mach Trim, mostrar cómo el actuador bajo la columna del F/O extiende 0.0–0.9 in entre Mach 0.80 y ~0.85.",
+      "bullets": [
+        "Mach Trim Actuator (22-22-01): en la base de la columna de control del Primer Oficial; compensa la tendencia nariz abajo a alto Mach desplazando los resortes de sensación (load-feel springs).",
+        "Operación CADC → DFGC: CADC-1/2 transmiten Mach por buses DB-1D/2D al DFGC; el actuador extiende linealmente de 0.0 in (M 0.80) a 0.9 in (M ~0.85), visible en el vástago indicador del F/O.",
+        "Switch MACH TRIM COMP (Overhead): NORM / OVRD (OVRD retrae actuador y enciende luz ámbar MACH TRIM INOP). Alternate Longitudinal Trim Motor (1/10°/s) en estabilizador vertical ejecuta Auto Pitch Trim."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_249.png",
+        "caption": "Mach Trim Schematic: buses DB-1D/2D de CADC, actuador en columna F/O y curva de extensión"
+      }
+    },
+    {
+      "id": "ata22-08-fd-autothrottle",
+      "layout": "split-image",
+      "badge": "ATA 22-31 / 22-34 · FD Y AUTOTHROTTLE",
+      "title": "Flight Director (FD), Autothrottle (AT) y Thrust Rating",
+      "subtitle": "Comandos visuales en PFD/ADI, servo único de aceleradores y gestión automática de empuje",
+      "bullets": [
+        "Flight Director y conmutador FD CMD: proyecta barra V de comando y puntero Fast/Slow en PFD/ADI. Selector FD CMD: NORM (1→Capt, 2→F/O), BOTH ON 1 o BOTH ON 2 (enciende luz ámbar FD).",
+        "Autothrottle Servo Drive (22-31): instalado bajo el pedestal delantero; acciona ambas palancas vía caja reductora, cadena y dos embragues no-back (~8°/s máx., permite override manual).",
+        "Modos AT/SC: primarios (SPD SEL, MACH SEL, EPR LIM) y derivados por lógica (RETARD a ~50 ft RA, CLAMP, ALFA SPEED, VMO/MMO LIM, FLAP/SLAT LIM, LOW LIM, PERF y Go-Around).",
+        "Thrust Rating (TRI), ART y EPR Sync: TRI computa 6 límites EPR y temperatura asumida; ART detecta ΔN1 ≥ 30.2% en MAX TO (+~850 lb de empuje); EPR Sync iguala motor izq. al derecho (maestro)."
+      ],
+      "callout": "Al enganchar Autothrottle en modo básico, controla SPD o MACH según el parámetro que esté desplegado en la ventana del DFGCP.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_265.png",
+        "caption": "Esquema Autothrottle Speed Control (22-31): sensores, DFGC-1/2, AT Servo Drive y PFD/FMA"
+      },
+      "speakerNotes": "Cubrir el conmutador FD CMD (NORM / BOTH ON 1/2), el Autothrottle Servo Drive bajo pedestal delantero (~8°/s con embragues no-back) y los subsistemas integrados TRI (6 límites EPR), ART (ΔN1 ≥ 30.2%, +~850 lb) y EPR Sync."
+    },
+    {
+      "id": "ata22-09-advertencias-ap-at",
+      "layout": "split-image",
+      "badge": "ATA 22-18 · LÓGICA DE ADVERTENCIAS",
+      "title": "Lógica de Advertencias AP / AT (Canales A y B)",
+      "subtitle": "Monitores redundantes alimentados por Transfer Bus, luces rojas en FMA y alerta sonora CAWS",
+      "bullets": [
+        "Monitores de pérdida de lógica (Canal A y Canal B): alimentados por 28VDC XFER (B10-341/342); retienen (latch) la falla ante pérdida de lógica de enganche en cualquiera de los dos canales.",
+        "Luces rojas intermitentes en ambos FMA: las señales de falla A/B activan las leyendas rojas AP y THROTTLE en los FMA de Capitán (I20-133) y F/O (I20-134) vía Dim & Test Units (B5-74/75).",
+        "Alerta sonora en CAWS (B5-71): al desconectarse el Autopilot, las líneas AP DISCONNECT A/B activan el tono y mensaje vocal de desconexión en el sistema CAWS (31-51).",
+        "Reseteo e inhibición operativa: AP se resetea re-enganchando o pulsando disconnect en el yugo; AT se resetea re-enganchando o pulsando disconnect en palancas (no destella en tierra al aplicar reversa)."
+      ],
+      "callout": "Las luces ámbar NO AUTOLAND y AP TRIM poseen doble bombilla y se prueban mediante el switch de prueba de luces o desde el STP.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_267.png",
+        "caption": "Autopilot and Autothrottle Warning Schematic: canales A/B (28VDC XFER), Dim & Test, FMA y CAWS"
+      },
+      "speakerNotes": "Mostrar la cadena de monitoreo Canales A y B alimentada por 28VDC XFER hacia las luces rojas en ambos FMA (vía Dim & Test Units B5-74/75) y la señal AP DISCONNECT A/B hacia la unidad CAWS B5-71."
+    },
+    {
+      "id": "ata22-10-sensores-actuadores",
+      "layout": "grid-cards",
+      "title": "Ubicación de Sensores y Actuadores del DFGS",
+      "subtitle": "Acelerómetros, 7 sensores sincro de posición de superficies y servodrives duales en la aeronave",
+      "badge": "ATA 22-07 / 22-19 · SENSORES Y SERVOS",
+      "speakerNotes": "Ubicar físicamente cada sensor y actuador: Dual 3-Axis Accelerometer en STA 235 (techo bodega del.), Dual Lateral Accelerometer en STA 807 (bodega media), los 7 sensores sincro de superficies y los servodrives duales con tacogenerador y sincro CX.",
+      "cards": [
+        {
+          "title": "Dual 3-Axis Accelerometer",
+          "tag": "STA 235 · BODEGA DEL.",
+          "items": [
+            "Montado sobre paneles de techo en bodega de carga delantera.",
+            "Integra 6 acelerómetros (2 normales Z, 2 longitudinales X, 2 laterales Y).",
+            "Provee amortiguación de corto plazo a Autopilot y Autothrottle."
+          ]
+        },
+        {
+          "title": "Dual Lateral Accelerometer",
+          "tag": "STA 807 · BODEGA MEDIA",
+          "items": [
+            "Ubicado sobre línea central en techo de bodega media (sobre CG).",
+            "Contiene 2 acelerómetros laterales lineales independientes (A y B).",
+            "Deriva tasas laterales junto al 3-Axis para Yaw Damper y AP."
+          ]
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_230.png",
+        "caption": "Auto Flight Servo and Actuator Locations en el fuselaje del MD-80"
+      }
+    },
+    {
+      "id": "ata22-10-sensores-actuadores-cont",
+      "layout": "grid-cards",
+      "title": "Ubicación de Sensores y Actuadores del DFGS (Cont.)",
+      "subtitle": "Acelerómetros, 7 sensores sincro de posición de superficies y servodrives duales en la aeronave",
+      "badge": "ATA 22-07 / 22-19 · SENSORES Y SERVOS",
+      "speakerNotes": "Ubicar físicamente cada sensor y actuador: Dual 3-Axis Accelerometer en STA 235 (techo bodega del.), Dual Lateral Accelerometer en STA 807 (bodega media), los 7 sensores sincro de superficies y los servodrives duales con tacogenerador y sincro CX.",
+      "cards": [
+        {
+          "title": "7 Surface Position Sensors",
+          "tag": "ATA 22-07 · SINCROS",
+          "items": [
+            "Acoplados a alerón izq., timón, elevadores L/R, estabilizador horizontal, flap handle, flaps y spoilers.",
+            "Excitación AC en rotor; estator genera salida sincro trifásica hacia DFGC.",
+            "Proveen retroalimentación para control de velocidad (AT) y monitoreo Autoland."
+          ]
+        },
+        {
+          "title": "Servodrives Duales (AP)",
+          "tag": "E&E / DEL. / TRASERA",
+          "items": [
+            "Aileron (techo E&E), Elevator (bodega del.) y Rudder (bodega trasera).",
+            "Cada unidad integra 2 motores DC de torque, 2 tacogeneradores (rate) y 2 sincros CX (follow-up).",
+            "Embrague electromagnético de enganche + slip clutch mecánico."
+          ]
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_231.png",
+        "caption": "Ubicación de los 7 Surface Position Sensors tipo sincro"
+      }
+    },
+    {
+      "id": "ata22-11-bite-powerup-stp",
+      "layout": "bite-procedure",
+      "title": "BITE del DFGS: Power-Up Test y Status Test Panel (STP)",
+      "subtitle": "Autoprueba automática en energización/aterrizaje e interfaz primaria de diagnóstico",
+      "badge": "ATA 22-90 · BITE POWER-UP & STP",
+      "speakerNotes": "Demostrar el Power-Up Test (~8 s) y las 5 condiciones exactas de repetición post-aterrizaje (IAS <60 kt, AP/AT OFF, EPR <1.1, ≥2 min en tierra). Explicar el uso de POWER, CMPVLD 1/2, Back/Forward Space y VERIFY en el Status Test Panel.",
+      "preconditions": [
+        "Energía eléctrica aplicada al DFGS (CBs 28VDC RAD-L/R, 28VDC XFER y 115VAC/28VAC NAV cerrados).",
+        "Para repetición post-aterrizaje: aeronave en tierra ≥ 2 min, IAS < 60 kt, AP OFF, AT OFF y EPR < 1.1.",
+        "Para operación del STP: energía 28VDC-L aplicada y pulsar POWER en el Status Test Panel (o menú MAINT en MCDU/PFD en aeronaves EFIS/FMS)."
+      ],
+      "steps": [
+        {
+          "step": "01",
+          "title": "Power-Up Test inicial (~8 s)",
+          "detail": "Energizar el DFGS y observar el Power-Up Test inicial (~8 segundos) — Esperado: Comprueba software, RAM, procesador y acelerómetros; todas las pantallas excepto radiofrecuencia quedan en blanco y luego vuelven a lecturas básicas. Si falta alimentación, se bloquea en PWR UP TST."
+        },
+        {
+          "step": "02",
+          "title": "Repetición automática post-aterrizaje",
+          "detail": "Verificar la repetición automática del Power-Up Test tras aterrizar — Esperado: Al cumplirse las 5 condiciones tras 2 min en tierra, corre el test en ambos FMA (Box 1/2); de lo contrario recicla cada 2 minutos hasta completarlo."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_278.png",
+        "caption": "Controles del Status/Test Panel: CMPVLD 1/2, POWER, Back/Forward Space, VERIFY y display 2×16"
+      }
+    },
+    {
+      "id": "ata22-11-bite-powerup-stp-cont",
+      "layout": "bite-procedure",
+      "title": "BITE del DFGS: Power-Up Test y Status Test Panel (STP) (Cont.)",
+      "subtitle": "Autoprueba automática en energización/aterrizaje e interfaz primaria de diagnóstico",
+      "badge": "ATA 22-90 · BITE POWER-UP & STP",
+      "speakerNotes": "Demostrar el Power-Up Test (~8 s) y las 5 condiciones exactas de repetición post-aterrizaje (IAS <60 kt, AP/AT OFF, EPR <1.1, ≥2 min en tierra). Explicar el uso de POWER, CMPVLD 1/2, Back/Forward Space y VERIFY en el Status Test Panel.",
+      "steps": [
+        {
+          "step": "03",
+          "title": "Selección de computadora (CMPVLD 1 / 2)",
+          "detail": "Seleccionar computadora en el STP mediante la tecla CMPVLD 1 / 2 — Esperado: Inicia en CMPVLD 1 (DFGC-1); presionar CMPVLD conmuta a DFGC-2. La pantalla de 32 caracteres (2×16) muestra FLIGHT FAULT REVIEW? si la computadora está válida."
+        },
+        {
+          "step": "04",
+          "title": "Navegación de modos en el STP",
+          "detail": "Navegar los 3 modos del STP usando BACK SPACE, FORWARD SPACE y VERIFY — Esperado: Permite recorrer FLIGHT FAULT REVIEW (últimos vuelos en orden LIFO; Flight 1 = más reciente), RETURN TO SERVICE TEST y MAINTENANCE TEST."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "title": "Precaución AMM / Power-Up",
+        "text": "Si el FMA permanece bloqueado en PWR UP TST tras energizar, verificar primero todos los circuit breakers de DFGC-1/2 antes de diagnosticar falla de computadora."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_279.png",
+        "caption": "Status Test Panel Flow Chart: árbol completo de diagnóstico DFGC y menú MAINT EFIS"
+      }
+    },
+    {
+      "id": "ata22-12-bite-rts-maintenance",
+      "layout": "bite-procedure",
+      "title": "BITE: Return to Service (RTS) y Pruebas de Mantenimiento",
+      "subtitle": "Certificación semiautomática de aeronavegabilidad (incl. Autoland) y verificación de interlocks/servos",
+      "badge": "ATA 22-90 · BITE RTS & MAINTENANCE",
+      "speakerNotes": "Guiar el Return to Service Test (≤5 min en tierra) para certificación tras cambio de LRU: interpretación de GO vs NO GO SYSTEM AFFECTED y lectura de mensajes VERIFY (DFGC, NO AUTOLAND, AP/FD, A/T, S/C, ART, TRC, M/T, Y/D) y códigos DIAGNOSTIC XXX.",
+      "preconditions": [
+        "Aeronave estrictamente en tierra (ON GROUND, IAS < 60 kt) con sistemas sensores asociados energizados (CADC, VG/IRS, Rad Alt, PSEU).",
+        "Confirmar mediante CMPVLD 1/2 qué computadora DFGC se va a evaluar."
+      ],
+      "steps": [
+        {
+          "step": "01",
+          "title": "Ejecutar Return to Service Test (RTS)",
+          "detail": "Avanzar a RUN RETURN TO SERVICE TEST? y presionar VERIFY (confirmar SEL TEST SIDE) — Esperado: Ejecuta automáticamente en ≤ 5 min: Setup Interactives, Passive Discretes, Sensor Values, Second Setup, Self Tests, Servo Tests e Internal Monitors."
+        },
+        {
+          "step": "02",
+          "title": "Interpretar GO / NO GO y VERIFY",
+          "detail": "Evaluar resultado GO / NO GO SYSTEM AFFECTED y presionar VERIFY — Esperado: Si es GO, aeronave apta sin restricción (incl. Autoland). Si es NO GO, VERIFY lista hasta 8 mensajes: \"DFGC\", \"NO AUTOLAND\", \"AP/FD\", \"A/T\", \"S/C\", \"ART\", \"TRC\", \"M/T\" o \"Y/D\"."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_282.png",
+        "caption": "STP Return to Service Operation: flujo de resultado GO vs NO GO y Failure Recap"
+      }
+    },
+    {
+      "id": "ata22-12-bite-rts-maintenance-cont",
+      "layout": "bite-procedure",
+      "title": "BITE: Return to Service (RTS) y Pruebas de Mantenimiento (Cont.)",
+      "subtitle": "Certificación semiautomática de aeronavegabilidad (incl. Autoland) y verificación de interlocks/servos",
+      "badge": "ATA 22-90 · BITE RTS & MAINTENANCE",
+      "speakerNotes": "Guiar el Return to Service Test (≤5 min en tierra) para certificación tras cambio de LRU: interpretación de GO vs NO GO SYSTEM AFFECTED y lectura de mensajes VERIFY (DFGC, NO AUTOLAND, AP/FD, A/T, S/C, ART, TRC, M/T, Y/D) y códigos DIAGNOSTIC XXX.",
+      "steps": [
+        {
+          "step": "03",
+          "title": "Leer códigos en FAILURE RECAP?",
+          "detail": "Consultar FAILURE RECAP? para extraer código DIAGNOSTIC XXX — Esperado: Muestra TOTAL FAILURES = XX y cada falla con su código (ej. 004–011 enganche/embragues, 027–030 acelerómetros, 041–044 Rad Alt) para acción FIM/LMP."
+        },
+        {
+          "step": "04",
+          "title": "Ejecutar Maintenance Test selectivo",
+          "detail": "Ejecutar RUN MAINTENANCE TEST? para pruebas selectivas de interlocks y servos — Esperado: Permite probar por separado SWITCHES & BUTTONS, SENSOR VALUES (70 pasos), COCKPIT DISPLAYS (40 pasos) y SERVO TESTS (12 pasos); BACK SPACE repite un paso fallido."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "title": "Liberación Post-Reemplazo (RTS)",
+        "text": "Después de reemplazar cualquier LRU del DFGS, debe obtenerse un resultado GO en el Return to Service Test (RTS) para liberar la aeronave sin restricciones CAT II/Autoland."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_283.png",
+        "caption": "STP Run Maintenance Test Operation: módulos interactivos, discretos, sensores y servos"
+      }
+    },
+    {
+      "id": "ata22-13-caza-fallas",
+      "layout": "split-image",
+      "title": "Aislamiento de Fallas (Troubleshooting) en ATA 22",
+      "subtitle": "No Engancha AP y Desconexiones en Vuelo",
+      "badge": "ATA 22 · CAZA FALLAS",
+      "speakerNotes": "Analizar casos reales de línea: no enganche por discrepancia de rumbo >±6° o interlock abierto (códigos 004–011), falla dual de acelerómetros (027–030/039), fallas PSEU/Rad Alt que degradan LMP a NOT CAT II / CAT II ONLY, y uso de FD CMD para aislar barras F/D.",
+      "bullets": [
+        "AP no engancha (Interlock abierto): verificar acuerdo de rumbo 1 y 2 (±6°), Primary Trim Override (S10-20), relés Up/Down Trim Brake (R20-18/17), botones en yugo (S10-13/14), Pusher (M1-79) y códigos 004–011.",
+        "Falla dual de acelerómetros (códigos 027–030 / 039): ACCEL SELF TEST FAILURE o falla simultánea DLA-A/B o D3A-A/B bloquea enganche de AP y AT; revisar Self Tests 358–373 y Sensor Values 209–216.",
+        "Desconexión intempestiva (Canal A/B): revisar FLIGHT FAULT REVIEW (Flight 1); analizar ACCEL MISTRIM MON DISENGAGE (aceleración longitudinal excesiva), comparadores HORIZON/HEADING o caídas en 28VDC RAD-L/R."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_281.png",
+        "caption": "Failure Messages (STP): correlación entre mensaje de falla, síntoma y pasos de Maintenance Test"
+      }
+    },
+    {
+      "id": "ata22-13-caza-fallas-cont",
+      "layout": "split-image",
+      "title": "Aislamiento de Fallas (Troubleshooting) en ATA 22 (Cont.)",
+      "subtitle": "Yaw Damper, Mach Trim, AT y FMA",
+      "badge": "ATA 22 · CAZA FALLAS",
+      "speakerNotes": "Analizar casos reales de línea: no enganche por discrepancia de rumbo >±6° o interlock abierto (códigos 004–011), falla dual de acelerómetros (027–030/039), fallas PSEU/Rad Alt que degradan LMP a NOT CAT II / CAT II ONLY, y uso de FD CMD para aislar barras F/D.",
+      "bullets": [
+        "Yaw Damper / Mach Trim Inop: validar switches en ON/NORM (no OVRD), CBs 28VDC XFER y RAD-L/R, buses CADC DB-1D/2D, código 016 (Y/D) y posición nula del actuador antes de instalar.",
+        "Fallas Autothrottle y degradación NO AUTOLAND: códigos 014–015 (AT engage/clamp), 020–021 (min sw) y 033–034 (slats) inhabilitan AT; códigos 037–038 (PSEU rudder) o 041–044 (Rad Alt) degradan a NOT CAT II / CAT II ONLY.",
+        "Discrepancias en FMA o FD: ante pérdida de barras de comando en un PFD/ADI, conmutar FD CMD a BOTH ON 1/2 para aislar entre DFGC, Symbol Generator, bus serial al FMA y Dim & Test Units."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_284.png",
+        "caption": "MD-80 DFGC Diagnostic Codes / Placards: códigos 004–044 y degradación operacional LMP"
+      }
+    },
+    {
+      "id": "ata22-14-ssm-wdm",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos SSM y Cableado WDM",
+      "subtitle": "Lazo serie Autopilot Engage Interlock, alimentación de embragues de servos y buses digitales DFGC-1/2",
+      "badge": "ATA 22 · SSM & WDM",
+      "speakerNotes": "Trazar paso a paso el lazo serie de Autopilot Engage Interlock en el SSM 22-01 / WDM 22-16 desde el switch AP ENGAGE (P40-229) pasando por yugos S10-13/14, relés R20-18/17, S10-20 y M1-79 hasta J3A-94/J2A-94, más relés K7/K9/K1 hacia los embragues M10-13/14/15.",
+      "cards": [
+        {
+          "tag": "BUS / POTENCIA",
+          "title": "DFGS-1 / DFGS-2 Potencia de Enganche",
+          "body": "28VDC RAD-L (CB B10-349) para DFGC-1 (U10-212) y 28VDC RAD-R (CB B10-350) para DFGC-2 (U10-213); 28VDC XFER (B10-341/342) para monitores de advertencia A/B."
+        },
+        {
+          "tag": "BUS / POTENCIA",
+          "title": "Buses Digitales CADC y STP",
+          "body": "CADC-1/2 hacia ambos DFGC vía DB-1D, DB-1C, DB-2C y DB-2D; transmisores seriales DFGC-1 DATA BUS y DFGC-2 DATA BUS hacia Status Test Panel (28VDC-L)."
+        },
+        {
+          "tag": "BUS / POTENCIA",
+          "title": "Interfaz FDAU / PMS / EFIS",
+          "body": "enlace discreto A/P ENG desde pin J1A-64 del DFGC hacia FDAU (U10-206, pin J1A-32) y buses ARINC/digitales bidireccionales con AFMC/PMS y Symbol Generators."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_271.png",
+        "caption": "SSM Autopilot Engage Interlock: cadena serie de interruptores/relés, lógica A/B y embragues de servos"
+      }
+    },
+    {
+      "id": "ata22-14-ssm-wdm-cont",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos SSM y Cableado WDM (Cont.)",
+      "subtitle": "Lazo serie Autopilot Engage Interlock, alimentación de embragues de servos y buses digitales DFGC-1/2",
+      "badge": "ATA 22 · SSM & WDM",
+      "speakerNotes": "Trazar paso a paso el lazo serie de Autopilot Engage Interlock en el SSM 22-01 / WDM 22-16 desde el switch AP ENGAGE (P40-229) pasando por yugos S10-13/14, relés R20-18/17, S10-20 y M1-79 hasta J3A-94/J2A-94, más relés K7/K9/K1 hacia los embragues M10-13/14/15.",
+      "cards": [
+        {
+          "tag": "LÓGICA SSM",
+          "title": "Lazo Serie Engage Interlock (SSM 22-01 / WDM 22-16)",
+          "body": "28VDC del switch AP ENGAGE (retención 0.05 s en DFGCP P40-229, J3-F/H/K) atraviesa selector 1-2 SW, botones de liberación en yugos L/R (S10-13, S10-14), relés Up/Down Trim Brake (R20-18, R20-17), Primary Trim Override (S10-20) y Pusher (M1-79) hasta J3A-94 / J2A-94."
+        },
+        {
+          "tag": "LÓGICA SSM",
+          "title": "Lógica Dual Interna A/B (ENG HOLD A & B)",
+          "body": "requiere Heartbeat Monitor A/B, Power Supply Monitor A/B, Heading Hold Valid, V/S Valid, Servos Valid, End-Around Valid, Aileron Torque Limit Switch Valid y Dual Servo Power."
+        },
+        {
+          "tag": "LÓGICA SSM",
+          "title": "Alimentación de Embragues de Servos",
+          "body": "al cerrar los relés internos K7, K9 y K1, se envía 28VDC al pin G (CLUTCH) de Dual Elevator Servo (M10-13, pin J2A/J3A-95) y Dual Aileron Servo (M10-14, pin J2A/J3A-96); Dual Rudder Servo (M10-15, pin 77/78) energiza solo bajo Parallel Rudder (<1500 ft RA + LOC/GS + PSEU)."
+        }
+      ],
+      "callout": {
+        "type": "warning",
+        "title": "Caza Fallas en WDM / SSM (Pines y Asteriscos)",
+        "text": "Para aislar una apertura en el lazo de interlock sin desmontar paneles, medir continuidad y 28VDC desde los pines J2A-94 / J3A-94 y retorno J2A-100 / J3A-36 en el rack del DFGC. En los esquemáticos SSM del DFGS, los pines marcados con asterisco (*) indican señal cableada de forma idéntica hacia la segunda computadora DFGC-2 (U10-213)."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_277.png",
+        "caption": "SSM Status Test Panel: buses seriales DFGC-1/2 DATA BUS, líneas de validez y lógica de selección"
+      }
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "moduleId": "ata23",
+  "moduleCode": "ATA 23",
+  "moduleTitle": "Comunicaciones (Communications)",
+  "hours": 8,
+  "objectives": [
+    "Describir los componentes, ubicación y operación de cada subsistema de comunicaciones MD-80.",
+    "Ejecutar procedimientos BITE y pruebas operacionales en cabina, rack E&E y con equipo de rampa IFR-4000.",
+    "Efectuar caza fallas (troubleshooting) ante averías de transmisión, audio, RF, P-static y grabación.",
+    "Interpretar diagramas esquemáticos (SSM) y de cableado (WDM) de audio, PTT, buses e interlocks."
+  ],
+  "slides": [
+    {
+      "id": "ata23-01-cover",
+      "layout": "section-cover",
+      "kicker": "Módulo 02 · 8 Horas · MD-80 Aviónica",
+      "title": "ATA 23 — Sistemas de Comunicaciones",
+      "subtitle": "Enlaces aire-tierra, integración de audio, avisos a cabina, grabación de voz y control estático",
+      "objective": "Mapa de subsistemas y objetivos del módulo",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_070.png",
+        "alt": "Cabina de vuelo McDonnell Douglas MD-80",
+        "caption": "Cabina de vuelo MD-80: paneles ACP, pedestal de radios VHF/SELCAL y panel superior CVR/PA."
+      },
+      "cards": [
+        {
+          "badge": "23-10",
+          "title": "HF Communications",
+          "items": [
+            "Enlace de largo alcance (2–30 MHz) USB/LSB/AM",
+            "Acoplador presurizado y antena en cono de cola"
+          ]
+        },
+        {
+          "badge": "23-12 / 23-20",
+          "title": "VHF Comm & ACARS",
+          "items": [
+            "Triple sistema independiente (VHF-1, VHF-2, VHF-3)",
+            "Enlace de datos ACARS acoplado a VHF-2 y VHF-3"
+          ]
+        },
+        {
+          "badge": "23-22 / 23-24",
+          "title": "SELCAL",
+          "items": [
+            "Llamada selectiva por tonos duales (código de 4 letras)",
+            "Alertas visuales y tono Chime vía CAWU (31-51)"
+          ]
+        },
+        {
+          "badge": "23-30",
+          "title": "Passenger Address (PA)",
+          "items": [
+            "Amplificador 15 W RMS (28 VDC EMER) y PAESU",
+            "Jerarquía de prioridades y ganancia por motores (+6 dB)"
+          ]
+        },
+        {
+          "badge": "23-40 / 23-50",
+          "title": "Audio & Interphone",
+          "items": [
+            "4 Audio Control Panels (ACP) y Jack Box BOOM/MASK",
+            "Flight Interphone y Service Interphone (11 jacks)"
+          ]
+        },
+        {
+          "badge": "23-60 / 23-70",
+          "title": "Static Dischargers & CVR",
+          "items": [
+            "Descargadores estáticos en alas y empenaje (P-static)",
+            "CVR de 4 canales en túnel trasero + baliza ULB 37.5 kHz"
+          ]
+        }
+      ],
+      "bullets": [
+        "Objetivo 1: Identificar LRUs, paneles de control, antenas y buses de alimentación.",
+        "Objetivo 2: Ejecutar autopruebas BITE frontales, test de CVR/SELCAL y pruebas con IFR-4000.",
+        "Objetivo 3: Aislar fallas de PTT, blindaje de audio, VSWR y descargadores estáticos.",
+        "Objetivo 4: Leer líneas blindadas, lógica PTT e interlocks de tierra en SSM/WDM."
+      ],
+      "speakerNotes": "Presentar la arquitectura global del capítulo ATA 23 (8 horas) y cómo todos los subsistemas convergen en los Audio Control Panels (ACP) y el compartimiento E&E."
+    },
+    {
+      "id": "ata23-02-arquitectura",
+      "layout": "split-image",
+      "title": "Distribución de LRUs, Paneles y Antenas en el MD-80",
+      "subtitle": "Integración física entre cabina de vuelo, compartimiento E&E y sección trasera",
+      "kicker": "Objetivo 1 · Arquitectura General",
+      "objective": "Objetivo 1: Describir componentes y ubicación",
+      "speakerNotes": "Recalcar al técnico la diferencia entre el Forward Right Radio Rack (donde viven casi todos los amplificadores de audio y VHF) y el Aft Cargo Tunnel para el CVR.",
+      "bullets": [
+        "Cabina de vuelo (Aft Pedestal y Overhead): paneles VHF-1/2/3, ACP, SELCAL, PA/Call y panel monitor CVR.",
+        "Forward Right Radio Rack (E&E): transceptores VHF-1/2/3, decodificador SELCAL, amplificadores PA, Flight/Service Interphone y PAESU."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_073.png",
+        "alt": "Diagrama de ubicación de componentes ATA 23 en el fuselaje MD-80",
+        "caption": "Vista general de antenas, estaciones de auxiliares, jacks de servicio, rack E&E y descargadores estáticos."
+      }
+    },
+    {
+      "id": "ata23-02-arquitectura-cont",
+      "layout": "split-image",
+      "title": "Distribución de LRUs, Paneles y Antenas en el MD-80 (Cont.)",
+      "subtitle": "Integración física entre cabina de vuelo, compartimiento E&E y sección trasera",
+      "kicker": "Objetivo 1 · Arquitectura General",
+      "objective": "Objetivo 1: Describir componentes y ubicación",
+      "speakerNotes": "Recalcar al técnico la diferencia entre el Forward Right Radio Rack (donde viven casi todos los amplificadores de audio y VHF) y el Aft Cargo Tunnel para el CVR.",
+      "bullets": [
+        "Aft Right Radio Rack (E&E): unidad ACARS Management (23-24) y relés de aislamiento/keying HF.",
+        "Sección trasera y superficies: CVR junto al DFDR en túnel derecho de carga trasera (STA 1240); antena HF en tail cone; static dischargers en bordes de fuga."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_075.png",
+        "alt": "Racks del compartimiento eléctrico y electrónico (E&E) MD-80",
+        "caption": "Distribución de repisas en Forward/Aft Right y Left Radio Racks (STA 110 a STA 218)."
+      }
+    },
+    {
+      "id": "ata23-03-vhf-comms",
+      "layout": "split-image",
+      "title": "Sistema VHF Communications y Enlace ACARS",
+      "subtitle": "Triple instalación independiente en banda aeronáutica de 118.000 a 136.975 MHz",
+      "kicker": "Objetivo 1 · ATA 23-12 / 23-20",
+      "objective": "Objetivo 1: Componentes VHF y ACARS",
+      "speakerNotes": "Destacar por qué VHF-1 va al EMER DC BUS y no tiene interfaz ACARS: garantiza comunicación de voz esencial bajo falla eléctrica severa.",
+      "bullets": [
+        "Tres sistemas independientes (VHF-1, VHF-2, VHF-3) con canalización de 25 kHz (118.000–135.975 MHz; 136.975 MHz en rango extendido).",
+        "Alimentación segregada: VHF-1 en 28 VDC EMER BUS; VHF-2 en RIGHT RADIO DC BUS; VHF-3 en LEFT RADIO DC BUS.",
+        "Paneles de control en Aft Pedestal (intercambiables): doble selector de frecuencia, switch TFR (barra oculta frecuencia inactiva) y SQ DISABLE."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_082.png",
+        "alt": "Panel de control de frecuencias VHF Comm en pedestal",
+        "caption": "VHF Comm Control Panel: selector doble, interruptor de transferencia (TFR), barra ocultadora y SQ DISABLE."
+      }
+    },
+    {
+      "id": "ata23-03-vhf-comms-cont",
+      "layout": "split-image",
+      "title": "Sistema VHF Communications y Enlace ACARS (Cont.)",
+      "subtitle": "Triple instalación independiente en banda aeronáutica de 118.000 a 136.975 MHz",
+      "kicker": "Objetivo 1 · ATA 23-12 / 23-20",
+      "objective": "Objetivo 1: Componentes VHF y ACARS",
+      "speakerNotes": "Destacar por qué VHF-1 va al EMER DC BUS y no tiene interfaz ACARS: garantiza comunicación de voz esencial bajo falla eléctrica severa.",
+      "bullets": [
+        "Transceptores en Forward Radio Rack (KTR 9100A / 618M-3) con indicador Transmit Power/Monitor y jacks frontales MIC/PHONE.",
+        "Tres antenas low-drag blade con conector coaxial sellado; ACARS Management Unit (23-24) interactúa solo con VHF-2 y VHF-3."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_084.png",
+        "alt": "Antenas blade VHF y detalle de montaje coaxial en fuselaje",
+        "caption": "Ubicación de antenas blade VHF-1, VHF-2 y VHF-3 y sellado perimetral contra humedad."
+      }
+    },
+    {
+      "id": "ata23-04-hf-comms",
+      "layout": "split-image",
+      "title": "Sistema HF Communications y Acoplador de Antena",
+      "subtitle": "Comunicaciones transoceánicas de largo alcance (2.000–29.999 MHz) e interlock de antena",
+      "kicker": "Objetivo 1 · ATA 23-10",
+      "objective": "Objetivo 1: Componentes HF y precauciones en tierra",
+      "speakerNotes": "Explicar el rol del aire presurizado de cabina dentro del acoplador de antena y las precauciones críticas de seguridad RF durante pruebas en rampa.",
+      "bullets": [
+        "Transceptores HF-1/HF-2 (Collins 628T-1 en Adapter Rack 999W-1) alimentados por 115 VAC A.B.C., operados en modos USB, LSB o AM.",
+        "HF Control Panel permite sintonía decimal de frecuencia, selección de modo y ajuste de sensibilidad RF (RF SENS).",
+        "Antenna Accessory Unit: provee relé de interlock mutuo para evitar transmisión simultánea cuando HF-1 y HF-2 comparten antena."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_080.png",
+        "alt": "Diagrama de bloques del sistema HF dual",
+        "caption": "HF System Block Diagram (23-283A): flujo TUNE/BAND SELECT, interlock mutuo y Lightning Arrestor."
+      }
+    },
+    {
+      "id": "ata23-04-hf-comms-cont",
+      "layout": "split-image",
+      "title": "Sistema HF Communications y Acoplador de Antena (Cont.)",
+      "subtitle": "Comunicaciones transoceánicas de largo alcance (2.000–29.999 MHz) e interlock de antena",
+      "kicker": "Objetivo 1 · ATA 23-10",
+      "objective": "Objetivo 1: Componentes HF y precauciones en tierra",
+      "speakerNotes": "Explicar el rol del aire presurizado de cabina dentro del acoplador de antena y las precauciones críticas de seguridad RF durante pruebas en rampa.",
+      "bullets": [
+        "HF Antenna Coupler: adapta la impedancia a la antena en Tail Cone; requiere aire de cabina (Cabin Air) para evitar arcos eléctricos en altura.",
+        "Precaución en tierra: alto voltaje RF en Tail Cone/Coupler; despejar personal de cola, verificar ground strap y limitar tiempo de transmisión."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_077.png",
+        "alt": "Ubicación de antena HF en cono de cola y acopladores",
+        "caption": "Componentes en sección de cola (23-303A): Tail Cone Antenna, Couplers, Lightning Arrestor y Ground Strap."
+      }
+    },
+    {
+      "id": "ata23-05-audio-interphone",
+      "layout": "split-image",
+      "title": "Audio Integration, ACP, Jack Box e Interphone",
+      "subtitle": "Gestión centralizada de micrófonos, monitoreo simultáneo y comunicación de servicio",
+      "kicker": "Objetivo 1 · ATA 23-40 / 23-50",
+      "objective": "Objetivo 1: Audio Control Panels e Interphone",
+      "speakerNotes": "Aclarar la diferencia entre Flight Interphone (cabina de vuelo + E&E + panel externo) y Service Interphone (cabina de pasajeros + 11 jacks exteriores vía ESU).",
+      "bullets": [
+        "Cuatro Audio Control Panels (ACP 23-51): Capitán, Primer Oficial, Observador y Radio Rack (E&E).",
+        "7 pulsadores de micrófono con enclavamiento mecánico (VHF 1-3, PA, INT, HF-1, CAB) y 12 palancas de volumen para recepción simultánea.",
+        "Switch RADIO/INT (radio por PTT vs. interphone 'hot mic') y filtro VOICE/IDENT (suprime tono Morse de VOR/ADF en posición VOICE)."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_085.png",
+        "alt": "Audio Control Panel del MD-80",
+        "caption": "Audio Control Panel (ACP): selectores de transmisión enclavados, palancas de audio y switches RADIO/INT y VOICE/IDENT."
+      }
+    },
+    {
+      "id": "ata23-05-audio-interphone-cont",
+      "layout": "split-image",
+      "title": "Audio Integration, ACP, Jack Box e Interphone (Cont.)",
+      "subtitle": "Gestión centralizada de micrófonos, monitoreo simultáneo y comunicación de servicio",
+      "kicker": "Objetivo 1 · ATA 23-40 / 23-50",
+      "objective": "Objetivo 1: Audio Control Panels e Interphone",
+      "speakerNotes": "Aclarar la diferencia entre Flight Interphone (cabina de vuelo + E&E + panel externo) y Service Interphone (cabina de pasajeros + 11 jacks exteriores vía ESU).",
+      "bullets": [
+        "Jack Box Control Panel (Capt & F/O): selector BOOM/MASK y switch NORMAL/MASK PA (el MASK PA del Capitán tiene prioridad sobre F/O).",
+        "Flight vs. Service Interphone: 11 jacks de mantenimiento habilitados por Maintenance Interphone Switch (OFF en vuelo); PTT silencia altavoces."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_086.png",
+        "alt": "Jack Box Control Panel de Capitán y Primer Oficial",
+        "caption": "Jack Box Control Panel: selección de micrófono BOOM/MASK y bypass directo de emergencia MASK PA."
+      }
+    },
+    {
+      "id": "ata23-06-selcal",
+      "layout": "split-image",
+      "title": "Sistema SELCAL (Selective Calling)",
+      "subtitle": "Monitoreo pasivo continuo y alerta selectiva por código de cuatro tonos",
+      "kicker": "Objetivo 1 · ATA 23-22",
+      "objective": "Objetivo 1: Decodificador, panel e interconexión SELCAL",
+      "speakerNotes": "Explicar por qué las letras I y O están excluidas de las ruedas selectoras (evitar confusión visual con 1 y 0) y cómo el PTT re-arma el decodificador.",
+      "bullets": [
+        "Releva a la tripulación de escuchar continuamente frecuencias de compañía; opera de forma continua al energizar los radios.",
+        "La estación terrestre emite un código de 4 frecuencias de audio en 2 pulsos de 1 s (separados 0.2 s) sobre VHF-1/2/3 o HF-1/2.",
+        "SELCAL Decoder Unit (N1335, Forward Right Radio Rack): 4 ruedas selectoras de código (letras A–S, excluyendo I y O)."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_087.png",
+        "alt": "Diagrama de bloques del sistema SELCAL",
+        "caption": "SELCAL System Diagram (H23-55A): entradas de VHF/HF, salida a CAWU/ACARS y línea RESET desde el ACP."
+      }
+    },
+    {
+      "id": "ata23-06-selcal-cont",
+      "layout": "split-image",
+      "title": "Sistema SELCAL (Selective Calling) (Cont.)",
+      "subtitle": "Monitoreo pasivo continuo y alerta selectiva por código de cuatro tonos",
+      "kicker": "Objetivo 1 · ATA 23-22",
+      "objective": "Objetivo 1: Decodificador, panel e interconexión SELCAL",
+      "speakerNotes": "Explicar por qué las letras I y O están excluidas de las ruedas selectoras (evitar confusión visual con 1 y 0) y cómo el PTT re-arma el decodificador.",
+      "bullets": [
+        "Al coincidir el código: enciende luz indicadora del canal en SELCAL Control Panel (Aft Pedestal) y dispara tono CHIME en el CAWU (31-51).",
+        "Reset del sistema: manual presionando la luz del panel (PRESS TO RESET/TEST) o automático al pulsar PTT en el ACP (respuesta al llamado)."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_088.png",
+        "alt": "Decodificador dual de SELCAL N1335",
+        "caption": "Unidad decodificadora dual Motorola N1335 con selector frontal de código de 4 caracteres."
+      }
+    },
+    {
+      "id": "ata23-07-passenger-address",
+      "layout": "split-image",
+      "title": "Passenger Address (PA) y Prioridades de Audio",
+      "subtitle": "Amplificación de cabina, PAESU, chimes y compensación automática de ruido",
+      "kicker": "Objetivo 1 · ATA 23-30",
+      "objective": "Objetivo 1: Amplificador PA, PAESU y lógica de prioridades",
+      "speakerNotes": "Señalar el detalle técnico de los Fuel Shutoff Lever Switches: si en tierra suena bajo pero correcto y en vuelo no sube el volumen, revisar esa lógica de +6 dB.",
+      "bullets": [
+        "PA Amplifier (Shelf 2, Forward Right Radio Rack): 15 W RMS (60 W pico) sobre red de 83 Ω; alimentado por 28 VDC EMER BUS (opera en batería).",
+        "PA Electronic Switching Unit (PAESU): arbitra prioridades de acceso, genera sidetone y conmuta los handsets entre Service Interphone y PA.",
+        "Jerarquía estricta de prioridades: (1) Cockpit (MASK PA Capt > F/O > Handset/Mic) > (2) Flight Attendants (Fwd > Mid/Aft) > (3) Boarding Music."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_090.png",
+        "alt": "Diagrama funcional del sistema Passenger Address MD-80",
+        "caption": "PA System Functional Diagram (23-339): interacción de Jack Panels, PAESU, PA Amp, Fuel Switches y altavoces."
+      }
+    },
+    {
+      "id": "ata23-07-passenger-address-cont",
+      "layout": "split-image",
+      "title": "Passenger Address (PA) y Prioridades de Audio (Cont.)",
+      "subtitle": "Amplificación de cabina, PAESU, chimes y compensación automática de ruido",
+      "kicker": "Objetivo 1 · ATA 23-30",
+      "objective": "Objetivo 1: Amplificador PA, PAESU y lógica de prioridades",
+      "speakerNotes": "Señalar el detalle técnico de los Fuel Shutoff Lever Switches: si en tierra suena bajo pero correcto y en vuelo no sube el volumen, revisar esa lógica de +6 dB.",
+      "bullets": [
+        "Compensación por ruido de motores: los L/R Fuel Shutoff Lever Switches (76-13) aumentan la ganancia del PA en +6 dB en vuelo (palancas ON).",
+        "Electronic Chime (28 VDC) y VU Meter en Overhead Panel permiten verificar y ajustar nivel de tonos y voz en cabina."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_092.png",
+        "alt": "Amplificador PA Collins instalado en rack E&E del MD-80",
+        "caption": "Vista real del PA Amplifier Collins en rack E&E mostrando selector TEST/NORM/CAL e indicadores -1 / 0 dB / +1."
+      }
+    },
+    {
+      "id": "ata23-08-cvr",
+      "layout": "split-image",
+      "title": "Cockpit Voice Recorder (CVR) y Baliza ULB",
+      "subtitle": "Grabación continua de 4 canales en túnel de carga trasero con protección de borrado",
+      "kicker": "Objetivo 1 · ATA 23-70",
+      "objective": "Objetivo 1: Arquitectura CVR, 4 canales, borrado y ULB",
+      "speakerNotes": "Enfatizar que la prueba del CVR verifica la grabación y retorno real de los 4 canales, y recordar las inspecciones periódicas de batería de la ULB.",
+      "bullets": [
+        "Registra los últimos 30 minutos (memoria sólida en unidades actuales o cinta bidireccional de 8 pistas) alimentado por 115 VAC 400 Hz (0A-R).",
+        "4 canales grabados: (1) Audio ACP Capitán, (2) Audio ACP Primer Oficial, (3) Micrófono de Área en cabina y (4) Audio de Handset de pedestal / ESU.",
+        "Ubicado junto al DFDR en el túnel derecho del compartimiento de carga trasero (STA 1240); no reproduce audio instalado en el avión."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_108.png",
+        "alt": "Ubicación del CVR y DFDR en el túnel trasero de carga",
+        "caption": "Instalación del CVR y DFDR en el compartimiento trasero de carga (lado derecho, detrás de puerta de carga)."
+      }
+    },
+    {
+      "id": "ata23-08-cvr-cont",
+      "layout": "split-image",
+      "title": "Cockpit Voice Recorder (CVR) y Baliza ULB (Cont.)",
+      "subtitle": "Grabación continua de 4 canales en túnel de carga trasero con protección de borrado",
+      "kicker": "Objetivo 1 · ATA 23-70",
+      "objective": "Objetivo 1: Arquitectura CVR, 4 canales, borrado y ULB",
+      "speakerNotes": "Enfatizar que la prueba del CVR verifica la grabación y retorno real de los 4 canales, y recordar las inspecciones periódicas de batería de la ULB.",
+      "bullets": [
+        "Panel Voice Recorder Microphone Monitor (Overhead): contiene Area Mic, medidor/LED STATUS, botón TEST (400 Hz), jack 600 Ω y botón ERASE.",
+        "Borrado bloqueado en vuelo (solo en tierra + Parking Brake SET); baliza ULB activada por agua emite a 37.5 kHz por 30 días hasta 20,000 ft."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_111.png",
+        "alt": "Panel de control y monitor del CVR en cabina de vuelo",
+        "caption": "Voice Recorder Microphone Monitor: Area Mic, indicador analógico GOOD, pulsadores TEST/ERASE y jack 600 Ω."
+      }
+    },
+    {
+      "id": "ata23-09-static-dischargers",
+      "layout": "two-column",
+      "kicker": "Objetivo 1 · ATA 23-60",
+      "title": "Static Dischargers y Acoplamiento de RF",
+      "subtitle": "Disipación controlada de carga triboeléctrica (P-static) para proteger recepción VHF/HF",
+      "objective": "Objetivo 1: Control de descarga estática e integridad RF",
+      "leftColumn": {
+        "title": "Principio Físico y Ubicación",
+        "bullets": [
+          "La fricción del fuselaje con aire, hielo, lluvia o polvo genera carga electrostática (precipitation static / P-static).",
+          "Sin descargadores, el exceso de potencial provoca descargas corona aleatorias en bordes agudos que saturan los receptores VHF, HF y ADF.",
+          "Los static dischargers (wicks) proveen puntos de baja resistencia con puntas de descarga controlada de alto gradiente.",
+          "Instalados en bordes de fuga de alas, alerones, estabilizador horizontal, elevadores y estabilizador vertical (empenaje)."
+        ]
+      },
+      "rightColumn": {
+        "title": "Bonding, Mantenimiento e Impacto en RF",
+        "bullets": [
+          "Inspección visual en tránsito: verificar ausencia de wicks rotos, puntas quemadas por impacto de rayo o bases flojas.",
+          "Medición de resistencia de enlace (bonding) entre base metálica del descargador y estructura primaria según límites del AMM 23-60.",
+          "Verificar la resistencia óhmica propia del elemento descargador (rango en megaohmios según P/N) para disipación gradual sin arco.",
+          "Un descargador faltante o con pintura/corrosión en la base incrementa drásticamente el piso de ruido en VHF/HF en vuelo."
+        ]
+      },
+      "bullets": [
+        "Regla EWIS/AMM: jamás pintar sobre la base de montaje ni sobre el cuerpo resistivo del descargador estático."
+      ],
+      "speakerNotes": "Relacionar los static dischargers con quejas recurrentes de piloto como 'ruido/estática en VHF al cruzar nubes' que no se reproducen en tierra."
+    },
+    {
+      "id": "ata23-10-bite-pruebas",
+      "layout": "bite-procedure",
+      "title": "Procedimientos BITE y Verificación con IFR-4000",
+      "subtitle": "Secuencia de autoprueba en LRUs, paneles de cabina y validación RF en rampa",
+      "kicker": "Objetivo 2 · BITE y Pruebas Operacionales",
+      "objective": "Objetivo 2: Efectuar BITE a las computadoras y equipos de Aviónica",
+      "speakerNotes": "Explicar cómo el uso del jack MIC/PHONE frontal en el transceptor VHF divide el avión en dos mitades: hacia la antena/LRU vs. hacia el ACP/cabina.",
+      "tools": [
+        "Audífonos de 600 Ω (panel CVR y racks)",
+        "Handset de prueba con jack MIC/PHONE",
+        "Test Set Nav/Comm Aeroflex IFR-4000"
+      ],
+      "steps": [
+        {
+          "step": "01",
+          "system": "VHF Comm (Pedestal & Rack E&E)",
+          "action": "Activar SQ DISABLE en panel VHF; luego pulsar PTT y observar indicador TRANSMIT POWER / MONITOR en transceptor.",
+          "expected": "Ruido blanco audible al abrir squelch; LED/lámpara TRANSMIT encendida estable sin caída de bus."
+        },
+        {
+          "step": "02",
+          "system": "HF Comm (628T-1)",
+          "action": "Presionar SQL/LAMP TEST en frontal del transceptor; verificar LEDs R/T FAULT y KEY INTERLOCK.",
+          "expected": "Lámparas iluminan durante test; R/T FAULT apagado; KEY INTERLOCK indica solo si el otro HF transmite."
+        },
+        {
+          "step": "03",
+          "system": "ACP & SELCAL",
+          "action": "Pulsar PRESS TO RESET/TEST en panel SELCAL y alternar switch VOICE/IDENT sobre estación VOR/ADF.",
+          "expected": "Luz SELCAL destella y suena CHIME en CAWU; se limpia al pulsar PTT. En VOICE se atenúa tono Morse."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_083.png",
+        "alt": "Frontales de transceptores VHF KTR 9100A y 618M-3",
+        "caption": "Puntos BITE frontales en transceptores VHF: Squelch Disable, Transmit Power/Monitor y jacks PHONE/MIC."
+      }
+    },
+    {
+      "id": "ata23-10-bite-pruebas-cont",
+      "layout": "bite-procedure",
+      "title": "Procedimientos BITE y Verificación con IFR-4000 (Cont.)",
+      "subtitle": "Secuencia de autoprueba en LRUs, paneles de cabina y validación RF en rampa",
+      "kicker": "Objetivo 2 · BITE y Pruebas Operacionales",
+      "objective": "Objetivo 2: Efectuar BITE a las computadoras y equipos de Aviónica",
+      "speakerNotes": "Explicar cómo el uso del jack MIC/PHONE frontal en el transceptor VHF divide el avión en dos mitades: hacia la antena/LRU vs. hacia el ACP/cabina.",
+      "steps": [
+        {
+          "step": "04",
+          "system": "CVR (Overhead & Aft Tunnel)",
+          "action": "Mantener pulsado TEST (≥ 0.5 s) en Voice Recorder Monitor y conectar audífono de 600 Ω.",
+          "expected": "Aguja en zona verde GOOD (o LED verde STATUS) y tono continuo de prueba de 400 Hz audible."
+        },
+        {
+          "step": "05",
+          "system": "PA Amplifier (Collins)",
+          "action": "Girar selector frontal de NORM a CAL/TEST en Forward Right Radio Rack y verificar LEDs -1 / 0 dB / +1.",
+          "expected": "Lectura centrada en 0 dB y verificación de tono en altavoces de cabina en posición SPKR TEST."
+        },
+        {
+          "step": "06",
+          "system": "Equipo de Rampa IFR-4000",
+          "action": "Acoplar antena o coax al IFR-4000 en modo VHF COMM / SELCAL y transmitir tonos de código.",
+          "expected": "Frecuencia portadora dentro de tolerancia, potencia RF ≥ especificación AMM, modulación AM 85% y disparo SELCAL."
+        }
+      ],
+      "safetyNote": "Antes de probar transmisión HF en rampa, confirmar zona trasera despejada de personal y sin reabastecimiento de combustible cercano.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_109.png",
+        "alt": "Panel frontal CVR Microphone Monitor",
+        "caption": "Indicador STATUS, pulsador TEST, botón rojo ERASE y toma HEADPHONE 600 Ω para prueba de 400 Hz."
+      }
+    },
+    {
+      "id": "ata23-11-troubleshooting",
+      "layout": "grid-cards",
+      "kicker": "Objetivo 3 · Caza Fallas (Troubleshooting)",
+      "title": "Matriz de Aislamiento de Fallas Comunes en ATA 23",
+      "subtitle": "Diagnóstico sistemático desde el síntoma en cabina hasta la LRU o tramo de cableado",
+      "objective": "Objetivo 3: Efectuar caza fallas",
+      "cards": [
+        {
+          "badge": "Falla 01",
+          "title": "Sin transmisión PTT (Rx normal)",
+          "items": [
+            "Causa: selector BOOM/MASK invertido, switch PTT de yoke abierto o relé PTT en transceptor.",
+            "Aislamiento: probar transmisión desde jack MIC frontal en rack E&E; si transmite, aislar ruta ACP/Jack Box."
+          ]
+        },
+        {
+          "badge": "Falla 02",
+          "title": "Audio distorsionado o acople (Squeal)",
+          "items": [
+            "Causa: malla de blindaje abierta (400 Hz hum), falla de mute en altavoz de cabina o amplificador ACP.",
+            "Aislamiento: verificar muting del altavoz al pulsar PTT y medir continuidad de retorno/blindaje según WDM."
+          ]
+        },
+        {
+          "badge": "Falla 03",
+          "title": "Ruido estático severo en vuelo",
+          "items": [
+            "Causa: static dischargers rotos/faltantes o resistencia de bonding fuera de tolerancia.",
+            "Aislamiento: inspección de wicks en alas/empenaje y prueba de resistencia de enlace (AMM 23-60)."
+          ]
+        },
+        {
+          "badge": "Falla 04",
+          "title": "Corto alcance RF / Alto VSWR",
+          "items": [
+            "Causa: humedad en conector coaxial de antena blade, sellante roto o cable RF aplastado (EWIS).",
+            "Aislamiento: medir potencia directa/reflejada (VSWR) con wattmetro/IFR-4000 y revisar impedancia de línea."
+          ]
+        },
+        {
+          "badge": "Falla 05",
+          "title": "CVR Fault (STATUS fuera de banda)",
+          "items": [
+            "Causa: falta de 115 VAC 0A-R, falla en Area Mic/preamp o avería interna en unidad del túnel trasero.",
+            "Aislamiento: verificar CB 115 VAC y conectar audífono 600 Ω directo en jack MONITOR de la LRU (STA 1240)."
+          ]
+        },
+        {
+          "badge": "Falla 06",
+          "title": "PA bajo en vuelo o sin prioridad",
+          "items": [
+            "Causa: Fuel Shutoff Lever Switches (S1-3/S1-4) atascados en atenuación (-6 dB) o falla en PAESU.",
+            "Aislamiento: revisar discreta de 6 dB en pines J1/J2 del PA Amp y conmutación de relays en PAESU."
+          ]
+        }
+      ],
+      "bullets": [
+        "Regla de oro en caza fallas ATA 23: intercambiar paneles/transceptores idénticos (VHF-1 ↔ VHF-2) solo tras descartar cortocircuitos en pines del rack."
+      ],
+      "speakerNotes": "Guiar a los estudiantes con casos reales: cómo diferenciar en 5 minutos una falla de transceptor vs. falla de cableado coaxial vs. falla de Audio Control Panel."
+    },
+    {
+      "id": "ata23-12-ssm-wdm",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos y Cableado (ATA 23)",
+      "subtitle": "Lectura de pares trenzados blindados, circuitos de PTT, buses e interlocks de tierra",
+      "kicker": "Objetivo 4 · Manuales SSM / WDM",
+      "objective": "Objetivo 4: Interpretar manuales esquemáticos y de cableado (SSM/WDM)",
+      "speakerNotes": "Recorrer con el puntero en el esquemático del CVR (img 115) el camino exacto desde el botón ERASE en P40-228 pasando por S10-195 y R2-8 hasta el Bulk Erase Relay.",
+      "bullets": [
+        "Pares trenzados blindados (Shielded Twisted Pair): las señales MIC/AUDIO viajan balanceadas con malla de blindaje aterrizada según WDM para rechazar EMI de 400 Hz; cargas típicas de 150 Ω, 560 Ω y 600 Ω.",
+        "Lógica de PTT Keying: la línea PTT cierra a tierra (ground-seeking) a través del ACP/Jack Box para energizar los PTT Relays internos, conmutar el T/R Switch hacia transmisión y mutear el sidetone/altavoz."
+      ],
+      "signals": [
+        {
+          "name": "MIC / RECEIVE AUDIO",
+          "type": "Par trenzado blindado",
+          "path": "Jack Panel / ACP → Transceptor VHF/HF (carga 560 Ω / 600 Ω)"
+        },
+        {
+          "name": "PTT KEYING",
+          "type": "Discreta a tierra (GND)",
+          "path": "Hand Mic / Yoke → ACP → PTT Relays → T/R Switch"
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_115.png",
+        "alt": "Diagrama esquemático completo del sistema CVR MD-80",
+        "caption": "Esquemático CVR (23-71-02): canales 1–4, Parking Brake Switch-2, Ground Sensing Relay R2-8 y Bulk Erase Coil."
+      }
+    },
+    {
+      "id": "ata23-12-ssm-wdm-cont",
+      "layout": "wiring-diagram",
+      "title": "Interpretación de Esquemáticos y Cableado (ATA 23) (Cont.)",
+      "subtitle": "Lectura de pares trenzados blindados, circuitos de PTT, buses e interlocks de tierra",
+      "kicker": "Objetivo 4 · Manuales SSM / WDM",
+      "objective": "Objetivo 4: Interpretar manuales esquemáticos y de cableado (SSM/WDM)",
+      "speakerNotes": "Recorrer con el puntero en el esquemático del CVR (img 115) el camino exacto desde el botón ERASE en P40-228 pasando por S10-195 y R2-8 hasta el Bulk Erase Relay.",
+      "bullets": [
+        "Alimentación por buses en SSM: 28 VDC EMER (VHF-1, PA Amp), 28 VDC R-RADIO (VHF-2, SELCAL-2, Service Intph), 28 VDC L-RADIO (VHF-3, SELCAL-1) y 115 VAC 0A-R (CVR B10-50).",
+        "Interlock de borrado CVR (WDM 23-71-01): la señal ERASE (1.6 s) solo energiza el Bulk Erase Relay (115 VAC) cuando están cerrados en serie Parking Brake Switch-2 (S10-195 SET) y Ground Sensing Relay (R2-8 GROUND)."
+      ],
+      "signals": [
+        {
+          "name": "CVR ERASE INTERLOCK",
+          "type": "Serie Tierra + Freno",
+          "path": "P40-228 ERASE → S10-195 (SET) → R2-8 (GND) → Bulk Erase Relay"
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_081.png",
+        "alt": "Esquemático simplificado del sistema VHF Comm",
+        "caption": "Esquemático simplificado VHF: buses DC, interfaz ACARS, PTT Relays, T/R Switch y terminación de 560 Ω."
+      }
+    }
+  ]
+}

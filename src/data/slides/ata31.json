@@ -1,0 +1,405 @@
+{
+  "moduleId": "ata31",
+  "moduleCode": "ATA 31",
+  "moduleTitle": "Instrumentos (Indicating & Recording Systems)",
+  "hours": 9,
+  "slides": [
+    {
+      "id": "ata31-01-section-cover",
+      "layout": "section-cover",
+      "badge": "MÓDULO 1 · ATA 31",
+      "title": "Instrumentos: Indicación y Registro",
+      "subtitle": "Arquitectura de paneles de cabina, registro digital de datos de vuelo (DFDR/FDAU/FDEP), sistema central de alerta aural (CAWS), EFIS, relojes, BITE y esquemáticos SSM/WDM",
+      "hours": 9,
+      "bullets": [
+        "Distribución de paneles, anunciadores e instrumentos de vuelo y motor",
+        "Sistema DFDR / FDAU / MCU / FDEP, acelerómetro triaxial, transductores de freno y ULB",
+        "Sistema Central de Alerta Aural (CAWS) y sus 12 canales de aviso",
+        "Pruebas BITE, caza fallas e interpretación de SSM/WDM en ATA 31"
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_016.png",
+        "caption": "Puesto de pilotaje MD-80: disposición integrada de instrumentos, anunciadores y controles"
+      }
+    },
+    {
+      "id": "ata31-02-arquitectura-cabina",
+      "layout": "split-image",
+      "title": "Arquitectura General de Indicación y Registro",
+      "subtitle": "Integración de paneles de cabina, anunciadores superiores, displays y sistemas de registro en el MD-80",
+      "badge": "ATA 31-10 · ARQUITECTURA",
+      "bullets": [
+        "Paneles de Capitán y Primer Oficial: instrumentos primarios de vuelo (PFD/ADI, ND/HSI, altímetro, velocímetro/Mach, VSI/TCAS, reloj de 8 días) y selectores de transferencia.",
+        "Panel Central de Instrumentos: parámetros de motor (EPR, N1, EGT, N2, Fuel Flow, presión/cantidad/temperatura de aceite), cantidad de combustible y flaps/slats."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_042.png",
+        "caption": "Panel de instrumentos del Capitán (BBB2-31-855A): instrumentos primarios, EFIS y anunciadores"
+      }
+    },
+    {
+      "id": "ata31-02-arquitectura-cabina-cont",
+      "layout": "split-image",
+      "title": "Arquitectura General de Indicación y Registro (Cont.)",
+      "subtitle": "Integración de paneles de cabina, anunciadores superiores, displays y sistemas de registro en el MD-80",
+      "badge": "ATA 31-10 · ARQUITECTURA",
+      "bullets": [
+        "Panel Anunciador Superior (Overhead Annunciator Panel): matriz centralizada de luces de precaución/estado (CAWS FAIL, FLT RECORDER OFF, puertas, sistemas).",
+        "Glareshield y Pedestal: Flight Mode Annunciator (FMA), luces MASTER WARNING / MASTER CAUTION / STALL y paneles de control del pedestal."
+      ],
+      "callout": "Cada anunciador y pantalla de cabina responde a buses de potencia dedicados (28 VDC / 115 VAC) y circuitos de prueba centralizada (ANNUN/DIGITAL LTS TEST).",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_046.png",
+        "caption": "Overhead Annunciator Panel: ubicación de FLT RECORDER OFF y CAWS FAIL"
+      }
+    },
+    {
+      "id": "ata31-03-dfdr-arquitectura",
+      "layout": "split-image",
+      "badge": "ATA 31-31 · FLIGHT RECORDER",
+      "title": "Sistema DFDR / FDAU / MCU: Arquitectura y Flujo",
+      "subtitle": "Adquisición, acondicionamiento, sincronización y almacenamiento continuo de parámetros obligatorios y de mantenimiento",
+      "bullets": [
+        "FDAU (Flight Data Acquisition Unit): ubicada en el rack de radio trasero derecho (compartimento E&E); recibe entradas analógicas, sincro, frecuencia, discretas y digitales, las convierte a binario serial y genera el reloj maestro y señal de sincronismo.",
+        "DFDR (Digital Flight Data Recorder): instalado en el compartimento de carga trasero (área del túnel derecho); almacena parámetros FAA obligatorios y adicionales con capacidad de 25 horas e incluye cabezas READ para reproducción.",
+        "MCU (Management Control Unit): controla modos de grabación de la FDAU, detecta excedencias operacionales/motor y almacena datos AIDS para monitoreo de condición.",
+        "Sincronización integral: la FDAU enlaza en tiempo real al DFDR, MCU y FDEP manteniendo coherencia de trama."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_018.png",
+        "caption": "Diagrama de bloques DFDR: ubicación por zonas (Aft Overhead, Radio Rack, Right Main Gearwell, Aft Cargo)"
+      }
+    },
+    {
+      "id": "ata31-04-dfdr-componentes",
+      "layout": "split-image",
+      "title": "FDEP, Unidad DFDR y Baliza Submarina (ULB)",
+      "subtitle": "FDEP y Grabador DFDR",
+      "badge": "ATA 31-31 · COMPONENTES",
+      "bullets": [
+        "FDEP (Flight Data Entry Panel): instalado en el Aft Overhead Switch Panel; enlace bidireccional con FDAU y DFDR.",
+        "7 ruedas selectoras (thumbwheels, 0–9): 5 para número de vuelo (TRIP), 1 para fecha (DATE) y 1 para tramo (LEG), enviadas con botón INSERT + botón EVENT.",
+        "Anunciadores frontales en FDEP: indicadores STATUS / FAULT independientes para FDAU y DFDR.",
+        "DFDR Universal (1/2 ATR Long): placa frontal con conector ATE cableado a cabezas READ, indicador LED BITE y manija extractora."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_021.png",
+        "caption": "Interfaz FDAU 31-31 con variantes de FDEP y enlace bidireccional de datos/playback con el DFDR"
+      }
+    },
+    {
+      "id": "ata31-04-dfdr-componentes-cont",
+      "layout": "split-image",
+      "title": "FDEP, Unidad DFDR y Baliza Submarina (ULB) (Cont.)",
+      "subtitle": "Underwater Locator Beacon (ULB)",
+      "badge": "ATA 31-31 · COMPONENTES",
+      "bullets": [
+        "Montada en el panel frontal de la unidad DFDR dentro del compartimento de carga trasero.",
+        "Alimentación totalmente autónoma mediante batería interna certificada.",
+        "Activación automática: el interruptor de agua (water switch) cierra un circuito disparador de baja corriente al sumergirse, encendiendo el oscilador acústico.",
+        "Mantenimiento: verificar fecha de vencimiento de batería, limpieza de contactos del sensor de agua y apriete de abrazaderas de sujeción."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_028.png",
+        "caption": "Detalle de montaje del Underwater Locator Beacon (ULB) en el panel frontal del DFDR"
+      }
+    },
+    {
+      "id": "ata31-05-sensores-dfdr",
+      "layout": "split-image",
+      "title": "Sensores Periféricos: Acelerómetro Triaxial y Frenos",
+      "subtitle": "Captación de aceleraciones en tres ejes y presión de frenado hacia la FDAU en zonas expuestas",
+      "badge": "ATA 31-31 · SENSORES",
+      "bullets": [
+        "Acelerómetro Triaxial: ubicado en el área de quilla del pozo de rueda principal derecho; integra tres acelerómetros servobalanceados idénticos orientados a ejes vertical, lateral y longitudinal.",
+        "Principio servo: cada eje equilibra la fuerza de aceleración mediante péndulo, proximeter, servoamplificador y bobina de torque; la corriente restauradora entrega la señal proporcional a la FDAU."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_025.png",
+        "caption": "Instalación del acelerómetro triaxial en la zona de quilla del pozo de tren principal derecho"
+      }
+    },
+    {
+      "id": "ata31-05-sensores-dfdr-cont",
+      "layout": "split-image",
+      "title": "Sensores Periféricos: Acelerómetro Triaxial y Frenos (Cont.)",
+      "subtitle": "Captación de aceleraciones en tres ejes y presión de frenado hacia la FDAU en zonas expuestas",
+      "badge": "ATA 31-31 · SENSORES",
+      "bullets": [
+        "Transductores de Presión de Freno: dos unidades (una en cada mamparo delantero de pozo principal), alimentadas por FLIGHT RECORDER 28 VDC Radio Left Bus.",
+        "Cuidado EWIS en pozos de tren: inspeccionar pasamuros, bucles de goteo y sellado de conectores frente a contaminación por fluido hidráulico Skydrol."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_026.png",
+        "caption": "Transductor de presión de freno en línea hidráulica del mamparo delantero"
+      }
+    },
+    {
+      "id": "ata31-06-caws-arquitectura",
+      "layout": "split-image",
+      "badge": "ATA 31-51 · CAWS",
+      "title": "Central Aural Warning System (CAWS): Arquitectura",
+      "subtitle": "Generación digital de tonos distintivos y mensajes de voz ante condiciones críticas o peligrosas",
+      "bullets": [
+        "Central Aural Warning Unit (B5-71): unidad totalmente de estado sólido (1/2 Short ATR) ubicada en el rack de radio delantero derecho, estante 3 (compartimento E&E).",
+        "Cinco tarjetas de circuito impreso internas: acondicionamiento de señal, control por microprocesador, memoria ROM de alertas aurales/vocales, salida de audio y tarjeta redundante SSRS.",
+        "Altavoces de cabina: dos parlantes dedicados (S6-3 consola izquierda del Capitán y S6-4 consola derecha del Primer Oficial).",
+        "Cadencia de alerta: ciclo alternado de 1 segundo de tono característico seguido de 1 segundo de mensaje vocal; la intensidad sonora se atenúa tras 3 ciclos."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_030.png",
+        "caption": "Ubicación en rack delantero derecho y panel frontal de la Central Aural Warning Unit"
+      }
+    },
+    {
+      "id": "ata31-07-caws-canales",
+      "layout": "grid-cards",
+      "badge": "ATA 31-51 · CANALES DE ALERTA",
+      "title": "Los 12 Canales Definidos del Sistema CAWS",
+      "subtitle": "Lógica de disparo aural y vocal por condición operacional y prioridad en cabina",
+      "cards": [
+        {
+          "title": "Fuego y Velocidad",
+          "tag": "CANALES 1 – 2",
+          "items": [
+            "(1) Fire Warning: motor (campana + voz) o APU (bocina + voz, cancela tras 3 ciclos).",
+            "(2) Overspeed: VMO excedida con altitud e IAS válidas desde CADC 1/2 (no dispara por falla CADC)."
+          ]
+        },
+        {
+          "title": "Tren de Aterrizaje",
+          "tag": "CANAL 3",
+          "items": [
+            "(3) Landing Gear: tren no abajo y asegurado con flaps >28.5°, o aceleradores en ralentí <210 kt.",
+            "Silenciable manualmente con botón Gear Horn Off si flaps <28.5°."
+          ]
+        },
+        {
+          "title": "Configuración Despegue",
+          "tag": "CANAL 4",
+          "items": [
+            "(4) Takeoff Warning: avión en tierra, aceleradores avanzados (uno sin SB 31-34; ambos con SB 31-34).",
+            "Dispara por slats, flaps, spoilers, estabilizador fuera de banda verde o freno de parqueo aplicado."
+          ]
+        },
+        {
+          "title": "Cabina y Piloto Automático",
+          "tag": "CANALES 5 – 6",
+          "items": [
+            "(5) Cabin Altitude: sensor detecta altitud de cabina >10,000 ft (auto-reset tras 5 s).",
+            "(6) Autopilot Disconnect: desconexión de AP-1 o AP-2; reposición mediante botón AP Disconnect."
+          ]
+        },
+        {
+          "title": "Estabilizador y Altitud",
+          "tag": "CANALES 7 – 8",
+          "items": [
+            "(7) Stabilizer in Motion: tono cada ≥1° y 0.5°; voz tras 4 pulsos en 30 s sin trim primario.",
+            "(8) Altitude Alert: desviación de altitud preseleccionada (prioriza primera señal dentro de 5 s)."
+          ]
+        },
+        {
+          "title": "Slats, Frenos y Pérdida",
+          "tag": "CANALES 9 – 12",
+          "items": [
+            "(9) Slats Extended >280 ±2.5 kt; (10) Speed Brake con flaps y spoilers en vuelo.",
+            "(11) SSRS (Stall) con luces rojas STALL; (12) Windshear / Cutback / llamadas según configuración."
+          ]
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_035.png",
+        "caption": "Tabla de correspondencia aural, vocal y visual del sistema CAWS"
+      }
+    },
+    {
+      "id": "ata31-08-efis-relojes-paneles",
+      "layout": "split-image",
+      "title": "EFIS, Instrumentos de Motor y Relojes de Cabina",
+      "subtitle": "EFIS e Instrumentos de Vuelo / Motor",
+      "badge": "ATA 31-10 / 31-60 · INDICADORES",
+      "bullets": [
+        "EFIS dual MD-80: 2 Symbol Generators (SG-1/SG-2 con bus ARINC 429 crosstalk), 4 Display Units (PFD superior / ND inferior), paneles Dimming & Mode Select y Remote Light Sensor (RLS).",
+        "Modo Compact (Split Cue): concentra datos PFD y ND (modo ROSE) en una sola pantalla ante falla de una DU; conmutación SG mediante selector BOTH ON 1 / BOTH ON 2.",
+        "Panel Central de Motor: EPR (con mando/límite RAT), N1, EGT, N2, flujo y cantidad de combustible y parámetros de aceite/hidráulicos."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_040.png",
+        "caption": "Reloj de cabina de 8 días: controles frontales y acceso trasero al regulador (O-ring MS28775-12)"
+      }
+    },
+    {
+      "id": "ata31-08-efis-relojes-paneles-cont",
+      "layout": "split-image",
+      "title": "EFIS, Instrumentos de Motor y Relojes de Cabina (Cont.)",
+      "subtitle": "Relojes de Cabina (Clocks)",
+      "badge": "ATA 31-10 / 31-60 · INDICADORES",
+      "bullets": [
+        "Dos relojes mecánicos/eléctricos de 8 días instalados en los paneles de Capitán y Primer Oficial.",
+        "Carátula de 12 horas con iluminación integral blanca, manecillas de hora y minuto, más perilla de cuerda (WIND).",
+        "Cronógrafo Elapsed Time: segundero de barrido y acumulador de minutos (360° cada 12 minutos) operado por botón PUSH HARD.",
+        "Mantenimiento trasero: tornillo regulador (Slow/Fast) sellado con tapa roscada y O-ring MS28775-12."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_044.png",
+        "caption": "Panel central de instrumentos de motor, EPR/RAT, combustible e indicador de flaps/slats"
+      }
+    },
+    {
+      "id": "ata31-09-bite-dfdr",
+      "layout": "bite-procedure",
+      "badge": "ATA 31 · BITE DFDR / FDAU / FDEP",
+      "title": "Procedimiento BITE: Sistema DFDR / FDAU / FDEP",
+      "subtitle": "Verificación integrada en tierra de adquisición, grabación, cabezas READ y anunciación de fallas",
+      "preconditions": [
+        "Energía eléctrica aplicada en buses 115 VAC LØA y 28 VDC L.",
+        "Aeronave en tierra con freno de parqueo aplicado (SET) y palancas de corte de combustible (Fuel Shutoff) en OFF.",
+        "Interruptor FLIGHT RECORDER TEST (Aft Overhead Switch Panel) colocado en posición GND TEST."
+      ],
+      "steps": [
+        {
+          "step": "1",
+          "action": "Observar el panel anunciador superior y el panel FDEP",
+          "expected": "La luz FLT RECORDER OFF debe apagarse al entrar en GND TEST; verificar luces STATUS (FDAU / DFDR) apagadas en el FDEP."
+        },
+        {
+          "step": "2",
+          "action": "Ingresar código documental en las 7 thumbwheels del FDEP y presionar INSERT / EVENT",
+          "expected": "Transmisión válida hacia FDAU/DFDR sin encender anunciadores de falla en FDEP."
+        },
+        {
+          "step": "3",
+          "action": "Inspeccionar la carátula frontal de la FDAU (rack trasero derecho E&E)",
+          "expected": "Indicadores FDAU BITE y DFDR BITE apagados; si hubo falla previa, pulsar FAULT RESET para validar persistencia."
+        },
+        {
+          "step": "4",
+          "action": "Verificar LED BITE en panel frontal del DFDR (compartimento de carga trasero)",
+          "expected": "LED de falla apagado; si se requiere diagnóstico profundo, conectar equipo ATE al conector frontal cableado a las cabezas READ."
+        }
+      ],
+      "caution": "NOTA DEL AMM: La luz FLIGHT RECORDER OFF en cabina NO encenderá si la unidad DFDR ha sido removida de su rack en la aeronave.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_022.png",
+        "caption": "Panel frontal de la FDAU: indicadores FDAU BITE, DFDR BITE, Fault Reset Switch y conector ATE"
+      }
+    },
+    {
+      "id": "ata31-10-bite-caws",
+      "layout": "bite-procedure",
+      "title": "Procedimiento BITE: Central Aural Warning Unit (CAWS)",
+      "subtitle": "Prueba de canales individuales y autodiagnóstico desde el panel frontal conforme al AMM",
+      "badge": "ATA 31 · BITE CAWS",
+      "preconditions": [
+        "Energía DC aplicada y circuit breakers CAWS cerrados (B1-831, B1-832, B1-833 y B1-851).",
+        "Acceso al compartimento E&E (rack de radio delantero derecho, estante 3) y personal en cabina escuchando altavoces S6-3 / S6-4.",
+        "Verificar que la luz roja MALFUNCTION del panel frontal no indique falla interna activa."
+      ],
+      "steps": [
+        {
+          "step": "1",
+          "action": "Girar el selector rotatorio TEST SELECT a la posición 24 (SELF TEST / BIT LIGHT)",
+          "expected": "Verificar integridad del microprocesador y circuito de indicación de falla (MALFUNCTION / CAWS FAIL)."
+        },
+        {
+          "step": "2",
+          "action": "Ejemplo AMM: girar TEST SELECT a posición 1 (FIRE) y presionar PUSH TO TEST",
+          "expected": "Se emiten por ambos altavoces: sonido de bocina (Horn) + voz 'APU Fire', y campana (Bell) + voz 'Left Engine' y 'Right Engine' (en cualquier secuencia)."
+        }
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_031.png",
+        "caption": "Panel frontal real de la CAWU: selector rotatorio TEST SELECT (1–24), MALFUNCTION y PUSH TO TEST"
+      }
+    },
+    {
+      "id": "ata31-10-bite-caws-cont",
+      "layout": "bite-procedure",
+      "title": "Procedimiento BITE: Central Aural Warning Unit (CAWS) (Cont.)",
+      "subtitle": "Prueba de canales individuales y autodiagnóstico desde el panel frontal conforme al AMM",
+      "badge": "ATA 31 · BITE CAWS",
+      "steps": [
+        {
+          "step": "3",
+          "action": "Recorrer selectivamente los canales 4 al 20 (Overspeed, Landing Gear, Takeoff, Autopilot, Altitude, Stabilizer, Cabin Alt, Speed Brake)",
+          "expected": "Cada posición debe emitir su tono específico seguido del mensaje vocal correspondiente (1 s tono / 1 s voz)."
+        }
+      ],
+      "caution": "El volumen de todas las alertas disminuye automáticamente después de 3 ciclos continuos. La unidad es sensible a ESD: no extraer tarjetas sin protección.",
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_034.png",
+        "caption": "Leyenda completa de las 24 posiciones de prueba en la carátula de la CAWU"
+      }
+    },
+    {
+      "id": "ata31-11-caza-fallas",
+      "layout": "two-column",
+      "badge": "ATA 31 · CAZA FALLAS",
+      "title": "Aislamiento de Fallas (Troubleshooting) en ATA 31",
+      "subtitle": "Criterios prácticos para discriminar entre LRU defectuoso, sensores periféricos y cableado",
+      "left": {
+        "heading": "Luz FLT RECORDER OFF Encendida",
+        "bullets": [
+          "1. Confirmar si ocurre en vuelo/motores en marcha o durante GND TEST; verificar CBs 115 VAC LØA y 28 VDC L.",
+          "2. Si el DFDR fue removido, la luz NO debe encender (si enciende sin DFDR, revisar corto a tierra en la línea del anunciador).",
+          "3. Revisar cadena lógica de disparo: Park Brake Switch, L/R Fuel Shutoff Switches, Ground Control Relay y selector GND TEST.",
+          "4. Inspeccionar LEDs BITE en FDAU y FDEP: si ambos indican falla o ausencia de reloj/sync, aislar primero alimentación y enlace FDAU→DFDR."
+        ]
+      },
+      "right": {
+        "heading": "Fallas en CAWS, Sensores y EFIS",
+        "bullets": [
+          "Audio ausente en un solo piloto: ejecutar TEST SELECT en CAWU; si un lado suena y el otro no, revisar amplificador de salida A/B o altavoz S6-3/S6-4.",
+          "Canal CAWS no suena en operación normal pero SÍ pasa PUSH TO TEST: la CAWU está sana; rastrear sensor externo (CADC, Prox Switch, S1-130, S1-491).",
+          "Falla de parámetro de frenos o G-load en DFDR: medir 28 VDC Radio Left Bus en pozos de tren y revisar pines por humedad/Skydrol.",
+          "EFIS con falla de Display Unit o Symbol Generator: aislar activando Compact Mode o selector BOTH ON 1 / BOTH ON 2 y consultar BITE en STP."
+        ]
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_020.png",
+        "caption": "Diagrama lógico del DFDR para aislamiento de POWER VALID, MOTOR VALID, ERASE VALID y luz OFF"
+      }
+    },
+    {
+      "id": "ata31-12-ssm-wdm",
+      "layout": "wiring-diagram",
+      "title": "Esquemáticos y Diagramas de Cableado (SSM / WDM)",
+      "subtitle": "Lectura integrada de buses de potencia, compuertas lógicas y rutas de señales en 31-31 y 31-51",
+      "badge": "ATA 31 · SSM & WDM",
+      "buses": [
+        "DFDR: 115 VAC L ØA (potencia principal y motor de cinta/grabación) + 28 VDC L (lámpara FLT RECORDER OFF).",
+        "Transductores de Freno: 28 VDC Radio Left Bus hacia ambos pozos de tren principal."
+      ],
+      "logicPoints": [
+        "Lógica DFDR (SSM 31-31): Compuerta AND/NAND/OR combina GND TEST o condición automática (Park Brake Released + Fuel Shutoff ON / Ground Control Relay) para validar POWER VALID, MOTOR VALID y ERASE VALID.",
+        "Lógica CAWS (SSM 31-51-01 / 02): Señales de CADC 1/2 (J1A/J1B pines 69, 50, 53), DFGC 1/2 (J2A/J2B/J3A), Stall Computers B5-83/B5-84 y Prox Switch B5-80 convergen en compuertas equivalentes del microprocesador."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_032.png",
+        "caption": "Esquemático SSM CAWS (parte 1): Fire, Stall, DFGC, Cabin Alt, Stabilizer, SELCAL y salidas a altavoces"
+      }
+    },
+    {
+      "id": "ata31-12-ssm-wdm-cont",
+      "layout": "wiring-diagram",
+      "title": "Esquemáticos y Diagramas de Cableado (SSM / WDM) (Cont.)",
+      "subtitle": "Lectura integrada de buses de potencia, compuertas lógicas y rutas de señales en 31-31 y 31-51",
+      "badge": "ATA 31 · SSM & WDM",
+      "buses": [
+        "CAWS (B5-71): 28 VDC XFR (CB B1-831, Fuente 1), 28 VDC L (CB B1-832, Fuente 2), 28 VDC R (CB B1-833, Fuente 3) y 28 VDC R (CB B1-851, CAWS FAIL)."
+      ],
+      "logicPoints": [
+        "Temporizadores internos en SSM: Timer de 5 s en Cabin Low Pressure (R2-261) y bloque 30 Sec Timer + 4 Pulse Counter en Stabilizer Motion Sensor (U10-120).",
+        "Trazado WDM hacia altavoces: salidas amplificadas salen por pines A-78/79 (Capitán S6-3) y A-68/67 (Primer Oficial S6-4), referenciadas a tierra y blindaje."
+      ],
+      "troubleshootingTips": [
+        "Al usar el SSM del CAWS, recordar la nota del fabricante: toda la lógica del microprocesador se representa en formato esquemático equivalente para facilitar la verificación de entradas.",
+        "Confirmar siempre la referencia cruzada del recuadro WIRING DIAGRAMS (ej. 22-18-11, 27-52-00, 31-51-01, 32-61-00, 34-13-11) al saltar de un capítulo ATA a otro."
+      ],
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_033.png",
+        "caption": "Esquemático SSM CAWS (parte 2): CADC Overspeed, Prox Switch, Takeoff Warning, Windshear y buses B1-831/832/833"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "moduleId": "cierre",
+  "moduleCode": "CIERRE",
+  "moduleTitle": "Síntesis, Evaluación y Clausura",
+  "hours": 1,
+  "slides": [
+    {
+      "id": "cierre-01-resumen",
+      "layout": "grid-cards",
+      "badge": "CIERRE · SÍNTESIS INTEGRAL",
+      "title": "Resumen Integral de Sistemas Aviónica MD-80",
+      "subtitle": "Visión unificada de arquitectura, buses ARINC 429, alimentación eléctrica y filosofía de pruebas en el orden del programa",
+      "cards": [
+        {
+          "tag": "ATA 31 · 9 HORAS",
+          "title": "Instrumentos e Indicación",
+          "body": "EFIS (SG-1/2, PFD/ND), relojes de cabina, sistema DFDR/FDAU/FDEP/ULB y Central Aural Warning System (CAWS B5-71 con 12 canales de alerta)."
+        },
+        {
+          "tag": "ATA 23 · 8 HORAS",
+          "title": "Comunicaciones",
+          "body": "Triple VHF-1/2/3 y ACARS, HF dual presurizado, SELCAL, Audio Control Panels (ACP), Passenger Address (PA), CVR en túnel trasero y Static Dischargers."
+        },
+        {
+          "tag": "ATA 34 · 10 HORAS",
+          "title": "Navegación y Vigilancia",
+          "body": "Pitot-Static y CADC 1/2, IRS/VG/Gyrosyn, VOR/ILS/Marker, ADF/DME, ATC Transponder y TCAS II, LRRA, Weather Radar, GPWS/EGPWS, WAGS y FMS/MCDU."
+        },
+        {
+          "tag": "ATA 22 · 9 HORAS",
+          "title": "Piloto y Control Automático",
+          "body": "DFGC-1/2, panel DFGCP, FMA, canales Roll/Pitch/Yaw Damper, Mach Trim, Flight Director, Autothrottle, lógica de advertencias A/B e interlocks de enganche."
+        }
+      ],
+      "callout": {
+        "type": "info",
+        "title": "Integración de Aeronave",
+        "text": "Todos los capítulos convergen en el compartimiento E&E, los buses digitales ARINC 429, la segregación de barras 115 VAC / 28 VDC y los anunciadores centralizados en cabina (CAWS / FMA)."
+      },
+      "speakerNotes": "Repasar cómo una falla en CADC o IRS (ATA 34) impacta simultáneamente a EFIS (ATA 31), Transponder/TCAS (ATA 34) y DFGS/Autothrottle (ATA 22)."
+    },
+    {
+      "id": "cierre-02-competencias",
+      "layout": "two-column",
+      "badge": "CIERRE · OBJETIVOS LOGRADOS",
+      "title": "Verificación de Objetivos y Retorno a Operaciones",
+      "subtitle": "Consolidación de los 4 objetivos específicos del curso para su aplicación directa en línea y hangar",
+      "bullets": [
+        "1. Componentes: identificación exacta de LRUs en racks E&E, paneles de cabina, sensores y antenas",
+        "2. BITE: ejecución segura de Power-Up, STP, RTS, Verify, Delta/Function Test y equipos IFR/ADTS",
+        "3. Caza Fallas: aislamiento sistemático diferenciando LRU, periférico, bus de datos y alimentación",
+        "4. Manuales SSM/WDM: lectura de compuertas lógicas, relés, interlocks, pines, empalmes y blindajes",
+        "Control EWIS & ESD: respeto estricto de radios de curvatura, tierras, amarres y muñequera antiestática",
+        "Trazabilidad documental: cierre técnico respaldado por AMM, FIM/TSM, MEL y Effectivity vigente"
+      ],
+      "callout": {
+        "type": "warning",
+        "title": "Lista de Control Antes de Energizar o Liberar",
+        "text": "Confirmar circuit breakers y safety collars, despejar áreas de superficies móviles y antenas RF (WXR/HF) antes de ejecutar pruebas BITE y verificar el estatus GO / NO-GO tras cualquier reemplazo."
+      },
+      "image": {
+        "src": "/assets/extracted/recurrente/recurrente_img_070.png",
+        "caption": "Integración de cabina y consola de aviónica MD-80 para verificación operacional",
+        "fit": "contain"
+      },
+      "speakerNotes": "Validar con los participantes que dominen el paso de síntoma en cabina/FMA/CAWS hacia el código BITE y su trazado en SSM/WDM."
+    },
+    {
+      "id": "cierre-03-evaluacion",
+      "layout": "best-practices",
+      "badge": "CIERRE · EVALUACIÓN Y REFERENCIAS",
+      "title": "Evaluación Final, Certificación (40 h) y Bibliografía",
+      "subtitle": "Criterios de acreditación del programa de Aviónica MD-80 y documentación oficial de consulta permanente",
+      "cards": [
+        {
+          "tag": "COMPONENTE TEÓRICO",
+          "title": "Evaluación de Arquitectura y Lógica",
+          "body": "Comprobación escrita sobre ubicación de LRUs, alimentación AC/DC, canales de redundancia, lógica digital y precauciones operacionales por capítulo ATA."
+        },
+        {
+          "tag": "COMPONENTE PRÁCTICO",
+          "title": "Ejercicio BITE y Lectura WDM/SSM",
+          "body": "Ejecución guiada de diagnóstico BITE (CAWS, CADC, DFGC/STP, VHF/CVR) e interpretación de lazos interlock y pares ARINC 429 en diagramas."
+        },
+        {
+          "tag": "ACREDITACIÓN",
+          "title": "Certificado de 40 Horas Académicas",
+          "body": "Otorgado al completar asistencia reglamentaria, prácticas de aislamiento de fallas y aprobación de las evaluaciones de los módulos ATA 31, 23, 34 y 22."
+        },
+        {
+          "tag": "BIBLIOGRAFÍA OFICIAL",
+          "title": "Manuales del Fabricante MD-80",
+          "body": "Aircraft Maintenance Manual (AMM), System Schematic Manual (SSM), Wiring Diagram Manual (WDM), Fault Isolation Manual (FIM), IPC, MEL y guía EWIS."
+        }
+      ],
+      "bullets": [
+        "AMM Capítulos 22, 23, 31 y 34 — Descripción, Operación, Remoción/Instalación y Pruebas",
+        "SSM & WDM Serie MD-80 — Lógica funcional de sistemas, conectores, pines y mazos de cableado",
+        "AC 43.13-1B / FAR 25.1701 (EWIS) — Prácticas mejoradas de inspección, reparación y limpieza"
+      ],
+      "callout": {
+        "type": "bite",
+        "title": "Mejora Continua en Mantenimiento",
+        "text": "Un técnico que documenta cada medición y consulta el AMM/WDM antes de cambiar componentes reduce remociones injustificadas (NFF) y eleva la confiabilidad de despacho."
+      },
+      "speakerNotes": "Explicar la dinámica del examen final y recordar la disponibilidad de los materiales de referencia."
+    },
+    {
+      "id": "cierre-04-clausura",
+      "layout": "bio",
+      "badge": "CLAUSURA DEL PROGRAMA · 40 HORAS",
+      "title": "Gracias por su Participación · Sesión de Preguntas",
+      "subtitle": "Leibis Omar Pinto Ortíz — Instructor Especialista en Aviónica MD-80",
+      "cards": [
+        {
+          "title": "Ponente e Instructor",
+          "body": "Leibis Omar Pinto Ortíz · TMA & Aviónica"
+        },
+        {
+          "title": "Habilitaciones INAC",
+          "body": "TEA I · Fuselaje de Ala Fija II · Aviónica II"
+        },
+        {
+          "title": "Contacto Académico",
+          "body": "leibispinto@gmail.com"
+        },
+        {
+          "title": "Carga Certificada",
+          "body": "40 Horas · Intro + ATA 31, 23, 34, 22 + Cierre"
+        }
+      ],
+      "bullets": [
+        "Espacio abierto para revisión de casos reales en línea, dudas sobre BITE y lectura de planos",
+        "La seguridad aérea comienza con la disciplina en el manual vigente y la calidad de cada conexión",
+        "Agradecimiento al equipo técnico participante por su compromiso durante las 40 horas del curso",
+        "Material disponible en formatos editables (PPTX, PDF 16:9, HTML offline y respaldo JSON)"
+      ],
+      "callout": {
+        "type": "info",
+        "title": "Compromiso con la Aeronavegabilidad",
+        "text": "Cada prueba BITE verificada, cada conector torqueado y cada diagrama trazado con rigor respaldan la seguridad de cada vuelo en la flota MD-80."
+      },
+      "image": {
+        "src": "/assets/speaker-leibis.jpeg",
+        "caption": "Leibis Omar Pinto Ortíz — Instructor del Curso Aviónica MD-80",
+        "fit": "cover"
+      },
+      "speakerNotes": "Agradecer la atención, abrir ronda final de preguntas y coordinar la entrega de evaluaciones y certificados."
+    }
+  ]
+}
