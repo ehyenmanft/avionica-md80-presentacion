@@ -401,11 +401,16 @@ function createComponentGeometry(comp, material, dm) {
   return group;
 }
 
-export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose }) {
+export default function Aircraft3DViewer({
+  modules = [],
+  initialComponentId = null,
+  onJumpToSlide,
+  onClose,
+}) {
   const mountRef = useRef(null);
   const sceneCtxRef = useRef(null);
 
-  const [selectedId, setSelectedId] = useState('ee-dfgc');
+  const [selectedId, setSelectedId] = useState(initialComponentId || 'ee-dfgc');
   const [hoveredId, setHoveredId] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [shadingMode, setShadingMode] = useState('xray'); // 'solid' | 'xray' | 'wireframe'
@@ -706,6 +711,10 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
     selectionRing.visible = false;
     scene.add(selectionRing);
 
+    const initialComp = initialComponentId
+      ? MD80_COMPONENTS.find((c) => c.id === initialComponentId) || null
+      : null;
+
     const ctx = {
       scene,
       camera,
@@ -719,8 +728,10 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
       cockpitGlassMat,
       componentMap,
       selectionRing,
-      animTargetPos: null,
-      animTargetLook: null,
+      selectedIdRef: initialComponentId || 'ee-dfgc',
+      hoveredIdRef: null,
+      animTargetPos: initialComp ? new THREE.Vector3(...initialComp.cameraPos) : null,
+      animTargetLook: initialComp ? new THREE.Vector3(...initialComp.cameraTarget) : null,
     };
     sceneCtxRef.current = ctx;
 
@@ -791,6 +802,7 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
     let rafId = 0;
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      const t = performance.now() * 0.001;
       if (ctx.animTargetPos && ctx.animTargetLook) {
         camera.position.lerp(ctx.animTargetPos, 0.1);
         controls.target.lerp(ctx.animTargetLook, 0.1);
@@ -802,8 +814,14 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
           ctx.animTargetLook = null;
         }
       }
+      const selEntry = ctx.selectedIdRef ? componentMap.get(ctx.selectedIdRef) : null;
+      if (selEntry && selEntry.group.visible) {
+        selEntry.material.emissiveIntensity = 0.85 + 0.45 * Math.sin(t * 5);
+      }
       if (selectionRing.visible) {
-        selectionRing.rotation.z += 0.02;
+        selectionRing.rotation.z += 0.025;
+        const ringScale = 1.0 + 0.14 * Math.sin(t * 5);
+        selectionRing.scale.set(ringScale, ringScale, 1);
       }
       controls.update();
       renderer.render(scene, camera);
@@ -862,6 +880,9 @@ export default function Aircraft3DViewer({ modules = [], onJumpToSlide, onClose 
       }
       m.needsUpdate = true;
     });
+
+    ctx.selectedIdRef = selectedId;
+    ctx.hoveredIdRef = hoveredId;
 
     ctx.detailMats.forEach((m) => {
       m.wireframe = shadingMode === 'wireframe';

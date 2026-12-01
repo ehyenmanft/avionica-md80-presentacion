@@ -483,3 +483,43 @@ export const MD80_COMPONENTS = [
     keywords: ['yaw damper', 'rudder', 'mach trim', 'estabilizador', 'empenaje', 't-tail'],
   },
 ];
+
+export function findComponentForSlide(slide, moduleId = '') {
+  if (!slide) return null;
+  const titleText = String(slide.title || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+  const subText = String(slide.subtitle || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+  const capText = String(slide.image?.caption || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+  const bodyText = [
+    ...(Array.isArray(slide.bullets) ? slide.bullets : []),
+    ...(Array.isArray(slide.cards) ? slide.cards : []),
+    ...(Array.isArray(slide.steps) ? slide.steps : []),
+    ...(Array.isArray(slide.buses) ? slide.buses : []),
+    ...(Array.isArray(slide.logicPoints) ? slide.logicPoints : []),
+    ...(Array.isArray(slide.signals) ? slide.signals : []),
+    ...(Array.isArray(slide.circuits) ? slide.circuits : []),
+  ]
+    .map((x) => (typeof x === 'string' ? x : JSON.stringify(x)))
+    .join(' ')
+    .replace(/<[^>]+>/g, ' ')
+    .toLowerCase();
+
+  let bestComp = null;
+  let bestScore = 0;
+
+  for (const comp of MD80_COMPONENTS) {
+    let score = comp.ataModule === moduleId ? 3 : 0;
+    for (const kw of comp.keywords || []) {
+      const k = kw.toLowerCase();
+      if (titleText.includes(k)) score += 10;
+      if (subText.includes(k)) score += 5;
+      if (capText.includes(k)) score += 5;
+      if (bodyText.includes(k)) score += 2;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestComp = comp;
+    }
+  }
+
+  return bestScore >= 5 ? bestComp : null;
+}

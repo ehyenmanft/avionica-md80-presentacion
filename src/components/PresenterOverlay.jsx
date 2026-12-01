@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import SlideCanvas from './SlideCanvas.jsx';
 import Aircraft3DViewer from './Aircraft3DViewer.jsx';
+import { findComponentForSlide } from '../data/md80ModelData.js';
 import { getSlideNotes } from '../utils/courseLoader.js';
 import { stripRichHtml } from '../utils/richText.js';
 
@@ -29,6 +30,7 @@ export default function PresenterOverlay({
 
   const currentItem = flatSlides[index] || null;
   const total = flatSlides.length;
+  const matchedComp = findComponentForSlide(currentItem?.slide, currentItem?.moduleId);
 
   useEffect(() => {
     const el = overlayRef.current;
@@ -173,9 +175,16 @@ export default function PresenterOverlay({
             type="button"
             className="btn btn-3d btn-sm"
             onClick={() => setShow3D(true)}
-            title="Abrir modelo 3D interactivo del MD-80"
+            title={
+              matchedComp
+                ? `Ver "${matchedComp.name}" resaltado en el modelo 3D`
+                : 'Abrir modelo 3D interactivo del MD-80'
+            }
           >
-            <Box size={15} /> Modelo 3D
+            <Box size={15} />{' '}
+            {matchedComp
+              ? `Ver en Modelo 3D · ${matchedComp.shortName}`
+              : 'Ver en Modelo 3D'}
           </button>
 
           <button
@@ -210,6 +219,7 @@ export default function PresenterOverlay({
       {show3D && (
         <Aircraft3DViewer
           modules={modules}
+          initialComponentId={matchedComp?.id || null}
           onJumpToSlide={(modId, slideId) => {
             const targetIdx = flatSlides.findIndex(
               (item) => item.moduleId === modId && item.slide.id === slideId
