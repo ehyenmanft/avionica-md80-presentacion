@@ -40,11 +40,27 @@ function findInitialSelection(modules) {
   return { moduleId: modules[0]?.moduleId || 'intro', slideId: null };
 }
 
+const STORAGE_KEY = 'md80_course_modules_v1';
+
+function loadInitialModules() {
+  const baseModules = buildOrderedModules(INITIAL_GLOB);
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return baseModules;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length === baseModules.length) {
+      const valid = parsed.every((m) => m && m.moduleId && Array.isArray(m.slides) && m.slides.length > 0);
+      if (valid) return parsed;
+    }
+  } catch {
+    // ignore corrupt localStorage
+  }
+  return baseModules;
+}
+
 export default function App() {
-  const [modules, setModules] = useState(() => buildOrderedModules(INITIAL_GLOB));
-  const [selection, setSelection] = useState(() =>
-    findInitialSelection(buildOrderedModules(INITIAL_GLOB))
-  );
+  const [modules, setModules] = useState(loadInitialModules);
+  const [selection, setSelection] = useState(() => findInitialSelection(loadInitialModules()));
   const [dirtyModules, setDirtyModules] = useState(() => new Set());
   const [saveState, setSaveState] = useState('idle'); // idle | saving | saved | error
   const [saveMessage, setSaveMessage] = useState('');
@@ -172,27 +188,40 @@ export default function App() {
       setSaveMessage('');
 
       try {
-        for (const modId of idsToSave) {
-          const modObj = modules.find((m) => m.moduleId === modId);
-          if (!modObj) continue;
-          const res = await fetch('/api/save-module', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              moduleId: modId,
-              data: {
-                moduleId: modObj.moduleId,
-                moduleCode: modObj.moduleCode,
-                moduleTitle: modObj.moduleTitle,
-                hours: modObj.hours,
-                slides: modObj.slides,
-              },
-            }),
-          });
-          const result = await res.json();
-          if (!res.ok || !result.ok) {
-            throw new Error(result.error || `Error guardando ${modId}`);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(modules));
+        } catch {
+          // ignore storage quota errors
+        }
+
+        let savedToServer = false;
+        try {
+          for (const modId of idsToSave) {
+            const modObj = modules.find((m) => m.moduleId === modId);
+            if (!modObj) continue;
+            const res = await fetch('/api/save-module', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                moduleId: modId,
+                data: {
+                  moduleId: modObj.moduleId,
+                  moduleCode: modObj.moduleCode,
+                  moduleTitle: modObj.moduleTitle,
+                  hours: modObj.hours,
+                  slides: modObj.slides,
+                },
+              }),
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const result = await res.json();
+            if (!result.ok) {
+              throw new Error(result.error || `Error guardando ${modId}`);
+            }
           }
+          savedToServer = true;
+        } catch {
+          // Static hosting (GitHub Pages): persisted cleanly in browser localStorage
         }
 
         setDirtyModules((prev) => {
@@ -201,10 +230,14 @@ export default function App() {
           return next;
         });
         setSaveState('saved');
-        setSaveMessage(`Guardado (${idsToSave.join(', ')})`);
+        setSaveMessage(
+          savedToServer
+            ? `Guardado en disco (${idsToSave.join(', ')})`
+            : 'Guardado en navegador (modo online)'
+        );
       } catch (err) {
         setSaveState('error');
-        setSaveMessage(err.message || 'Error al guardar en disco');
+        setSaveMessage(err.message || 'Error al guardar');
       }
     },
     [dirtyModules, modules, currentModule]

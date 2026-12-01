@@ -18,6 +18,7 @@ import {
   getSlideBadge,
   getSlideCallout,
   getStepFields,
+  resolveAssetUrl,
 } from '../utils/courseLoader.js';
 import {
   hasRichHtml,
@@ -239,7 +240,7 @@ function FreeElementsLayer({
 
             {el.type === 'image' ? (
               <img
-                src={el.src}
+                src={resolveAssetUrl(el.src)}
                 alt={el.text || 'Objeto imagen'}
                 draggable={false}
                 style={{
@@ -725,7 +726,7 @@ function SlideImageBox({
     >
       <div className="slide-image-inner">
         <img
-          src={image.src}
+          src={resolveAssetUrl(image.src)}
           alt={image.alt || image.caption || 'Diagrama técnico MD-80'}
           style={{ objectFit: fit }}
         />
@@ -1456,7 +1457,7 @@ export default function SlideCanvas({
                     }}
                   >
                     <img
-                      src={slide.image.src}
+                      src={resolveAssetUrl(slide.image.src)}
                       alt={slide.image.caption || slide.title}
                       style={{
                         width: '100%',
@@ -1520,7 +1521,7 @@ export default function SlideCanvas({
                 <div className="bio-portrait-ring" style={{ width: 250, height: 250 }}>
                   {slide.image?.src ? (
                     <img
-                      src={slide.image.src}
+                      src={resolveAssetUrl(slide.image.src)}
                       alt={slide.image.caption || slide.title}
                       style={{
                         objectFit: slide.image.fit === 'contain' ? 'contain' : 'cover',

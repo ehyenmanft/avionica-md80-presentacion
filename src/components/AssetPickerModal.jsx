@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FolderOpen, RefreshCw, Search, X } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/courseLoader.js';
 
 function getAssetFolder(assetPath) {
   const clean = assetPath.replace(/^\/assets\//, '');
@@ -25,9 +26,19 @@ export default function AssetPickerModal({
     setError('');
     try {
       const res = await fetch('/api/assets');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      setAssets(Array.isArray(json.assets) ? json.assets : []);
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json.assets)) {
+          setAssets(json.assets);
+          return;
+        }
+      }
+      const base = import.meta.env?.BASE_URL || '/';
+      const manifestUrl = `${base.endsWith('/') ? base : `${base}/`}assets-manifest.json`;
+      const mRes = await fetch(manifestUrl);
+      if (!mRes.ok) throw new Error(`HTTP ${mRes.status}`);
+      const mJson = await mRes.json();
+      setAssets(Array.isArray(mJson.assets) ? mJson.assets : []);
     } catch (err) {
       setError(`No se pudieron cargar los recursos: ${err.message}`);
     } finally {
@@ -166,7 +177,7 @@ export default function AssetPickerModal({
                   }}
                 >
                   <div className="asset-card-img-wrap">
-                    <img src={assetPath} alt={shortName} loading="lazy" decoding="async" />
+                    <img src={resolveAssetUrl(assetPath)} alt={shortName} loading="lazy" decoding="async" />
                   </div>
                   <div className="asset-card-name" title={shortName}>
                     {shortName}

@@ -13,7 +13,35 @@ import {
   X,
 } from 'lucide-react';
 import { toJpeg, toPng } from 'html-to-image';
-import { getSlideNotes } from '../utils/courseLoader.js';
+import { getBulletText, getCardFields, getSlideNotes, getStepFields } from '../utils/courseLoader.js';
+import { stripRichHtml } from '../utils/richText.js';
+
+function buildClientMarkdown(modules) {
+  const lines = ['# Curso Técnico de Aviónica MD-80 (40 Horas)', ''];
+  let n = 0;
+  for (const mod of modules || []) {
+    lines.push('---', '', `## ${mod.moduleCode} — ${mod.moduleTitle} (${mod.hours} h)`, '');
+    for (const s of mod.slides || []) {
+      n++;
+      lines.push(`### Lámina ${n}: ${stripRichHtml(s.title || '')}`);
+      if (s.subtitle) lines.push(`*${stripRichHtml(s.subtitle)}*`);
+      lines.push('');
+      for (const b of s.bullets || []) lines.push(`- ${stripRichHtml(getBulletText(b))}`);
+      for (const [ci, c] of (s.cards || []).entries()) {
+        const cf = getCardFields(c, ci);
+        lines.push(`- **${stripRichHtml(cf.title)}**: ${stripRichHtml(cf.body || cf.items.join('; '))}`);
+      }
+      for (const [si, st] of (s.steps || []).entries()) {
+        const sf = getStepFields(st, si);
+        lines.push(`${sf.step}. **${stripRichHtml(sf.title)}**: ${stripRichHtml(sf.detail)}`);
+      }
+      const notes = getSlideNotes(s);
+      if (notes) lines.push('', `**Notas del ponente:** ${notes}`);
+      lines.push('');
+    }
+  }
+  return lines.join('\n');
+}
 
 function triggerBlobDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
@@ -79,13 +107,25 @@ export default function ExportModal({
         body: JSON.stringify(payload),
       });
       if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || `Error HTTP ${res.status}`);
+        throw new Error(`HTTP ${res.status}`);
       }
       const blob = await res.blob();
       triggerBlobDownload(blob, filename);
       setStatusMsg(`${label} descargado correctamente (${totalSlides} láminas completas).`);
     } catch (err) {
+      if (endpoint === '/api/export/markdown') {
+        const md = buildClientMarkdown(modules);
+        triggerBlobDownload(new Blob([md], { type: 'text/markdown;charset=utf-8' }), filename);
+        setStatusMsg(`Guion Markdown descargado directamente desde el navegador (${totalSlides} láminas).`);
+        return;
+      }
+      if (endpoint === '/api/export/pptx') {
+        setStatusMsg('');
+        setErrorMsg(
+          'En modo web estático (GitHub Pages), usa "PowerPoint Copia Fiel 1:1 (.pptx HD)" arriba que se genera 100% en el navegador.'
+        );
+        return;
+      }
       setErrorMsg(`No se pudo exportar ${label}: ${err.message}`);
       setStatusMsg('');
     } finally {
@@ -142,17 +182,29 @@ export default function ExportModal({
       }
 
       setStatusMsg('Empaquetando PowerPoint Copia Fiel 1:1 (.pptx)...');
-      const res = await fetch('/api/export/pptx-exact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slides: captured }),
-      });
-      if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || `Error HTTP ${res.status}`);
+      try {
+        const res = await fetch('/api/export/pptx-exact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slides: captured }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        triggerBlobDownload(blob, 'Avionica-MD80-40h-CopiaFiel.pptx');
+      } catch {
+        // Static hosting fallback: build .pptx natively in the browser
+        const { default: PptxGenJS } = await import('pptxgenjs');
+        const pres = new PptxGenJS();
+        pres.layout = 'LAYOUT_WIDE';
+        pres.author = 'Leibis Omar Pinto Ortíz · Aeropostal';
+        pres.title = 'Aviónica MD-80 · Curso Técnico (40 Horas) · Copia Fiel 1:1';
+        for (const item of captured) {
+          const s = pres.addSlide();
+          s.addImage({ data: item.dataUrl, x: 0, y: 0, w: 13.333, h: 7.5 });
+          if (item.notes) s.addNotes(item.notes);
+        }
+        await pres.writeFile({ fileName: 'Avionica-MD80-40h-CopiaFiel.pptx' });
       }
-      const blob = await res.blob();
-      triggerBlobDownload(blob, 'Avionica-MD80-40h-CopiaFiel.pptx');
       setStatusMsg(`PowerPoint Copia Fiel 1:1 descargado (${captured.length} láminas idénticas).`);
     } catch (err) {
       setErrorMsg(`Error generando PPTX Copia Fiel: ${err.message}`);

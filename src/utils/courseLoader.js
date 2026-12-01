@@ -180,6 +180,20 @@ export function getCardFields(card, index = 0) {
   };
 }
 
+export function resolveAssetUrl(src) {
+  if (!src || typeof src !== 'string') return '';
+  if (/^(https?:|data:|blob:)/i.test(src)) return src;
+  const base =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : '/';
+  const normBase = base.endsWith('/') ? base : `${base}/`;
+  if (src.startsWith('/assets/')) {
+    return `${normBase}${src.slice(1)}`;
+  }
+  return src;
+}
+
 export function getStepFields(stepItem, index = 0) {
   if (!stepItem || typeof stepItem !== 'object') {
     return { step: String(index + 1).padStart(2, '0'), title: String(stepItem || ''), detail: '' };

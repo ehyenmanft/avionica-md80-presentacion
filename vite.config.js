@@ -410,6 +410,7 @@ function aeropostalCourseApi() {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE_URL || './',
   plugins: [react(), aeropostalCourseApi()],
   server: {
     port: 5173,
