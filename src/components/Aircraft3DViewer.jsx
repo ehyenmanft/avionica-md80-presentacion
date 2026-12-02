@@ -19,7 +19,12 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { MD80_COMPONENTS, MD80_ZONES } from '../data/md80ModelData.js';
+import {
+  findComponentForSlide,
+  matchesKeyword,
+  MD80_COMPONENTS,
+  MD80_ZONES,
+} from '../data/md80ModelData.js';
 import { stripRichHtml } from '../utils/richText.js';
 
 const CAMERA_PRESETS = {
@@ -448,19 +453,22 @@ export default function Aircraft3DViewer({
 
     for (const mod of modules || []) {
       (mod.slides || []).forEach((s, idx) => {
-        const hay = `${s.title || ''} ${s.subtitle || ''} ${JSON.stringify(s.bullets || [])} ${JSON.stringify(
-          s.cards || []
-        )} ${JSON.stringify(s.steps || [])}`.toLowerCase();
-        const kwHits = kws.reduce((acc, kw) => acc + (hay.includes(kw) ? 1 : 0), 0);
+        const directMatch = findComponentForSlide(s, mod.moduleId)?.id === selectedComp.id;
+        const hay = `${s.title || ''} ${s.subtitle || ''} ${s.image?.caption || ''} ${JSON.stringify(
+          s.bullets || []
+        )} ${JSON.stringify(s.cards || [])} ${JSON.stringify(s.steps || [])}`
+          .replace(/<[^>]+>/g, ' ')
+          .toLowerCase();
+        const kwHits = kws.reduce((acc, kw) => acc + (matchesKeyword(hay, kw) ? 1 : 0), 0);
         const modBonus = mod.moduleId === selectedComp.ataModule ? 2 : 0;
-        if (kwHits > 0) {
+        if (directMatch || kwHits > 0) {
           pool.push({
             moduleId: mod.moduleId,
             moduleCode: mod.moduleCode,
             slideId: s.id,
             title: stripRichHtml(s.title || ''),
             slideNum: idx + 1,
-            score: kwHits * 5 + modBonus,
+            score: (directMatch ? 100 : 0) + kwHits * 5 + modBonus,
           });
         }
       });

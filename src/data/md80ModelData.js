@@ -63,7 +63,7 @@ export const MD80_COMPONENTS = [
       'Verificar inclinación cero (0° level) con inclinómetro de precisión tras remoción del pedestal.',
       'Inspeccionar pintura antiestática del radomo según AMM 53-00 y continuidad a tierra.',
     ],
-    keywords: ['wxr', 'radar meteorológico', 'radomo', 'nd'],
+    keywords: ['wxr', 'radar meteorológico', 'radomo', 'navigation display', 'mpel'],
   },
   {
     id: 'pitot-static',
@@ -117,7 +117,7 @@ export const MD80_COMPONENTS = [
       'Verificar brillo, alineación de crucetas FD y banderas de validez ATT/HDG/CADC.',
       'En relojes mecánicos/digitales, inspeccionar O-ring MS28775-12 al reinstalar en tablero.',
     ],
-    keywords: ['efis', 'eadi', 'ehsi', 'reloj', 'instrumentos', 'cabina'],
+    keywords: ['efis', 'eadi', 'ehsi', 'reloj', 'instrumentos', 'cabina', 'altímetro', 'altimeter', 'mach/airspeed', 'pfd', 'vsi/tcas'],
   },
   {
     id: 'cockpit-fgcp',
@@ -144,7 +144,7 @@ export const MD80_COMPONENTS = [
       'Realizar BITE del AFMC desde la página MAINT del MCDU tras carga de base de datos Nav.',
       'Probar transferencia TFR y supresor SQ DISABLE en paneles VHF y HF.',
     ],
-    keywords: ['fgcp', 'mcdu', 'fms', 'acp', 'pedestal', 'autoland'],
+    keywords: ['fgcp', 'dfgcp', 'mcdu', 'fms', 'acp', 'pedestal', 'autoland', 'fma', 'jack box', 'interphone'],
   },
   {
     id: 'cockpit-overhead',
@@ -274,7 +274,7 @@ export const MD80_COMPONENTS = [
       'Inspeccionar pines guía coaxiales (TNC/BNC/HN) y amortiguadores de vibración al deslizar LRUs.',
       'Probar VHF/ATC/VOR/ILS/TCAS con equipos de rampa IFR-4000 / IFR-6000 según AMM.',
     ],
-    keywords: ['radio rack', 'vhf', 'selcal', 'pa', 'tcas', 'gpws', 'egpws', 'ifr-4000'],
+    keywords: ['radio rack', 'vhf', 'selcal', 'pa', 'passenger address', 'tcas', 'gpws', 'egpws', 'wags', 'windshear', 'ifr-4000'],
   },
   {
     id: 'antennas-vhf-atc',
@@ -300,7 +300,7 @@ export const MD80_COMPONENTS = [
       'Jamás pintar sobre antenas LRRA ni sobre sellos dieléctricos de fibra; respetar espesor de sellador.',
       'Medir continuidad de enlace a masa (< 2.5 mΩ) tras reinstalación de cada antena y sellar perímetro.',
     ],
-    keywords: ['antena', 'vhf', 'tcas', 'atc', 'dme', 'adf', 'lrra'],
+    keywords: ['antena', 'vhf', 'vor', 'ils', 'marker beacon', 'tcas', 'atc', 'dme', 'adf', 'lrra'],
   },
   {
     id: 'wheelwell-accel',
@@ -484,8 +484,138 @@ export const MD80_COMPONENTS = [
   },
 ];
 
+export function matchesKeyword(text, kw) {
+  if (!text || !kw) return false;
+  const escaped = kw.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^a-záéíóúüñ0-9])${escaped}(?:$|[^a-záéíóúüñ0-9])`, 'i').test(text);
+}
+
+export const SLIDE_COMPONENT_MAP = {
+  // INTRO (general / non-hardware -> full MD-80 overview)
+  'intro-01-cover': null,
+  'intro-02-bio': null,
+  'intro-03-objetivos-estructura': null,
+  'intro-04-buenas-practicas': null,
+  'intro-04-buenas-practicas-cont': null,
+  'intro-05-documentacion-md80': null,
+  'intro-06-logica-digital': null,
+
+  // ATA 31
+  'ata31-01-section-cover': 'cockpit-efis',
+  'ata31-02-arquitectura-cabina': 'cockpit-efis',
+  'ata31-02-arquitectura-cabina-cont': 'cockpit-efis',
+  'ata31-03-dfdr-arquitectura': 'tail-dfdr-cvr',
+  'ata31-04-dfdr-componentes': 'cockpit-overhead',
+  'ata31-04-dfdr-componentes-cont': 'tail-dfdr-cvr',
+  'ata31-05-sensores-dfdr': 'wheelwell-accel',
+  'ata31-05-sensores-dfdr-cont': 'wheelwell-accel',
+  'ata31-06-caws-arquitectura': 'ee-cawu-fdau',
+  'ata31-07-caws-canales': 'ee-cawu-fdau',
+  'ata31-08-efis-relojes-paneles': 'cockpit-efis',
+  'ata31-08-efis-relojes-paneles-cont': 'cockpit-efis',
+  'ata31-09-bite-dfdr': 'ee-cawu-fdau',
+  'ata31-10-bite-caws': 'ee-cawu-fdau',
+  'ata31-10-bite-caws-cont': 'ee-cawu-fdau',
+  'ata31-11-caza-fallas': 'tail-dfdr-cvr',
+  'ata31-12-ssm-wdm': 'ee-cawu-fdau',
+  'ata31-12-ssm-wdm-cont': 'ee-cawu-fdau',
+
+  // ATA 23
+  'ata23-01-cover': 'cockpit-fgcp',
+  'ata23-02-arquitectura': 'antennas-vhf-atc',
+  'ata23-02-arquitectura-cont': 'ee-comms-rack',
+  'ata23-03-vhf-comms': 'ee-comms-rack',
+  'ata23-03-vhf-comms-cont': 'antennas-vhf-atc',
+  'ata23-04-hf-comms': 'tail-hf-coupler',
+  'ata23-04-hf-comms-cont': 'tail-hf-coupler',
+  'ata23-05-audio-interphone': 'cockpit-fgcp',
+  'ata23-05-audio-interphone-cont': 'cockpit-fgcp',
+  'ata23-06-selcal': 'ee-comms-rack',
+  'ata23-06-selcal-cont': 'ee-comms-rack',
+  'ata23-07-passenger-address': 'ee-comms-rack',
+  'ata23-07-passenger-address-cont': 'ee-comms-rack',
+  'ata23-08-cvr': 'tail-dfdr-cvr',
+  'ata23-08-cvr-cont': 'cockpit-overhead',
+  'ata23-09-static-dischargers': 'wings-static-dischargers',
+  'ata23-10-bite-pruebas': 'ee-comms-rack',
+  'ata23-10-bite-pruebas-cont': 'tail-dfdr-cvr',
+  'ata23-11-troubleshooting': 'ee-comms-rack',
+  'ata23-12-ssm-wdm': 'tail-dfdr-cvr',
+  'ata23-12-ssm-wdm-cont': 'ee-comms-rack',
+
+  // ATA 34
+  'ata34-01-cover': 'ee-cadc-irs',
+  'ata34-02-pitot-static': 'pitot-static',
+  'ata34-02-pitot-static-cont': 'pitot-static',
+  'ata34-03-cadc-switching': 'ee-cadc-irs',
+  'ata34-03-cadc-switching-cont': 'ee-cadc-irs',
+  'ata34-04-air-data-indicators': 'cockpit-efis',
+  'ata34-04-air-data-indicators-cont': 'cockpit-efis',
+  'ata34-05-attitude-heading-efis': 'ee-cadc-irs',
+  'ata34-05-attitude-heading-efis-cont': 'cockpit-efis',
+  'ata34-06-vor-ils-marker': 'antennas-vhf-atc',
+  'ata34-06-vor-ils-marker-cont': 'cockpit-efis',
+  'ata34-07-adf-dme': 'antennas-vhf-atc',
+  'ata34-07-adf-dme-cont': 'antennas-vhf-atc',
+  'ata34-08-atc-tcas': 'antennas-vhf-atc',
+  'ata34-08-atc-tcas-cont': 'cockpit-efis',
+  'ata34-09-lrra-wxr': 'antennas-vhf-atc',
+  'ata34-09-lrra-wxr-cont': 'radome-wxr',
+  'ata34-10-gpws-egpws': 'ee-comms-rack',
+  'ata34-10-gpws-egpws-cont': 'ee-comms-rack',
+  'ata34-11-wags-windshear': 'ee-comms-rack',
+  'ata34-11-wags-windshear-cont': 'ee-comms-rack',
+  'ata34-12-fms-mcdu': 'ee-cadc-irs',
+  'ata34-12-fms-mcdu-cont': 'cockpit-fgcp',
+  'ata34-13-bite-navegacion': 'ee-cadc-irs',
+  'ata34-13-bite-navegacion-cont': 'ee-cadc-irs',
+  'ata34-14-troubleshooting': 'pitot-static',
+  'ata34-14-troubleshooting-cont': 'ee-cadc-irs',
+  'ata34-15-wiring-ssm-wdm': 'ee-cadc-irs',
+  'ata34-15-wiring-ssm-wdm-cont': 'pitot-static',
+
+  // ATA 22
+  'ata22-01-section-cover': 'ee-dfgc',
+  'ata22-02-arquitectura-dfgs': 'ee-dfgc',
+  'ata22-03-dfgcp': 'cockpit-fgcp',
+  'ata22-04-fma': 'cockpit-fgcp',
+  'ata22-05-roll-axis': 'wings-servos-sensors',
+  'ata22-06-pitch-axis': 'tail-yaw-stab-servos',
+  'ata22-07-yaw-mach-trim': 'tail-yaw-stab-servos',
+  'ata22-07-yaw-mach-trim-cont': 'tail-yaw-stab-servos',
+  'ata22-08-fd-autothrottle': 'engines-jt8d',
+  'ata22-09-advertencias-ap-at': 'ee-cawu-fdau',
+  'ata22-10-sensores-actuadores': 'wings-servos-sensors',
+  'ata22-10-sensores-actuadores-cont': 'wings-servos-sensors',
+  'ata22-11-bite-powerup-stp': 'ee-dfgc',
+  'ata22-11-bite-powerup-stp-cont': 'ee-dfgc',
+  'ata22-12-bite-rts-maintenance': 'ee-dfgc',
+  'ata22-12-bite-rts-maintenance-cont': 'ee-dfgc',
+  'ata22-13-caza-fallas': 'ee-dfgc',
+  'ata22-13-caza-fallas-cont': 'ee-dfgc',
+  'ata22-14-ssm-wdm': 'ee-dfgc',
+  'ata22-14-ssm-wdm-cont': 'ee-dfgc',
+
+  // CIERRE (general / non-hardware -> full MD-80 overview)
+  'cierre-01-resumen': null,
+  'cierre-02-competencias': null,
+  'cierre-03-evaluacion': null,
+  'cierre-04-clausura': null,
+};
+
 export function findComponentForSlide(slide, moduleId = '') {
   if (!slide) return null;
+
+  if (slide.modelComponentId !== undefined) {
+    if (!slide.modelComponentId) return null;
+    return MD80_COMPONENTS.find((c) => c.id === slide.modelComponentId) || null;
+  }
+
+  if (slide.id && Object.prototype.hasOwnProperty.call(SLIDE_COMPONENT_MAP, slide.id)) {
+    const mappedId = SLIDE_COMPONENT_MAP[slide.id];
+    return mappedId ? MD80_COMPONENTS.find((c) => c.id === mappedId) || null : null;
+  }
+
   const titleText = String(slide.title || '').replace(/<[^>]+>/g, ' ').toLowerCase();
   const subText = String(slide.subtitle || '').replace(/<[^>]+>/g, ' ').toLowerCase();
   const capText = String(slide.image?.caption || '').replace(/<[^>]+>/g, ' ').toLowerCase();
@@ -509,11 +639,10 @@ export function findComponentForSlide(slide, moduleId = '') {
   for (const comp of MD80_COMPONENTS) {
     let score = comp.ataModule === moduleId ? 3 : 0;
     for (const kw of comp.keywords || []) {
-      const k = kw.toLowerCase();
-      if (titleText.includes(k)) score += 10;
-      if (subText.includes(k)) score += 5;
-      if (capText.includes(k)) score += 5;
-      if (bodyText.includes(k)) score += 2;
+      if (matchesKeyword(titleText, kw)) score += 10;
+      if (matchesKeyword(subText, kw)) score += 5;
+      if (matchesKeyword(capText, kw)) score += 5;
+      if (matchesKeyword(bodyText, kw)) score += 2;
     }
     if (score > bestScore) {
       bestScore = score;
