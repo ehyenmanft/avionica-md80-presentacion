@@ -379,8 +379,8 @@ function createComponentGeometry(comp, material, dm) {
           addPart(new THREE.CylinderGeometry(0.025, 0.04, 0.78, 8), [x - 0.1, 0, z], [0, 0, Math.PI / 2], material, side);
         }
         // Horizontal stabilizer tip wicks (stay anchored to T-tail elevation when wings explode laterally)
-        addPart(new THREE.BoxGeometry(0.16, 0.06, 0.1), [-10.55, 6.92, side * 4.8], [0, 0, 0], dm.darkMetalMat);
-        addPart(new THREE.CylinderGeometry(0.022, 0.036, 0.7, 8), [-10.95, 6.92, side * 4.8], [0, 0, Math.PI / 2], material);
+        addPart(new THREE.BoxGeometry(0.16, 0.06, 0.1), [-10.55, 7.17, side * 4.8], [0, 0, 0], dm.darkMetalMat);
+        addPart(new THREE.CylinderGeometry(0.022, 0.036, 0.7, 8), [-10.95, 7.17, side * 4.8], [0, 0, Math.PI / 2], material);
       });
       break;
     }
@@ -798,21 +798,37 @@ export default function Aircraft3DViewer({
     });
     registerAirframePart('lowerBellyGroup', lowerBellyGroup, [0, -3.2, 0]);
 
+    const makeCylinderBetween = (pA, pB, rTop, rBot, segs, mat) => {
+      const vA = new THREE.Vector3(...pA);
+      const vB = new THREE.Vector3(...pB);
+      const dir = new THREE.Vector3().subVectors(vB, vA);
+      const len = dir.length();
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, len, segs), mat);
+      mesh.position.copy(vA).add(vB).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      return mesh;
+    };
+
     // 5 & 6. Left & Right Swept Wings with Slats, Flap Track Canoes & Wingtip Nav Lights
     const buildWingGroup = (side) => {
       const wg = new THREE.Group();
       wg.add(buildSweptWingMesh(side, wingPaintMat));
-      // Metallic leading edge slat strip
-      const slatLen = 15.2;
-      const slat = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, slatLen, 12), leadingEdgeMat);
-      slat.position.set(-0.8, -0.66, side * 7.45);
-      slat.rotation.set(side * (Math.PI / 2 - 0.04), 0, -0.54);
-      wg.add(slat);
+      // Metallic leading edge slat strip aligned precisely from wing root to tip
+      wg.add(
+        makeCylinderBetween(
+          [3.2, -0.65, side * 0.9],
+          [-4.8, -0.97, side * 14.0],
+          0.075,
+          0.1,
+          12,
+          leadingEdgeMat
+        )
+      );
       // 3 aerodynamic flap track fairing canoes under each wing
       [3.6, 6.2, 9.0].forEach((spanZ, k) => {
         const canoe = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.65, 12), wingPaintMat);
         canoe.rotation.z = -Math.PI / 2;
-        canoe.position.set(-3.1 - k * 1.15, -1.02, side * spanZ);
+        canoe.position.set(-3.1 - k * 1.15, -1.04, side * spanZ);
         wg.add(canoe);
       });
       // Wingtip navigation light (Port Red / Starboard Green)
@@ -820,7 +836,7 @@ export default function Aircraft3DViewer({
         new THREE.SphereGeometry(0.12, 12, 10),
         side === -1 ? navRedMat : navGreenMat
       );
-      navLight.position.set(-5.0, -0.64, side * 14.05);
+      navLight.position.set(-4.9, -0.96, side * 14.05);
       wg.add(navLight);
       return wg;
     };
@@ -859,10 +875,9 @@ export default function Aircraft3DViewer({
       finGold.rotation.z = 0.72;
       tailFinGroup.add(finGold);
     });
-    const finLeading = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 6.2, 12), leadingEdgeMat);
-    finLeading.position.set(-11.3, 3.78, 0);
-    finLeading.rotation.z = 0.67;
-    tailFinGroup.add(finLeading);
+    tailFinGroup.add(
+      makeCylinderBetween([-9.4, 1.35, 0], [-13.2, 6.2, 0], 0.09, 0.12, 12, leadingEdgeMat)
+    );
     registerAirframePart('tailFinGroup', tailFinGroup, [-2.2, 3.0, 0]);
 
     // 9. T-Tail Horizontal Stabilizers + Tail Bullet Fairing
@@ -874,10 +889,16 @@ export default function Aircraft3DViewer({
     tailBullet.position.set(-14.7, 6.22, 0);
     hStabGroup.add(tailBullet);
     [-1, 1].forEach((side) => {
-      const hLeading = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 5.7, 10), leadingEdgeMat);
-      hLeading.position.set(-14.7, 6.18, side * 2.7);
-      hLeading.rotation.set(side * Math.PI / 2, 0, -0.46);
-      hStabGroup.add(hLeading);
+      hStabGroup.add(
+        makeCylinderBetween(
+          [-13.4, 6.18, side * 0.1],
+          [-16.0, 6.18, side * 5.3],
+          0.05,
+          0.065,
+          10,
+          leadingEdgeMat
+        )
+      );
     });
     registerAirframePart('hStabGroup', hStabGroup, [-3.2, 5.2, 0]);
 
@@ -1153,8 +1174,12 @@ export default function Aircraft3DViewer({
       m.wireframe = shadingMode === 'wireframe';
     });
 
+    const hideInternalInSolid = shadingMode === 'solid' && showAirframe && explodeFactor < 0.08;
+
     ctx.componentMap.forEach(({ comp, group, material }) => {
-      group.visible = !hiddenZones.has(comp.zoneId);
+      const isHiddenByZone = hiddenZones.has(comp.zoneId);
+      const isConcealedInsideSolid = hideInternalInSolid && !comp.isExternal;
+      group.visible = !isHiddenByZone && !isConcealedInsideSolid;
       const isSel = comp.id === selectedId;
       const isHov = comp.id === hoveredId;
       material.wireframe = shadingMode === 'wireframe';
@@ -1213,6 +1238,9 @@ export default function Aircraft3DViewer({
     const ctx = sceneCtxRef.current;
     if (!ctx || !comp) return;
     setSelectedId(comp.id);
+    if (!comp.isExternal && shadingMode === 'solid' && showAirframe && explodeFactor < 0.08) {
+      setShadingMode('xray');
+    }
     if (hiddenZones.has(comp.zoneId)) {
       setHiddenZones((prev) => {
         const next = new Set(prev);
