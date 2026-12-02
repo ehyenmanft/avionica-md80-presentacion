@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   CheckCircle2,
@@ -26,7 +26,7 @@ import PresenterOverlay from './components/PresenterOverlay.jsx';
 import ExportModal from './components/ExportModal.jsx';
 import EditorRibbon from './components/EditorRibbon.jsx';
 import RichTextToolbar from './components/RichTextToolbar.jsx';
-import Aircraft3DViewer from './components/Aircraft3DViewer.jsx';
+const Aircraft3DViewer = React.lazy(() => import('./components/Aircraft3DViewer.jsx'));
 import { stripRichHtml } from './utils/richText.js';
 
 const INITIAL_GLOB = import.meta.glob('./data/slides/*.json', { eager: true });
@@ -1040,16 +1040,27 @@ export default function App() {
         />
       )}
 
-      {/* BLENDER-STYLE 3D AIRCRAFT EXPLORER */}
+      {/* BLENDER-STYLE 3D AIRCRAFT EXPLORER (LAZY-LOADED TO SAVE RAM ON 4GB PCs) */}
       {viewer3DOpen && (
-        <Aircraft3DViewer
-          modules={modules}
-          onJumpToSlide={(modId, slideId) => {
-            handleSelectSlide(modId, slideId);
-            setViewer3DOpen(false);
-          }}
-          onClose={() => setViewer3DOpen(false)}
-        />
+        <Suspense
+          fallback={
+            <div
+              className="viewer3d-overlay"
+              style={{ display: 'grid', placeItems: 'center', color: '#93C5FD', fontWeight: 700 }}
+            >
+              Cargando visor 3D MD-80...
+            </div>
+          }
+        >
+          <Aircraft3DViewer
+            modules={modules}
+            onJumpToSlide={(modId, slideId) => {
+              handleSelectSlide(modId, slideId);
+              setViewer3DOpen(false);
+            }}
+            onClose={() => setViewer3DOpen(false)}
+          />
+        </Suspense>
       )}
 
       {/* PRINT DECK (16in x 9in PDF EXPORT) */}

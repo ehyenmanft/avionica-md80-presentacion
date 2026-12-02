@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import {
   Box,
   ChevronLeft,
@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import SlideCanvas from './SlideCanvas.jsx';
-import Aircraft3DViewer from './Aircraft3DViewer.jsx';
+const Aircraft3DViewer = React.lazy(() => import('./Aircraft3DViewer.jsx'));
 import { findComponentForSlide } from '../data/md80ModelData.js';
 import { getSlideNotes } from '../utils/courseLoader.js';
 import { stripRichHtml } from '../utils/richText.js';
@@ -217,18 +217,29 @@ export default function PresenterOverlay({
       </div>
 
       {show3D && (
-        <Aircraft3DViewer
-          modules={modules}
-          initialComponentId={matchedComp?.id || null}
-          onJumpToSlide={(modId, slideId) => {
-            const targetIdx = flatSlides.findIndex(
-              (item) => item.moduleId === modId && item.slide.id === slideId
-            );
-            if (targetIdx !== -1) setIndex(targetIdx);
-            setShow3D(false);
-          }}
-          onClose={() => setShow3D(false)}
-        />
+        <Suspense
+          fallback={
+            <div
+              className="viewer3d-overlay"
+              style={{ display: 'grid', placeItems: 'center', color: '#93C5FD', fontWeight: 700 }}
+            >
+              Cargando visor 3D MD-80...
+            </div>
+          }
+        >
+          <Aircraft3DViewer
+            modules={modules}
+            initialComponentId={matchedComp?.id || null}
+            onJumpToSlide={(modId, slideId) => {
+              const targetIdx = flatSlides.findIndex(
+                (item) => item.moduleId === modId && item.slide.id === slideId
+              );
+              if (targetIdx !== -1) setIndex(targetIdx);
+              setShow3D(false);
+            }}
+            onClose={() => setShow3D(false)}
+          />
+        </Suspense>
       )}
     </div>
   );
