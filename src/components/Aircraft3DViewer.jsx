@@ -718,6 +718,7 @@ export default function Aircraft3DViewer({
   initialComponentId = null,
   onJumpToSlide,
   onClose,
+  closeLabel = 'Volver al Editor (Esc)',
 }) {
   const mountRef = useRef(null);
   const sceneCtxRef = useRef(null);
@@ -1823,7 +1824,7 @@ export default function Aircraft3DViewer({
         </div>
 
         <button type="button" className="v3d-close-btn" onClick={onClose}>
-          <X size={15} /> Volver al Editor (Esc)
+          <X size={15} /> {closeLabel}
         </button>
       </div>
 

@@ -1146,6 +1146,120 @@ body,
   line-height: 1.5;
 }
 
+.presenter-index-drawer {
+  background: rgba(6, 12, 48, 0.98);
+  color: var(--aero-white);
+  border-top: 2px solid var(--aero-blue);
+  padding: 14px 22px 18px;
+  max-height: 56vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presenter-index-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #93c5fd;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(207, 222, 255, 0.16);
+}
+
+.presenter-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.presenter-index-mod {
+  background: rgba(15, 23, 66, 0.72);
+  border: 1px solid rgba(207, 222, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presenter-index-mod-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--aero-sky);
+  border-bottom: 1px solid rgba(207, 222, 255, 0.12);
+  padding-bottom: 6px;
+}
+
+.presenter-index-mod-head strong {
+  font-family: var(--font-mono);
+  color: #60a5fa;
+}
+
+.presenter-index-mod-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.presenter-index-slides {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.presenter-index-slide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: #e2e8f0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.presenter-index-slide:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.presenter-index-slide.active {
+  background: rgba(0, 114, 206, 0.36);
+  border-color: #60a5fa;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.presenter-index-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #93c5fd;
+  flex-shrink: 0;
+}
+
+.presenter-index-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* =========================================================
    1920 x 1080 FIXED SLIDE CANVAS & 9 LAYOUTS
    ========================================================= */

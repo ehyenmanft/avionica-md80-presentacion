@@ -412,6 +412,14 @@ function aeropostalCourseApi() {
 export default defineConfig({
   base: process.env.VITE_BASE_URL || './',
   plugins: [react(), aeropostalCourseApi()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(process.cwd(), 'index.html'),
+        editor: path.resolve(process.cwd(), 'editor.html'),
+      },
+    },
+  },
   server: {
     port: 5173,
     open: false,
