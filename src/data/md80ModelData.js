@@ -49,6 +49,7 @@ export const MD80_COMPONENTS = [
     color: '#F59E0B',
     shapeType: 'radar',
     pos: [15.05, 0.0, 0],
+    explodeOffset: [2.2, 0, 0],
     cameraPos: [20.5, 2.8, 5.2],
     cameraTarget: [14.5, 0.0, 0],
     summary:
@@ -76,6 +77,7 @@ export const MD80_COMPONENTS = [
     color: '#FBBF24',
     shapeType: 'pitot',
     pos: [13.1, -0.35, 0],
+    explodeOffset: [2.4, -0.35, 0],
     cameraPos: [17.8, 1.8, 6.2],
     cameraTarget: [13.1, -0.35, 0],
     summary:
@@ -103,6 +105,7 @@ export const MD80_COMPONENTS = [
     color: '#38BDF8',
     shapeType: 'cockpit-panel',
     pos: [11.75, 0.42, 0],
+    explodeOffset: [0.6, 0.75, 0],
     cameraPos: [14.8, 2.2, 4.2],
     cameraTarget: [11.4, 0.42, 0],
     summary:
@@ -130,6 +133,7 @@ export const MD80_COMPONENTS = [
     color: '#0EA5E9',
     shapeType: 'pedestal',
     pos: [11.2, 0.12, 0],
+    explodeOffset: [0.3, 0.15, 0],
     cameraPos: [14.5, 2.4, 4.4],
     cameraTarget: [11.2, 0.2, 0],
     summary:
@@ -157,6 +161,7 @@ export const MD80_COMPONENTS = [
     color: '#7DD3FC',
     shapeType: 'overhead',
     pos: [10.6, 1.08, 0],
+    explodeOffset: [0.4, 1.85, 0],
     cameraPos: [14.2, 2.6, 4.5],
     cameraTarget: [10.6, 1.0, 0],
     summary:
@@ -183,6 +188,7 @@ export const MD80_COMPONENTS = [
     color: '#22C55E',
     shapeType: 'lru-box',
     pos: [9.2, -0.78, 0.48],
+    explodeOffset: [0.6, -1.35, 1.05],
     cameraPos: [13.5, 0.8, 5.2],
     cameraTarget: [9.2, -0.75, 0.2],
     summary:
@@ -209,6 +215,7 @@ export const MD80_COMPONENTS = [
     color: '#10B981',
     shapeType: 'lru-box',
     pos: [8.1, -0.78, -0.48],
+    explodeOffset: [0.25, -1.35, -1.05],
     cameraPos: [12.5, 0.9, -5.2],
     cameraTarget: [8.1, -0.75, -0.2],
     summary:
@@ -235,6 +242,7 @@ export const MD80_COMPONENTS = [
     color: '#34D399',
     shapeType: 'lru-box',
     pos: [7.0, -0.78, 0.45],
+    explodeOffset: [-0.15, -1.35, 1.05],
     cameraPos: [11.5, 0.8, 5.2],
     cameraTarget: [7.0, -0.75, 0.2],
     summary:
@@ -261,6 +269,7 @@ export const MD80_COMPONENTS = [
     color: '#059669',
     shapeType: 'lru-rack',
     pos: [5.9, -0.78, -0.45],
+    explodeOffset: [-0.55, -1.35, -1.05],
     cameraPos: [10.4, 0.9, -5.2],
     cameraTarget: [5.9, -0.75, -0.2],
     summary:
@@ -287,6 +296,7 @@ export const MD80_COMPONENTS = [
     color: '#06B6D4',
     shapeType: 'lru-box',
     pos: [4.75, -0.78, 0.45],
+    explodeOffset: [-0.95, -1.35, 1.05],
     cameraPos: [9.5, 0.9, 5.2],
     cameraTarget: [4.75, -0.75, 0.2],
     summary:
@@ -313,6 +323,7 @@ export const MD80_COMPONENTS = [
     color: '#14B8A6',
     shapeType: 'lru-box',
     pos: [4.75, -0.78, -0.45],
+    explodeOffset: [-0.95, -1.35, -1.05],
     cameraPos: [9.5, 0.9, -5.2],
     cameraTarget: [4.75, -0.75, -0.2],
     summary:
@@ -339,6 +350,7 @@ export const MD80_COMPONENTS = [
     color: '#A78BFA',
     shapeType: 'antennas',
     pos: [3.2, 1.78, 0],
+    explodeOffset: [0, 2.3, 0],
     cameraPos: [7.8, 5.2, 8.5],
     cameraTarget: [2.5, 0.5, 0],
     summary:
@@ -365,6 +377,7 @@ export const MD80_COMPONENTS = [
     color: '#8B5CF6',
     shapeType: 'nav-antennas',
     pos: [-2.2, 0, 0],
+    explodeOffset: [-1.1, 1.2, 0],
     cameraPos: [-1.0, 5.2, 13.5],
     cameraTarget: [-5.0, 1.2, 0],
     summary:
@@ -391,6 +404,7 @@ export const MD80_COMPONENTS = [
     color: '#C084FC',
     shapeType: 'sensor',
     pos: [0.3, -1.35, 0],
+    explodeOffset: [0, -1.9, 0],
     cameraPos: [5.0, -2.5, 6.2],
     cameraTarget: [0.3, -1.2, 0],
     summary:
@@ -417,6 +431,8 @@ export const MD80_COMPONENTS = [
     color: '#EC4899',
     shapeType: 'wing-pair',
     pos: [-2.0, -0.72, 0],
+    explodeOffset: [-0.4, -0.6, 0],
+    lateralExplode: 3.4,
     cameraPos: [4.5, 4.5, 11.5],
     cameraTarget: [-2.0, -0.7, 0],
     summary:
@@ -443,6 +459,8 @@ export const MD80_COMPONENTS = [
     color: '#F43F5E',
     shapeType: 'flux-valves',
     pos: [-5.8, -0.72, 0],
+    explodeOffset: [-0.4, -0.6, 0],
+    lateralExplode: 4.8,
     cameraPos: [-1.5, 5.0, 16.5],
     cameraTarget: [-5.8, -0.72, 5.5],
     summary:
@@ -469,6 +487,8 @@ export const MD80_COMPONENTS = [
     color: '#F472B6',
     shapeType: 'wingtip-pair',
     pos: [-6.3, -0.75, 0],
+    explodeOffset: [-0.4, -0.6, 0],
+    lateralExplode: 4.8,
     cameraPos: [-1.0, 3.8, 15.0],
     cameraTarget: [-6.3, -0.75, 4.0],
     summary:
@@ -494,6 +514,8 @@ export const MD80_COMPONENTS = [
     color: '#FB923C',
     shapeType: 'engines-pair',
     pos: [-9.8, 0.55, 0],
+    explodeOffset: [-1.4, 0.3, 0],
+    lateralExplode: 3.2,
     cameraPos: [-3.5, 3.2, 8.8],
     cameraTarget: [-9.8, 0.5, 0],
     summary:
@@ -519,6 +541,7 @@ export const MD80_COMPONENTS = [
     color: '#F97316',
     shapeType: 'tail-box',
     pos: [-11.8, 0.35, 0],
+    explodeOffset: [-2.0, 0.3, 0],
     cameraPos: [-7.0, 2.8, 6.8],
     cameraTarget: [-11.8, 0.35, 0],
     summary:
@@ -545,6 +568,7 @@ export const MD80_COMPONENTS = [
     color: '#EA580C',
     shapeType: 'tail-antenna',
     pos: [-14.4, 0.12, 0],
+    explodeOffset: [-3.2, 0.15, 0],
     cameraPos: [-10.0, 2.5, 6.8],
     cameraTarget: [-14.2, 0.15, 0],
     summary:
@@ -571,6 +595,7 @@ export const MD80_COMPONENTS = [
     color: '#FB7185',
     shapeType: 'tail-servos',
     pos: [-13.6, 4.1, 0],
+    explodeOffset: [-2.4, 3.6, 0],
     cameraPos: [-7.5, 6.2, 8.8],
     cameraTarget: [-13.5, 3.8, 0],
     summary:
