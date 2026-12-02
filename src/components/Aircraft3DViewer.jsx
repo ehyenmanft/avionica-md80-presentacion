@@ -200,8 +200,13 @@ function createComponentGeometry(comp, material, dm) {
         // AoA Stall Vane
         addPart(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 14), [-0.45, -0.05, side * 1.12], [Math.PI / 2, 0, 0], dm.darkMetalMat);
         addPart(new THREE.BoxGeometry(0.24, 0.08, 0.16), [-0.48, -0.05, side * 1.22], [0, 0, 0.08]);
-        // Flush static port plate with 4 port dots
-        addPart(new THREE.BoxGeometry(0.42, 0.22, 0.04), [-0.95, 0.15, side * 1.18], [0, 0, 0], dm.chromeMat);
+        // Flush static port plate flush with nose skin (z = ±1.44) + 4 static port orifices
+        addPart(new THREE.BoxGeometry(0.42, 0.22, 0.04), [-0.95, 0.12, side * 1.44], [0, 0, 0], dm.chromeMat);
+        [-0.1, 0.1].forEach((dx) => {
+          [-0.045, 0.045].forEach((dy) => {
+            addPart(new THREE.CylinderGeometry(0.015, 0.015, 0.02, 8), [-0.95 + dx, 0.12 + dy, side * 1.465], [Math.PI / 2, 0, 0], dm.bezelMat);
+          });
+        });
       });
       // Swept RAT probe under right forward nose
       addPart(new THREE.CylinderGeometry(0.035, 0.05, 0.45, 12), [-0.2, -0.58, 0.42], [0, 0, Math.PI / 3.5]);
@@ -274,7 +279,7 @@ function createComponentGeometry(comp, material, dm) {
       break;
     }
     case 'antennas': {
-      // Swept VHF-1/2/3 blade antennas (ExtrudeGeometry) + TCAS teardrop dome + ADF canoe + ventral LRRA plates
+      // Swept VHF-1/2/3 blade antennas (ExtrudeGeometry) + dorsal/ventral TCAS domes + ATC/DME L-band stubs
       const bladeShape = new THREE.Shape();
       bladeShape.moveTo(-0.35, 0);
       bladeShape.lineTo(0.28, 0);
@@ -285,16 +290,46 @@ function createComponentGeometry(comp, material, dm) {
 
       addPart(bladeGeom, [1.85, -0.04, -0.025], [0, 0, 0], material); // Dorsal VHF-1
       addPart(bladeGeom, [-1.35, -0.02, -0.025], [0, 0, 0], material); // Dorsal VHF-3
-      // Directional TCAS teardrop dome
+      // Dorsal directional TCAS teardrop dome
       const dome = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 12), material);
       dome.scale.set(1.5, 0.38, 0.95);
       dome.position.set(0.35, -0.02, 0);
       dome.userData.componentId = comp.id;
       group.add(dome);
-      // Ventral ATC/DME shark-fin stubs + LRRA flat aperture plates
+      // Ventral VHF-2 blade + Ventral TCAS teardrop dome + ATC/DME shark-fin stubs
       addPart(bladeGeom, [0.9, -3.45, -0.025], [Math.PI, 0, 0], material);
-      addPart(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 18), [-1.9, -3.5, 0], [0, 0, 0], dm.ceramicMat);
-      addPart(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 18), [-2.7, -3.5, 0], [0, 0, 0], dm.ceramicMat);
+      const ventralDome = new THREE.Mesh(new THREE.SphereGeometry(0.3, 18, 12), material);
+      ventralDome.scale.set(1.45, 0.35, 0.9);
+      ventralDome.position.set(-0.5, -3.42, 0);
+      ventralDome.userData.componentId = comp.id;
+      group.add(ventralDome);
+      addPart(new THREE.BoxGeometry(0.22, 0.24, 0.05), [2.2, -3.52, 0], [0, 0, -0.25], material);
+      addPart(new THREE.BoxGeometry(0.22, 0.24, 0.05), [-1.8, -3.52, 0], [0, 0, -0.25], material);
+      break;
+    }
+    case 'nav-antennas': {
+      // VOR/LOC fin blades on upper T-Tail vertical stabilizer + ADF teardrop canoe + Marker Beacon + ventral LRRA plates
+      const vorShape = new THREE.Shape();
+      vorShape.moveTo(-0.32, 0);
+      vorShape.lineTo(0.26, 0);
+      vorShape.lineTo(0.06, 0.42);
+      vorShape.lineTo(-0.24, 0.42);
+      vorShape.closePath();
+      const vorGeom = new THREE.ExtrudeGeometry(vorShape, { depth: 0.06, bevelEnabled: false });
+      // Local coords relative to comp.pos = [-2.2, 0, 0] -> world x ≈ -14.0, y = 5.15
+      addPart(vorGeom, [-11.8, 5.15, 0.22], [Math.PI / 2, 0, 0], material);
+      addPart(vorGeom, [-11.8, 5.15, -0.22], [-Math.PI / 2, 0, 0], material);
+      // Ventral ADF Loop/Sense aerodynamic canoe fairing
+      const adfCanoe = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 12), material);
+      adfCanoe.scale.set(2.3, 0.34, 0.72);
+      adfCanoe.position.set(3.4, -1.72, 0);
+      adfCanoe.userData.componentId = comp.id;
+      group.add(adfCanoe);
+      // Ventral flush Marker Beacon (75 MHz) dielectric plate
+      addPart(new THREE.BoxGeometry(0.52, 0.06, 0.28), [5.2, -1.68, 0], [0, 0, 0], dm.ceramicMat);
+      // Dual ventral LRRA Radio Altimeter flat aperture plates (Tx/Rx)
+      addPart(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 18), [0.2, -1.7, 0], [0, 0, 0], material);
+      addPart(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 18), [-0.8, -1.7, 0], [0, 0, 0], material);
       break;
     }
     case 'sensor': {
@@ -320,15 +355,28 @@ function createComponentGeometry(comp, material, dm) {
       });
       break;
     }
+    case 'flux-valves': {
+      // Non-ferrous wingtip magnetic Flux Valves (1 & 2) with 400 Hz coil rings & brass/chrome mount flanges
+      [-1, 1].forEach((side) => {
+        const z = side * 13.1;
+        addPart(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 18), [0, 0.05, z], [0, 0, 0], material);
+        addPart(new THREE.TorusGeometry(0.26, 0.045, 10, 20), [0, 0.06, z], [Math.PI / 2, 0, 0], dm.copperMat);
+        addPart(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 18), [0, 0.16, z], [0, 0, 0], dm.chromeMat);
+      });
+      break;
+    }
     case 'wingtip-pair': {
-      // Base mount brackets + slender P-static trailing-edge discharger wicks
+      // Base mount brackets + slender P-static trailing-edge discharger wicks (wings + T-tail horizontal stab tips)
       [-1, 1].forEach((side) => {
         for (let k = 0; k < 4; k++) {
-          const z = side * (10.5 + k * 1.05);
+          const z = side * (10.2 + k * 1.15);
           const x = -0.35 - k * 0.22;
           addPart(new THREE.BoxGeometry(0.18, 0.08, 0.12), [x + 0.3, 0, z], [0, 0, 0], dm.darkMetalMat);
           addPart(new THREE.CylinderGeometry(0.025, 0.04, 0.78, 8), [x - 0.1, 0, z], [0, 0, Math.PI / 2], material);
         }
+        // Horizontal stabilizer tip wicks (relative to pos: [-6.3, -0.75, 0] -> world x = -17.1, y = 6.17)
+        addPart(new THREE.BoxGeometry(0.16, 0.06, 0.1), [-10.55, 6.92, side * 4.8], [0, 0, 0], dm.darkMetalMat);
+        addPart(new THREE.CylinderGeometry(0.022, 0.036, 0.7, 8), [-10.95, 6.92, side * 4.8], [0, 0, Math.PI / 2], material);
       });
       break;
     }
@@ -356,13 +404,13 @@ function createComponentGeometry(comp, material, dm) {
       break;
     }
     case 'tail-box': {
-      // International-orange crash-protected DFDR & CVR boxes + white reflective stripe + ULB beacons
+      // International-orange crash-protected DFDR & CVR boxes (using per-comp material so selection pulses cleanly) + white stripe + ULB beacons
       addPart(new THREE.BoxGeometry(1.15, 0.1, 1.55), [0, -0.32, 0], [0, 0, 0], dm.darkMetalMat);
       [
         { z: -0.38, w: 0.96, h: 0.54, d: 0.62 },
         { z: 0.42, w: 0.86, h: 0.48, d: 0.56 },
       ].forEach((box) => {
-        addPart(new THREE.BoxGeometry(box.w, box.h, box.d), [0, 0, box.z], [0, 0, 0], dm.orangeBoxMat);
+        addPart(new THREE.BoxGeometry(box.w, box.h, box.d), [0, 0, box.z], [0, 0, 0], material);
         // White reflective ID stripe
         addPart(new THREE.BoxGeometry(box.w + 0.02, 0.1, box.d + 0.02), [0, 0.06, box.z], [0, 0, 0], dm.whiteStripeMat);
         // Underwater Locator Beacon (ULB) cylinder mounted horizontally on front face
@@ -415,7 +463,7 @@ export default function Aircraft3DViewer({
   const mountRef = useRef(null);
   const sceneCtxRef = useRef(null);
 
-  const [selectedId, setSelectedId] = useState(initialComponentId || 'ee-dfgc');
+  const [selectedId, setSelectedId] = useState(initialComponentId || null);
   const [hoveredId, setHoveredId] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [shadingMode, setShadingMode] = useState('xray'); // 'solid' | 'xray' | 'wireframe'
@@ -736,7 +784,7 @@ export default function Aircraft3DViewer({
       cockpitGlassMat,
       componentMap,
       selectionRing,
-      selectedIdRef: initialComponentId || 'ee-dfgc',
+      selectedIdRef: initialComponentId || null,
       hoveredIdRef: null,
       animTargetPos: initialComp ? new THREE.Vector3(...initialComp.cameraPos) : null,
       animTargetLook: initialComp ? new THREE.Vector3(...initialComp.cameraTarget) : null,
