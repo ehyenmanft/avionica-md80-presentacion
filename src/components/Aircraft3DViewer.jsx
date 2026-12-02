@@ -183,70 +183,76 @@ function createFuselageCanvasTexture() {
 
   // 28 rounded passenger windows + forward/aft cabin doors & overwing exits per side
   const drawSideDetails = (side) => {
-    const winU = side === 1 ? 0.068 : 0.932;
+    // Windows centered at y ≈ +0.62 m above waterline (arc u ≈ 0.135 on starboard, 0.865 on port)
+    const winU = side === 1 ? 0.135 : 0.865;
     const winCx = winU * W;
-    const winW = W * 0.014;
-    const winH = H * 0.012;
+    const winW = W * 0.052; // ~30 cm tall vertically along fuselage arc
+    const winH = H * 0.017; // ~32 cm fore-aft width along cabin
 
     for (let k = 0; k < 28; k++) {
       const wx = 7.4 - k * 0.54;
       const cy = xToCy(wx);
-      // Silver outer bezel
+      // Crisp metallic outer bezel
       ctx.fillStyle = '#CBD5E1';
       ctx.beginPath();
-      ctx.roundRect(winCx - winW * 0.65, cy - winH * 0.65, winW * 1.3, winH * 1.3, 4);
+      ctx.roundRect(winCx - winW * 0.58, cy - winH * 0.58, winW * 1.16, winH * 1.16, 6);
       ctx.fill();
-      // Deep tinted oval glass
-      ctx.fillStyle = '#09111E';
+      // Deep blue-black tinted passenger window glass + subtle specular highlight
+      ctx.fillStyle = '#070E1A';
       ctx.beginPath();
-      ctx.roundRect(winCx - winW * 0.48, cy - winH * 0.48, winW * 0.96, winH * 0.96, 3);
+      ctx.roundRect(winCx - winW * 0.44, cy - winH * 0.44, winW * 0.88, winH * 0.88, 5);
       ctx.fill();
+      ctx.fillStyle = 'rgba(148, 197, 255, 0.22)';
+      ctx.fillRect(winCx + winW * 0.14, cy - winH * 0.34, winW * 0.16, winH * 0.68);
     }
 
     // Forward boarding door & aft service/airstair door outlines
-    [8.6, -8.35].forEach((dx) => {
+    [8.65, -8.35].forEach((dx) => {
       const cy = xToCy(dx);
-      const dw = W * 0.056;
-      const dh = H * 0.044;
-      const dCx = (side === 1 ? 0.056 : 0.944) * W;
+      const dw = W * 0.145;
+      const dh = H * 0.052;
+      const dCx = (side === 1 ? 0.115 : 0.885) * W;
       ctx.strokeStyle = '#64748B';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.strokeRect(dCx - dw / 2, cy - dh / 2, dw, dh);
-      // Door window
-      ctx.fillStyle = '#0B1324';
+      // Door porthole window
+      ctx.fillStyle = '#09111E';
       ctx.beginPath();
-      ctx.roundRect((side === 1 ? 0.068 : 0.932) * W - 8, cy - 7, 16, 14, 3);
+      ctx.roundRect(winCx - winW * 0.38, cy - winH * 0.38, winW * 0.76, winH * 0.76, 5);
       ctx.fill();
     });
 
     // Overwing emergency exit outlines
     [-0.1, -0.95].forEach((ex) => {
       const cy = xToCy(ex);
+      const ew = W * 0.095;
+      const eh = H * 0.03;
+      const eCx = (side === 1 ? 0.125 : 0.875) * W;
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 2.5;
-      ctx.strokeRect((side === 1 ? 0.056 : 0.944) * W - W * 0.022, cy - H * 0.014, W * 0.044, H * 0.028);
+      ctx.strokeRect(eCx - ew / 2, cy - eh / 2, ew, eh);
     });
 
-    // Aeropostal & MD-80 livery titles above forward windows
+    // Bold Aeropostal & MD-80 livery titles above cabin windows
     ctx.save();
-    const titleCx = (side === 1 ? 0.118 : 0.882) * W;
-    const titleCy = xToCy(5.4);
+    const titleCx = (side === 1 ? 0.225 : 0.775) * W;
+    const titleCy = xToCy(5.0);
     ctx.translate(titleCx, titleCy);
     ctx.rotate(side === 1 ? Math.PI / 2 : -Math.PI / 2);
     ctx.fillStyle = '#040A5B';
-    ctx.font = '800 32px Arial, sans-serif';
+    ctx.font = '800 54px Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('AEROPOSTAL', 0, 0);
     ctx.restore();
 
     ctx.save();
-    const regCx = (side === 1 ? 0.114 : 0.886) * W;
-    const regCy = xToCy(-7.8);
+    const regCx = (side === 1 ? 0.205 : 0.795) * W;
+    const regCy = xToCy(-7.5);
     ctx.translate(regCx, regCy);
     ctx.rotate(side === 1 ? Math.PI / 2 : -Math.PI / 2);
     ctx.fillStyle = '#334155';
-    ctx.font = '700 20px monospace';
+    ctx.font = '700 28px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('MD-80 · YV', 0, 0);
@@ -928,25 +934,39 @@ export default function Aircraft3DViewer({
     antiGlarePatch.position.set(13.35, 0.65, 0);
     antiGlarePatch.rotation.z = -0.38;
     noseRadomeGroup.add(antiGlarePatch);
-    registerAirframePart('noseRadomeGroup', noseRadomeGroup, [4.8, 0, 0]);
+    registerAirframePart('noseRadomeGroup', noseRadomeGroup, [4.6, 1.4, 0]);
 
-    // 2. Cockpit Wraparound Windshield & Metallic Mullions
+    // 2. Cockpit Wraparound 6-Pane Windshield (flush on MD-80 nose contour)
     const cockpitShellGroup = new THREE.Group();
-    const glassBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.16, 1.44, 1.05, 20, 1, false, -1.0, 2.0),
-      windowGlassMat
-    );
-    glassBand.rotation.z = -Math.PI / 2;
-    glassBand.rotation.x = Math.PI / 2;
-    glassBand.position.set(12.25, 0.44, 0);
+    const glassGeom = new THREE.CylinderGeometry(1.36, 1.51, 0.9, 24, 1, true, -0.92, 1.84);
+    glassGeom.rotateZ(-Math.PI / 2);
+    glassGeom.rotateX(-Math.PI / 2);
+    const glassBand = new THREE.Mesh(glassGeom, windowGlassMat);
+    glassBand.position.set(12.25, -0.08, 0);
     cockpitShellGroup.add(glassBand);
-    [-0.55, -0.18, 0.18, 0.55].forEach((ang) => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.05), leadingEdgeMat);
-      post.position.set(12.25, 0.44 + Math.cos(ang) * 1.24, Math.sin(ang) * 1.24);
-      post.rotation.z = -0.26;
-      cockpitShellGroup.add(post);
+    // Thin front/aft brow frame trims + 5 radially flush mullions -> crisp 6-pane MD-80 windshield
+    [
+      { x: 12.7, r: 1.362 },
+      { x: 11.8, r: 1.512 },
+    ].forEach(({ x, r }) => {
+      const browGeom = new THREE.TorusGeometry(r, 0.022, 8, 24, 1.84);
+      browGeom.rotateY(Math.PI / 2);
+      browGeom.rotateX(-0.92);
+      const brow = new THREE.Mesh(browGeom, leadingEdgeMat);
+      brow.position.set(x, -0.08, 0);
+      cockpitShellGroup.add(brow);
     });
-    registerAirframePart('cockpitShellGroup', cockpitShellGroup, [1.6, 3.0, 0]);
+    [-0.88, -0.44, 0, 0.44, 0.88].forEach((ang) => {
+      const mHolder = new THREE.Group();
+      mHolder.position.set(0, -0.08, 0);
+      mHolder.rotation.x = ang;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.032, 0.045), leadingEdgeMat);
+      post.position.set(12.25, 1.438, 0);
+      post.rotation.z = -0.162;
+      mHolder.add(post);
+      cockpitShellGroup.add(mHolder);
+    });
+    registerAirframePart('cockpitShellGroup', cockpitShellGroup, [1.6, 4.4, 0]);
 
     // 3. Upper Fuselage Shell with High-Res Aeropostal Livery, Windows & Doors Texture
     const upperFuselageGroup = new THREE.Group();
@@ -961,9 +981,9 @@ export default function Aircraft3DViewer({
     dorsalBeacon.scale.set(1.3, 0.7, 1.0);
     dorsalBeacon.position.set(2.5, 1.66, 0);
     upperFuselageGroup.add(dorsalBeacon);
-    registerAirframePart('upperFuselageGroup', upperFuselageGroup, [0, 3.6, 0]);
+    registerAirframePart('upperFuselageGroup', upperFuselageGroup, [0, 5.2, 0]);
 
-    // 4. Lower Metallic Aluminum Belly, Wing-Body Fairing & Detailed Landing Gear
+    // 4. Lower Metallic Aluminum Belly, Wing-Body Fairing & Detailed Landing Gear (anchored on grid)
     const lowerBellyGroup = new THREE.Group();
     const lowerCabin = new THREE.Mesh(
       new THREE.CylinderGeometry(1.65, 1.65, 19, 48, 1, false, Math.PI, Math.PI),
@@ -1020,7 +1040,7 @@ export default function Aircraft3DViewer({
         lowerBellyGroup.add(hub);
       });
     });
-    registerAirframePart('lowerBellyGroup', lowerBellyGroup, [0, -3.2, 0]);
+    registerAirframePart('lowerBellyGroup', lowerBellyGroup, [0, 0, 0]);
 
     const makeCylinderBetween = (pA, pB, rTop, rBot, segs, mat) => {
       const vA = new THREE.Vector3(...pA);
@@ -1075,8 +1095,8 @@ export default function Aircraft3DViewer({
       wg.add(navLight);
       return wg;
     };
-    registerAirframePart('leftWingGroup', buildWingGroup(-1), [-0.4, -0.6, -4.8]);
-    registerAirframePart('rightWingGroup', buildWingGroup(1), [-0.4, -0.6, 4.8]);
+    registerAirframePart('leftWingGroup', buildWingGroup(-1), [-0.4, 0.9, -4.8]);
+    registerAirframePart('rightWingGroup', buildWingGroup(1), [-0.4, 0.9, 4.8]);
 
     // 7. Aft Fuselage Tapered Tail Cone
     const tailConeGroup = new THREE.Group();
@@ -1095,9 +1115,9 @@ export default function Aircraft3DViewer({
     tailJoinRing.rotation.y = Math.PI / 2;
     tailJoinRing.position.set(-9.52, 0.1, 0);
     tailConeGroup.add(tailJoinRing);
-    registerAirframePart('tailConeGroup', tailConeGroup, [-4.2, 0.2, 0]);
+    registerAirframePart('tailConeGroup', tailConeGroup, [-4.2, 1.8, 0]);
 
-    // 8. Lofted Symmetric Vertical Stabilizer Fin + Aeropostal Tail Accent
+    // 8. Lofted Symmetric Vertical Stabilizer Fin + Aeropostal Swept Tail Stripes
     const tailFinGroup = new THREE.Group();
     const finGeom = buildLoftedAirfoil(
       [-9.4, 1.35, 0],
@@ -1109,20 +1129,21 @@ export default function Aircraft3DViewer({
       { symmetric: true, axis: 'z' }
     );
     tailFinGroup.add(new THREE.Mesh(finGeom, whitePaintMat));
-    [-0.145, 0.145].forEach((zOff) => {
-      const finBlue = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.42, 0.035), liveryBlueMat);
-      finBlue.position.set(-13.4, 3.8, zOff);
-      finBlue.rotation.z = 0.72;
+    [-0.142, 0.142].forEach((zOff) => {
+      // Tall bars rotated +0.67 rad around Z sweep parallel to the fin leading edge (-3.8, +4.85)
+      const finBlue = new THREE.Mesh(new THREE.BoxGeometry(0.46, 4.2, 0.025), liveryBlueMat);
+      finBlue.position.set(-12.75, 3.6, zOff);
+      finBlue.rotation.z = 0.67;
       tailFinGroup.add(finBlue);
-      const finGold = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.15, 0.038), liveryGoldMat);
-      finGold.position.set(-13.85, 3.45, zOff);
-      finGold.rotation.z = 0.72;
+      const finGold = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.2, 0.026), liveryGoldMat);
+      finGold.position.set(-13.26, 3.6, zOff);
+      finGold.rotation.z = 0.67;
       tailFinGroup.add(finGold);
     });
     tailFinGroup.add(
       makeCylinderBetween([-9.4, 1.35, 0], [-13.2, 6.2, 0], 0.08, 0.12, 12, leadingEdgeMat)
     );
-    registerAirframePart('tailFinGroup', tailFinGroup, [-2.2, 3.0, 0]);
+    registerAirframePart('tailFinGroup', tailFinGroup, [-2.2, 4.6, 0]);
 
     // 9. Lofted T-Tail Horizontal Stabilizers + Tail Bullet Fairing
     const hStabGroup = new THREE.Group();
@@ -1152,7 +1173,7 @@ export default function Aircraft3DViewer({
     tailBullet.rotation.z = Math.PI / 2;
     tailBullet.position.set(-14.7, 6.22, 0);
     hStabGroup.add(tailBullet);
-    registerAirframePart('hStabGroup', hStabGroup, [-3.2, 5.2, 0]);
+    registerAirframePart('hStabGroup', hStabGroup, [-3.2, 6.6, 0]);
 
     // 10 & 11. Twin Rear Engine Pylons (sculpted cowlings rendered cleanly by engines-jt8d)
     const buildEnginePylonGroup = (side) => {
@@ -1162,8 +1183,8 @@ export default function Aircraft3DViewer({
       eg.add(pylon);
       return eg;
     };
-    registerAirframePart('leftEngineGroup', buildEnginePylonGroup(-1), [-1.4, 0.3, -3.2]);
-    registerAirframePart('rightEngineGroup', buildEnginePylonGroup(1), [-1.4, 0.3, 3.2]);
+    registerAirframePart('leftEngineGroup', buildEnginePylonGroup(-1), [-1.4, 1.8, -3.2]);
+    registerAirframePart('rightEngineGroup', buildEnginePylonGroup(1), [-1.4, 1.8, 3.2]);
 
     scene.add(airframeGroup);
 
